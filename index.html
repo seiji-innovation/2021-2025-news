@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>西粟倉村 探究ニュースアーカイブ | 異端児×Loohcs志塾×JR西日本</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@300;400;500;700&family=Caveat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --forest:      #1E5C30;
+  --forest-mid:  #2E7D44;
+  --moss:        #4A8C5C;
+  --sage:        #7CB88A;
+  --leaf:        #A8D5B0;
+  --cedar:       #8B4A1C;
+  --bark:        #B07040;
+  --gold:        #C89A30;
+  --gold-light:  #F2DFA0;
+  --cream:       #FAFBF6;
+  --paper:       #FFFFFF;
+  --bg-light:    #F0F7F2;
+  --charcoal:    #1A2E1E;
+  --body-text:   #384840;
+  --muted:       #6B7C70;
+  --border:      #C8DCC8;
+  --border-light:#E0EEE2;
+  --shadow:      rgba(30,92,48,0.10);
+  --shadow-md:   rgba(30,92,48,0.16);
+  --white:       #FFFFFF;
+}
+
+*,*::before,*::after { box-sizing: border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+
+body {
+  font-family:'Klee One','Noto Sans JP',sans-serif;
+  background:var(--cream);
+  color:var(--body-text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ===== HERO ===== */
+.hero {
+  position:relative;
+  background:linear-gradient(150deg, #E8F5ED 0%, #F5FFF8 40%, #EBF7F0 100%);
+  overflow:hidden;
+  min-height:94vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:6rem 5vw 5rem;
+  border-bottom:1px solid var(--border);
+}
+
+/* 背景の葉っぱ模様 */
+.hero-deco {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  overflow:hidden;
+}
+.hero-deco svg {
+  position:absolute;
+  right:-4%;
+  top:-6%;
+  width:55%;
+  max-width:720px;
+  opacity:0.13;
+}
+
+/* 左側の縦ライン装飾 */
+.hero-deco::before {
+  content:'';
+  position:absolute;
+  left:0; top:0; bottom:0;
+  width:4px;
+  background:linear-gradient(to bottom, transparent, var(--forest-mid), transparent);
+  opacity:0.3;
+}
+
+.hero-content {
+  position:relative;
+  z-index:2;
+  max-width:740px;
+}
+
+.hero-badge {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  background:var(--forest);
+  color:var(--white);
+  font-size:0.7rem;
+  font-weight:700;
+  letter-spacing:0.12em;
+  padding:6px 16px;
+  border-radius:30px;
+  margin-bottom:1.8rem;
+  opacity:0;
+  animation:fadeUp 0.7s ease forwards 0.1s;
+}
+.hero-badge-dot {
+  width:7px; height:7px;
+  background:var(--gold);
+  border-radius:50%;
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity:1; transform:scale(1); }
+  50% { opacity:0.5; transform:scale(0.8); }
+}
+
+.hero-sub-copy {
+  font-size:clamp(0.88rem, 1.6vw, 1.05rem);
+  color:var(--moss);
+  font-weight:500;
+  letter-spacing:0.04em;
+  margin-bottom:0.9rem;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  opacity:0;
+  animation:fadeUp 0.7s ease forwards 0.25s;
+}
+.hero-sub-copy::before {
+  content:'';
+  width:24px;
+  height:2px;
+  background:var(--moss);
+  flex-shrink:0;
+}
+
+.hero-title {
+  font-family:'Klee One',serif;
+  font-size:clamp(2.2rem, 5.5vw, 3.8rem);
+  font-weight:700;
+  color:var(--charcoal);
+  line-height:1.28;
+  margin-bottom:0.6rem;
+  letter-spacing:-0.01em;
+  opacity:0;
+  animation:fadeUp 0.7s ease forwards 0.4s;
+}
+.hero-title-accent {
+  color:var(--forest);
+  display:block;
+  font-size:1.1em;
+}
+
+.hero-sub-b {
+  font-size:clamp(0.85rem, 1.4vw, 1rem);
+  color:var(--muted);
+  margin-top:0.6rem;
+  margin-bottom:1.8rem;
+  line-height:1.7;
+  opacity:0;
+  animation:fadeUp 0.7s ease forwards 0.55s;
+}
+
+/* 村の数字バッジ */
+.hero-facts {
+  display:flex;
+  gap:0;
+  flex-wrap:wrap;
+  margin-bottom:2.2rem;
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:10px;
+  overflow:hidden;
+  width:fit-content;
+  max-width:100%;
+  opacity:0;
+  animation:fadeUp 0.7s ease forwards 0.7s;
+  box-shadow:0 2px 12px var(--shadow);
+}
+.fact-item {
+  padding:14px 22px;
+  border-right:1px solid var(--border-light);
+  text-align:center;
+}
+.fact-item:last-child { border-right:none; }
+.fact-num {
+  font-family:'Caveat','Klee One',sans-serif;
+  font-size:1.55rem;
+  font-weight:700;
+  color:var(--forest);
+  line-height:1;
+  display:block;
+}
+.fact-label {
+  font-size:0.65rem;
+  color:var(--muted);
+  letter-spacing:0.06em;
+  display:block;
+  margin-top:4px;
+}
+
+.hero-cta-group {
+  display:flex;
+  gap:0.9rem;
+  flex-wrap:wrap;
+  opacity:0;
+  animation:fadeUp 0.7s ease forwards 0.85s;
+}
+
+.btn {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:13px 26px;
+  border-radius:6px;
+  font-family:'Klee One','Noto Sans JP',sans-serif;
+  font-size:0.88rem;
+  font-weight:700;
+  letter-spacing:0.04em;
+  cursor:pointer;
+  transition:all 0.22s;
+  text-decoration:none;
+  border:none;
+  white-space:nowrap;
+}
+.btn-primary {
+  background:var(--forest);
+  color:var(--white);
+  box-shadow:0 3px 12px rgba(30,92,48,0.3);
+}
+.btn-primary:hover {
+  background:var(--forest-mid);
+  transform:translateY(-2px);
+  box-shadow:0 8px 24px rgba(30,92,48,0.35);
+}
+.btn-outline {
+  background:var(--white);
+  color:var(--forest);
+  border:2px solid var(--forest);
+}
+.btn-outline:hover {
+  background:var(--bg-light);
+  transform:translateY(-2px);
+}
+
+/* 右側の特徴タグ */
+.hero-tags {
+  position:absolute;
+  right:5vw;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  opacity:0;
+  animation:fadeIn 1s ease forwards 1.1s;
+}
+.hero-tag {
+  background:var(--white);
+  border:1px solid var(--border);
+  border-left:3px solid var(--forest-mid);
+  border-radius:6px;
+  padding:10px 16px;
+  font-size:0.78rem;
+  color:var(--charcoal);
+  font-weight:500;
+  box-shadow:0 2px 8px var(--shadow);
+  white-space:nowrap;
+}
+.hero-tag strong {
+  color:var(--forest);
+  font-size:0.95rem;
+  font-family:'Klee One',serif;
+  display:block;
+  margin-bottom:1px;
+}
+@media(max-width:900px) { .hero-tags { display:none; } }
+
+/* ===== ABOUT ===== */
+.about {
+  background:var(--white);
+  padding:6rem 5vw;
+  position:relative;
+}
+.about::before {
+  content:'';
+  position:absolute;
+  top:0; left:0; right:0;
+  height:3px;
+  background:linear-gradient(to right, transparent, var(--forest-mid) 30%, var(--sage) 70%, transparent);
+  opacity:0.4;
+}
+
+.about-inner {
+  max-width:1100px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:1fr 1.3fr;
+  gap:5rem;
+  align-items:center;
+}
+
+.about-label {
+  font-size:0.68rem;
+  letter-spacing:0.25em;
+  text-transform:uppercase;
+  color:var(--moss);
+  font-weight:700;
+  margin-bottom:0.9rem;
+}
+.about-heading {
+  font-family:'Klee One',serif;
+  font-size:1.8rem;
+  font-weight:700;
+  color:var(--charcoal);
+  line-height:1.5;
+  margin-bottom:1.2rem;
+}
+.about-heading em {
+  font-style:normal;
+  color:var(--forest);
+  border-bottom:2px solid var(--leaf);
+}
+.about-text {
+  font-size:0.9rem;
+  color:var(--muted);
+  line-height:1.9;
+}
+
+.about-features {
+  display:flex;
+  flex-direction:column;
+  gap:1.1rem;
+}
+.feature-item {
+  display:flex;
+  gap:1.1rem;
+  align-items:flex-start;
+  padding:1.3rem;
+  background:var(--cream);
+  border-radius:10px;
+  border:1px solid var(--border-light);
+  transition:all 0.25s;
+}
+.feature-item:hover {
+  border-color:var(--sage);
+  background:var(--bg-light);
+  box-shadow:0 4px 16px var(--shadow);
+  transform:translateX(6px);
+}
+.feature-icon {
+  font-size:1.5rem;
+  flex-shrink:0;
+  width:42px;
+  height:42px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--white);
+  border-radius:8px;
+  border:1px solid var(--border);
+}
+.feature-text h4 {
+  font-family:'Klee One',serif;
+  font-size:0.93rem;
+  font-weight:700;
+  color:var(--charcoal);
+  margin-bottom:4px;
+}
+.feature-text p {
+  font-size:0.81rem;
+  color:var(--muted);
+  line-height:1.65;
+}
+
+/* ===== FILTER ===== */
+.filter-section {
+  background:var(--white);
+  padding:1.8rem 5vw;
+  position:sticky;
+  top:0;
+  z-index:100;
+  border-bottom:2px solid var(--border);
+  box-shadow:0 4px 20px rgba(0,0,0,0.06);
+}
+.filter-inner { max-width:1200px; margin:0 auto; }
+
+.filter-row {
+  display:flex;
+  align-items:center;
+  gap:0.9rem;
+  flex-wrap:wrap;
+  margin-bottom:0.75rem;
+}
+.filter-row:last-child { margin-bottom:0; }
+
+.filter-label {
+  font-size:0.67rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--moss);
+  font-weight:700;
+  min-width:56px;
+  flex-shrink:0;
+}
+
+.filter-chips {
+  display:flex;
+  gap:0.45rem;
+  flex-wrap:wrap;
+}
+
+.chip {
+  padding:5px 13px;
+  border-radius:20px;
+  font-size:0.76rem;
+  font-weight:500;
+  cursor:pointer;
+  transition:all 0.18s;
+  border:1.5px solid transparent;
+  letter-spacing:0.02em;
+  user-select:none;
+}
+.chip-year {
+  background:var(--cream);
+  color:var(--muted);
+  border-color:var(--border);
+}
+.chip-year:hover { border-color:var(--moss); color:var(--forest); }
+.chip-year.active {
+  background:var(--forest);
+  color:var(--white);
+  border-color:var(--forest);
+  font-weight:700;
+}
+
+.chip-theme {
+  background:var(--cream);
+  color:var(--muted);
+  border-color:var(--border-light);
+  font-size:0.72rem;
+}
+.chip-theme:hover {
+  border-color:var(--sage);
+  color:var(--forest);
+}
+.chip-theme.active {
+  font-weight:700;
+  color:var(--white);
+}
+
+.filter-search {
+  flex:1;
+  min-width:180px;
+  max-width:300px;
+  margin-left:auto;
+}
+.filter-search input {
+  width:100%;
+  background:var(--cream);
+  border:1.5px solid var(--border);
+  border-radius:6px;
+  padding:7px 13px;
+  color:var(--charcoal);
+  font-family:'Noto Sans JP',sans-serif;
+  font-size:0.81rem;
+  outline:none;
+  transition:border-color 0.2s;
+}
+.filter-search input:focus { border-color:var(--moss); background:var(--white); }
+.filter-search input::placeholder { color:var(--muted); opacity:0.6; }
+
+.filter-result-count {
+  font-size:0.72rem;
+  color:var(--muted);
+  letter-spacing:0.04em;
+  padding:4px 10px;
+  background:var(--cream);
+  border-radius:20px;
+  border:1px solid var(--border-light);
+  white-space:nowrap;
+}
+
+/* ===== CARDS ===== */
+.cards-section {
+  padding:2.5rem 5vw 6rem;
+  max-width:1260px;
+  margin:0 auto;
+}
+
+.cards-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(330px,1fr));
+  gap:1.3rem;
+}
+
+.card {
+  background:var(--white);
+  border:1.5px solid var(--border-light);
+  border-radius:12px;
+  overflow:hidden;
+  transition:all 0.28s cubic-bezier(0.16,1,0.3,1);
+  cursor:pointer;
+  opacity:0;
+  animation:cardIn 0.35s ease forwards;
+}
+@keyframes cardIn {
+  from { opacity:0; transform:translateY(12px); }
+  to { opacity:1; transform:translateY(0); }
+}
+.card:hover {
+  border-color:var(--sage);
+  box-shadow:0 6px 28px var(--shadow-md);
+  transform:translateY(-3px);
+}
+.card.open {
+  grid-column:span 2;
+  cursor:default;
+  border-color:var(--moss);
+  box-shadow:0 8px 36px var(--shadow-md);
+}
+@media(max-width:780px) { .card.open { grid-column:span 1; } }
+
+.card-header {
+  padding:1.3rem 1.3rem 1.1rem;
+  border-bottom:1px solid transparent;
+  transition:border-color 0.25s;
+}
+.card.open .card-header { border-color:var(--border-light); }
+
+.card-meta {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  margin-bottom:0.75rem;
+  flex-wrap:wrap;
+}
+
+.badge-year {
+  font-family:'Caveat','Klee One',sans-serif;
+  font-size:0.68rem;
+  font-weight:700;
+  color:var(--cedar);
+  background:rgba(176,112,64,0.1);
+  padding:3px 9px;
+  border-radius:4px;
+  border:1px solid rgba(176,112,64,0.2);
+}
+.badge-theme {
+  font-size:0.66rem;
+  font-weight:700;
+  padding:3px 9px;
+  border-radius:4px;
+  letter-spacing:0.03em;
+}
+.badge-no {
+  margin-left:auto;
+  font-size:0.62rem;
+  color:var(--muted);
+  opacity:0.5;
+}
+
+.card-title {
+  font-family:'Klee One',serif;
+  font-size:0.92rem;
+  font-weight:700;
+  color:var(--charcoal);
+  line-height:1.65;
+}
+
+.card-body {
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 0.5s cubic-bezier(0.16,1,0.3,1);
+}
+.card.open .card-body { max-height:1400px; }
+
+.card-body-inner { padding:1.3rem; }
+
+.card-summary {
+  font-size:0.82rem;
+  color:var(--muted);
+  line-height:1.85;
+  margin-bottom:1.1rem;
+  padding-bottom:1.1rem;
+  border-bottom:1px dashed var(--border);
+}
+
+/* Glossary */
+.glossary-block {
+  margin-bottom:1.1rem;
+  padding-bottom:1.1rem;
+  border-bottom:1px dashed var(--border);
+}
+.section-label {
+  font-size:0.63rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  font-weight:700;
+  margin-bottom:0.6rem;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.glossary-block .section-label { color:var(--forest-mid); }
+.glossary-pills { display:flex; flex-direction:column; gap:5px; }
+.glossary-pill {
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  font-size:0.79rem;
+  line-height:1.55;
+}
+.glossary-term {
+  font-weight:700;
+  color:var(--cedar);
+  white-space:nowrap;
+  flex-shrink:0;
+  background:rgba(176,112,64,0.09);
+  padding:2px 8px;
+  border-radius:4px;
+  font-size:0.75rem;
+}
+.glossary-exp { color:var(--muted); flex:1; }
+
+/* Nishiawakura */
+.nishi-block {
+  background:linear-gradient(135deg, #EEF8F1, #F5FFFB);
+  border:1px solid rgba(74,140,92,0.22);
+  border-left:3px solid var(--moss);
+  border-radius:8px;
+  padding:1rem 1rem 1rem 1.1rem;
+  margin-bottom:1rem;
+}
+.nishi-block .section-label { color:var(--moss); }
+.nishi-main {
+  font-size:0.82rem;
+  color:var(--charcoal);
+  line-height:1.8;
+  margin-bottom:0.5rem;
+}
+.nishi-hint {
+  font-size:0.79rem;
+  color:var(--forest-mid);
+  line-height:1.65;
+  display:flex;
+  align-items:flex-start;
+  gap:6px;
+  font-style:italic;
+}
+.nishi-hint::before { content:'→'; font-style:normal; flex-shrink:0; color:var(--moss); }
+
+/* Field missions */
+.field-block {
+  background:linear-gradient(135deg, #FFFBEE, #FFFEF5);
+  border:1px solid rgba(200,154,48,0.25);
+  border-radius:8px;
+  padding:1rem;
+}
+.field-block .section-label { color:var(--gold); }
+.field-item {
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  font-size:0.8rem;
+  color:var(--charcoal);
+  line-height:1.65;
+  margin-bottom:0.45rem;
+}
+.field-item:last-child { margin-bottom:0; }
+.field-bullet {
+  width:18px;
+  height:18px;
+  background:var(--gold);
+  color:var(--white);
+  border-radius:50%;
+  font-size:0.58rem;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  margin-top:2px;
+}
+
+.card-toggle {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:9px;
+  background:var(--cream);
+  border-top:1px solid var(--border-light);
+  font-size:0.72rem;
+  color:var(--muted);
+  font-weight:500;
+  transition:all 0.18s;
+  user-select:none;
+  cursor:pointer;
+}
+.card-toggle:hover { background:var(--bg-light); color:var(--forest); }
+.card-toggle-arrow {
+  display:inline-block;
+  transition:transform 0.3s;
+  font-size:0.65rem;
+}
+.card.open .card-toggle-arrow { transform:rotate(180deg); }
+.card.open .card-toggle .toggle-open { display:none; }
+.card.open .card-toggle .toggle-close { display:inline; }
+.card-toggle .toggle-close { display:none; }
+
+/* No results */
+.no-results {
+  grid-column:1/-1;
+  text-align:center;
+  padding:5rem 2rem;
+  color:var(--muted);
+}
+.no-results h3 {
+  font-family:'Klee One',serif;
+  font-size:1.3rem;
+  color:var(--forest);
+  margin-bottom:0.5rem;
+}
+
+/* ===== CTA ===== */
+.cta-section {
+  background:linear-gradient(150deg, #1A4A28 0%, #1E5C30 50%, #2A7040 100%);
+  padding:7rem 5vw;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.cta-deco {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+.cta-deco-circle {
+  position:absolute;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,0.06);
+}
+.cta-deco-circle:nth-child(1) {
+  width:500px; height:500px;
+  top:-200px; right:-100px;
+}
+.cta-deco-circle:nth-child(2) {
+  width:300px; height:300px;
+  bottom:-100px; left:-50px;
+}
+.cta-deco-circle:nth-child(3) {
+  width:200px; height:200px;
+  top:20%; left:10%;
+}
+
+.cta-inner {
+  position:relative;
+  z-index:1;
+  max-width:640px;
+  margin:0 auto;
+}
+.cta-eyebrow {
+  font-size:0.68rem;
+  letter-spacing:0.28em;
+  text-transform:uppercase;
+  color:var(--leaf);
+  font-weight:700;
+  margin-bottom:1.2rem;
+}
+.cta-heading {
+  font-family:'Klee One',serif;
+  font-size:clamp(1.6rem, 3.8vw, 2.6rem);
+  color:var(--white);
+  font-weight:700;
+  line-height:1.45;
+  margin-bottom:1rem;
+}
+.cta-heading em {
+  font-style:normal;
+  color:var(--gold-light);
+}
+.cta-sub {
+  font-size:0.9rem;
+  color:rgba(255,255,255,0.65);
+  line-height:1.85;
+  margin-bottom:0.6rem;
+  font-weight:300;
+}
+.cta-sub-accent {
+  display:inline-block;
+  background:rgba(255,255,255,0.1);
+  color:var(--leaf);
+  font-size:0.86rem;
+  font-weight:700;
+  padding:8px 20px;
+  border-radius:30px;
+  border:1px solid rgba(255,255,255,0.15);
+  margin-bottom:2rem;
+}
+.cta-buttons {
+  display:flex;
+  gap:1rem;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+.btn-cta-primary {
+  background:var(--white);
+  color:var(--forest);
+  box-shadow:0 4px 20px rgba(0,0,0,0.2);
+}
+.btn-cta-primary:hover {
+  background:var(--gold-light);
+  transform:translateY(-3px);
+  box-shadow:0 10px 30px rgba(0,0,0,0.25);
+}
+.btn-cta-outline {
+  background:transparent;
+  color:var(--white);
+  border:2px solid rgba(255,255,255,0.4);
+}
+.btn-cta-outline:hover {
+  border-color:var(--leaf);
+  color:var(--leaf);
+  background:rgba(255,255,255,0.05);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background:#0F2818;
+  padding:2.5rem 5vw;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:1rem;
+  border-top:1px solid rgba(255,255,255,0.07);
+}
+.footer-logo {
+  font-family:'Klee One',serif;
+  font-size:0.88rem;
+  color:var(--sage);
+  font-weight:700;
+}
+.footer-tagline {
+  font-size:0.72rem;
+  color:rgba(255,255,255,0.25);
+  letter-spacing:0.04em;
+}
+.footer-cta-mini {
+  font-size:0.78rem;
+  color:var(--leaf);
+  text-decoration:none;
+  font-weight:700;
+  padding:7px 16px;
+  border:1px solid rgba(168,213,176,0.3);
+  border-radius:20px;
+  transition:all 0.2s;
+}
+.footer-cta-mini:hover {
+  background:rgba(168,213,176,0.1);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(20px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity:0; }
+  to { opacity:1; }
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px) {
+  .about-inner { grid-template-columns:1fr; gap:3rem; }
+  .cards-grid { grid-template-columns:1fr; }
+  .card.open { grid-column:span 1; }
+  .filter-section { position:static; }
+  .fact-item { padding:12px 14px; }
+  .hero { min-height:auto; padding:4rem 5vw 4rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-deco">
+    <svg viewBox="0 0 600 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="300" cy="250" r="220" stroke="#2E7D44" stroke-width="1"/>
+      <circle cx="300" cy="250" r="160" stroke="#2E7D44" stroke-width="1"/>
+      <circle cx="300" cy="250" r="100" stroke="#2E7D44" stroke-width="1"/>
+      <path d="M300 30 L300 470 M30 250 L570 250" stroke="#2E7D44" stroke-width="0.5" opacity="0.5"/>
+      <path d="M144 94 L456 406 M456 94 L144 406" stroke="#2E7D44" stroke-width="0.5" opacity="0.3"/>
+      <polygon points="300,60 260,120 340,120" fill="#2E7D44" opacity="0.3"/>
+      <polygon points="300,80 275,130 325,130" fill="#4A8C5C" opacity="0.2"/>
+      <polygon points="480,200 450,260 510,260" fill="#2E7D44" opacity="0.2"/>
+      <polygon points="120,300 90,360 150,360" fill="#2E7D44" opacity="0.2"/>
+      <polygon points="400,350 370,410 430,410" fill="#4A8C5C" opacity="0.15"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      異端児 × Loohcs志塾 × JR西日本 探究プログラム 2025
+    </div>
+
+    <h1 class="hero-title">
+      誰も知らない答えを、<br>
+      <span class="hero-title-accent">自分で見つけに行く。</span>
+    </h1>
+
+    <div class="hero-facts">
+      <div class="fact-item">
+        <span class="fact-num">200</span>
+        <span class="fact-label">件のニュース</span>
+      </div>
+      <div class="fact-item">
+        <span class="fact-num">5</span>
+        <span class="fact-label">年分の視点</span>
+      </div>
+      <div class="fact-item">
+        <span class="fact-num">8</span>
+        <span class="fact-label">探究テーマ</span>
+      </div>
+      <div class="fact-item">
+        <span class="fact-num">95<small>%</small></span>
+        <span class="fact-label">が森林の村</span>
+      </div>
+    </div>
+
+    <div class="hero-cta-group">
+      <a href="#filter" class="btn btn-primary">ニュースをさっそく読む ↓</a>
+      <a href="https://www.itabu-mockexam.online/" target="_blank" rel="noopener" class="btn btn-outline">もっと詳しく知りたい →</a>
+    </div>
+  </div>
+
+  <div class="hero-tags">
+    <div class="hero-tag">
+      <strong>人口約1,500人</strong>
+      小さいからこそ、深く知れる
+    </div>
+    <div class="hero-tag">
+      <strong>ローカルベンチャーの聖地</strong>
+      起業家が集まる山の村
+    </div>
+    <div class="hero-tag">
+      <strong>百年の森林構想</strong>
+      100年先を見据えた林業
+    </div>
+    <div class="hero-tag">
+      <strong>岡山県北部・鳥取県境</strong>
+      清流と杉林に囲まれた里山
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-left">
+      <div class="about-label">About the Program</div>
+      <h2 class="about-heading">
+        西粟倉村だから、<br><em>見えてくるものがある。</em>
+      </h2>
+      <p class="about-text">
+        異端児・JR西日本・Loohcs志塾が共同設計した探究型学習プログラム。<br><br>
+        岡山県の小さな山村・西粟倉村をフィールドに、<strong>実際に動く事業者・移住者・職人</strong>から直接学びながら、自分だけの「問い」と「答え」を見つけていく体験型プログラムです。<br><br>
+        総合型選抜入試（AO推薦）で求められる<strong>「本物の探究力」</strong>を、教室ではなく現場で養います。
+      </p>
+    </div>
+    <div class="about-features">
+      <div class="feature-item">
+        <div class="feature-icon">📰</div>
+        <div class="feature-text">
+          <h4>STEP 1｜ニュースから「問い」を見つける</h4>
+          <p>5年・200件のニュースを読み解き、社会の変化と自分の興味が重なる探究テーマを発見してみよう。</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🌲</div>
+        <div class="feature-text">
+          <h4>STEP 2｜西粟倉村で「リアル」を体験する</h4>
+          <p>林業・起業・移住・福祉—現場の人の言葉は、教科書には載っていない。直接会いに行こう。</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">✍️</div>
+        <div class="feature-text">
+          <h4>STEP 3｜探究を「自分の言葉」にする</h4>
+          <p>体験と思考を言語化し、AO面接・小論文・志望理由書に活きる「自分だけの視点」を磨く。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FILTER ===== -->
+<section class="filter-section" id="filter">
+  <div class="filter-inner">
+    <div class="filter-row">
+      <span class="filter-label">年度</span>
+      <div class="filter-chips" id="yearChips">
+        <div class="chip chip-year active" data-year="all">すべて</div>
+        <div class="chip chip-year" data-year="2021">2021</div>
+        <div class="chip chip-year" data-year="2022">2022</div>
+        <div class="chip chip-year" data-year="2023">2023</div>
+        <div class="chip chip-year" data-year="2024">2024</div>
+        <div class="chip chip-year" data-year="2025">2025</div>
+      </div>
+      <div class="filter-search">
+        <input type="text" id="searchInput" placeholder="🔍 キーワード検索..." autocomplete="off">
+      </div>
+      <span class="filter-result-count" id="resultCount">200 件</span>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">テーマ</span>
+      <div class="filter-chips" id="themeChips">
+        <div class="chip chip-theme active" data-theme="all">📋 すべて</div>
+        <div class="chip chip-theme" data-theme="地域社会" data-bg="#2A7D4F">🏘️ 地域社会</div>
+        <div class="chip chip-theme" data-theme="環境・エネルギー" data-bg="#1E6B3C">🌲 環境・エネルギー</div>
+        <div class="chip chip-theme" data-theme="マーケティング" data-bg="#B05B00">📢 マーケティング</div>
+        <div class="chip chip-theme" data-theme="まちづくり・行政" data-bg="#1A5C8A">🏛️ まちづくり・行政</div>
+        <div class="chip chip-theme" data-theme="ものづくり" data-bg="#7A3010">🪵 ものづくり</div>
+        <div class="chip chip-theme" data-theme="先端技術" data-bg="#1C3F6E">⚙️ 先端技術</div>
+        <div class="chip chip-theme" data-theme="イノベーション" data-bg="#4A1FA8">💡 イノベーション</div>
+        <div class="chip chip-theme" data-theme="介護・看護" data-bg="#8B2040">🌸 介護・看護</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CARDS ===== -->
+<section class="cards-section">
+  <div class="cards-grid" id="cardsGrid"></div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section">
+  <div class="cta-deco">
+    <div class="cta-deco-circle"></div>
+    <div class="cta-deco-circle"></div>
+    <div class="cta-deco-circle"></div>
+  </div>
+  <div class="cta-inner">
+    <div class="cta-eyebrow">Join the Program</div>
+    <h2 class="cta-heading">
+      あなたの<em>知りたい・興味</em>を、<br>
+      西粟倉で深めてみませんか？
+    </h2>
+    <p class="cta-sub">
+      「もっと知りたい」という気持ちが、最高の探究の始まりです。
+    </p>
+    <div class="cta-sub-accent">✦ 一緒に西粟倉へ行きましょう ✦</div>
+    <div class="cta-buttons">
+      <a href="https://www.itabu-mockexam.online/" target="_blank" rel="noopener" class="btn btn-cta-primary">もっと詳しく知りたい →</a>
+      <a href="#filter" class="btn btn-cta-outline">ニュースを読み直す ↑</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div>
+    <div class="footer-logo">異端児 × Loohcs志塾 × JR西日本 探究プログラム</div>
+    <div class="footer-tagline">西粟倉村から、探究は始まる。© 2025</div>
+  </div>
+  <a href="https://www.itabu-mockexam.online/" target="_blank" rel="noopener" class="footer-cta-mini">一緒に西粟倉へ行こう →</a>
+</footer>
+
+<script>
+const THEME_COLORS = {"地域社会": "#2A7D4F", "環境・エネルギー": "#1E6B3C", "マーケティング": "#B05B00", "まちづくり・行政": "#1A5C8A", "ものづくり": "#7A3010", "先端技術": "#1C3F6E", "イノベーション": "#4A1FA8", "介護・看護": "#8B2040"};
+const THEME_ICONS  = {"地域社会": "🏘️", "環境・エネルギー": "🌲", "マーケティング": "📢", "まちづくり・行政": "🏛️", "ものづくり": "🪵", "先端技術": "⚙️", "イノベーション": "💡", "介護・看護": "🌸"};
+const NEWS_DATA    = [{"id":1,"year":"2021","theme":"地域社会","no":1,"title":"コロナ禍で地方移住希望者が急増 都市脱出の動きが初めて統計に現れる","body":"2021年、コロナ禍の影響で都市住民の地方移住意向が急上昇した。内閣府調査で東京圏在住者の約25%が地方移住に関心を示し、特に20〜40代の若年層で「自然環境の豊かな場所で働きたい」という意識の高まりが確認された。テレワーク普及が「住む場所を選べる」という実感を生み、地方移住が現実的な選択肢として浮上し始めた年となった。","glossary":[{"term":"テレワーク","explanation":"会社に通わず自宅などでインターネットを使って働く仕事スタイル"}],"nishi_main":"コロナ禍が始まる前から移住者受け入れに取り組んできた西粟倉村にとって、この年は移住相談が一気に増加した転換点だ。","nishi_hint":"「コロナ前から来た移住者」と「コロナで来た移住者」では動機がどう違うかを聞き比べると、時代の変化が見えてくる。","field_items":["移住のきっかけがコロナだった人を見つけてみよう。","コロナ前後で村への移住希望者の雰囲気の変化を聞き取ってみよう。"]},{"id":2,"year":"2021","theme":"地域社会","no":2,"title":"「関係人口」概念が広まり 地域との新しいつながり方が注目される","body":"2021年、「移住でも観光でもない第三の関係」として「関係人口」の考え方が政策・メディアで急速に広まった。国土交通省が関係人口の創出を地方創生の重点テーマに据え、都市住民が農山村と継続的に関わる仕組みを支援する事業が全国で始まった。コロナ禍でオンラインでの地域参加も広がり、物理的な移動なしに地域と繋がる新しい形も生まれた。","glossary":[{"term":"関係人口","explanation":"移住でも観光でもなく地域と継続的に関わり続ける都市住民のこと"},{"term":"地方創生","explanation":"地方の人口減少と活力低下に対応し地域を活性化するための国の政策"}],"nishi_main":"西粟倉村は「関係人口」という言葉が広まる前から、百年の森林構想への共感で繋がるサポーターを大切にしてきた。国が政策として掲げるようになった2021年、村はすでにその先を行っていた。","nishi_hint":"どんな関係人口が村と繋がっているかを現地で確かめよう。","field_items":["村のサポーター・関係人口と呼べる人たちはどんな人を直接聞いてみよう。","どんなきっかけで村と繋がり始めたを直接聞いてみよう。"]},{"id":3,"year":"2021","theme":"地域社会","no":3,"title":"地域おこし協力隊の全国人数が 5,000人を超え制度が定着","body":"2021年度末に地域おこし協力隊の累計人数が5,000人を突破し、制度の定着が確認された。コロナ禍を機に農山村への関心が高まるなか、都市から農山村への「お試し移住」として協力隊を活用する若者が増加。卒業後の定住率も60%を超え、農山村の新しい担い手として機能し始めている。","glossary":[{"term":"地域おこし協力隊","explanation":"都市から農山村に移住して地域活性化を担う最長3年の国の制度"}],"nishi_main":"西粟倉村で活躍する協力隊OBは村の産業の核を担っている。","nishi_hint":"制度がまだ成長途上だった2021年頃に来た隊員と、最近来た隊員では何が違うかを聞き比べると、時代の変化と村の変化が重なって見えてくる。","field_items":["協力隊として来て村に定着した人に「なぜ残ることにしたか」を聞いてみよう。","決め手は何だったを直接聞いてみよう。"]},{"id":4,"year":"2021","theme":"地域社会","no":4,"title":"コロナ禍でオンライン移住相談が普及 場所を問わない地域との関わり方が広がる","body":"2021年、感染対策で対面相談が難しくなった移住相談がオンラインへ移行し、全国の移住相談窓口でオンライン対応が一般化した。これにより地方移住の情報収集コストが大幅に下がり、これまでアクセスしにくかった若年層・子育て世代の移住検討が容易になった。「実際に行く前にオンラインで深く知れる」環境が整備されたことで、移住のミスマッチも減少し始めた。","glossary":[{"term":"オンライン移住相談","explanation":"インターネットを使って自宅から移住先の情報収集や相談ができる仕組み"}],"nishi_main":"西粟倉村もオンラインでの村説明会や相談会を2021年頃から積極化した。","nishi_hint":"オンラインで西粟倉を知り、現地に来て「想像通りだった・違った」という移住者の話は、情報発信の効果を測る上でとても参考になる。","field_items":["村に来る前にオンラインで情報収集した移住者に「実際に来てみての感想」を聞いてみよう。","期待と現実のギャップはあったを確かめてみよう。"]},{"id":5,"year":"2021","theme":"地域社会","no":5,"title":"農山村の空き家問題が加速 所有者不明土地が全国で急増","body":"2021年、所有者が不明なまま放置された農地・山林・空き家が全国で急増し、国土利用の大きな障壁として問題視された。相続登記の未実施・人口流出・高齢化が重なり、「誰のものかわからない土地」が農山村で増え続けている。2021年の法改正で相続登記が義務化される方針が固まり、農山村の土地流動化への期待が高まった。","glossary":[{"term":"所有者不明土地","explanation":"相続登記がされず誰のものかわからない土地。農山村で急増している"},{"term":"空き家問題","explanation":"所有者が管理しない空き家が増え地域の景観・安全を損なう社会問題"}],"nishi_main":"西粟倉村でも土地・建物の継承は重要な課題だ。移住者が古民家を活用するケースもあるが、「誰のものかわからない土地」は活用できない。","nishi_hint":"村内の空き家・空き地がどう活用されているか、また課題はどこにあるかを現地で確かめよう。","field_items":["村内の空き家や使われていない土地はどのくらいあるを確かめてみよう。","活用事例と課題を調べてみよう。"]},{"id":6,"year":"2021","theme":"環境・エネルギー","no":1,"title":"日本政府が2050年カーボンニュートラルを 正式宣言・脱炭素へ政策が大転換","body":"2021年、菅首相（当時）が2050年カーボンニュートラルの実現を国際公約として宣言し、日本の温暖化対策が大きく転換した。再生可能エネルギーの主力電源化、水素・アンモニア活用、電気自動車普及など幅広い政策が動き出し、農山村の林業・再エネ事業者にも国の強い後押しが始まった年だった。","glossary":[{"term":"カーボンニュートラル","explanation":"CO₂などの排出量と吸収量を差し引きゼロにすること"},{"term":"再生可能エネルギー","explanation":"太陽光・風力・水力・バイオマスなど繰り返し使えるエネルギーの総称"}],"nishi_main":"2050年カーボンニュートラル宣言は、西粟倉村が長年取り組んできた「百年の森林構想」と「エネルギーの自産自消」を国全体が追いかける形になった転換点だ。","nishi_hint":"「国がやっと追いついてきた」と感じた村の人の声を聞いてみよう。","field_items":["カーボンニュートラル宣言の前と後で、村のエネルギー・林業事業への問い合わせや注目の変化を聞き取ってみよう。"]},{"id":7,"year":"2021","theme":"環境・エネルギー","no":2,"title":"再生可能エネルギーの固定価格買取制度（FIT）が 見直され地域主導型へシフト","body":"2021年のFIT制度見直しで、大規模太陽光発電への優遇が縮小される一方、地域に利益が還元される「地域活用電源」が新たに位置づけられた。地域住民が出資・参画する小規模な再エネ事業が促進されるようになり、農山村での「コミュニティ電力」モデルへの関心が高まった。","glossary":[{"term":"再生可能エネルギー","explanation":"太陽光・風力・水力・バイオマスなど繰り返し使えるエネルギーの総称"},{"term":"固定価格買取制度","explanation":"再エネ電力を国が定めた価格で一定期間買い取ることを保証する制度"}],"nishi_main":"西粟倉村のバイオマス・太陽光は大規模ではなく地域密着型の「地域活用電源」そのものだ。FIT制度の変化が村のエネルギー事業にどんな影響を与えたかを確認し、「地域でエネルギーを回す」仕組みの意義を考えよう。","nishi_hint":"","field_items":["村のエネルギー事業はFIT（固定価格買取）を使っているを確かめてみよう。","制度変化の影響を担当者に聞いてみよう。"]},{"id":8,"year":"2021","theme":"環境・エネルギー","no":3,"title":"気候変動による豪雨・土砂災害が頻発 森林管理の防災機能が改めて注目","body":"2021年7月の熱海土砂災害をはじめ、全国各地で大雨・土砂崩れ・洪水が多発した。不適切な伐採跡地や間伐が遅れた森林での崩壊が確認され、「森林を適切に管理することが防災につながる」という認識が社会に広まった。林業の役割を「木材生産」だけでなく「防災・国土保全」として捉え直す議論が始まった。","glossary":[{"term":"間伐","explanation":"森林の木が密集しすぎないよう一部を切り残りの木を健全に育てること"}],"nishi_main":"西粟倉村は山地に囲まれており、大雨の際の土砂崩れリスクと隣り合わせだ。","nishi_hint":"「百年の森林構想」のもとで適切に管理された山が、災害からどう村を守っているかを実際の山を見ながら考えてみよう。","field_items":["村内で土砂崩れや水害の危険がある場所を見つけてみよう。","管理された山と放置された山で崩れやすさはどう違うを直接聞いてみよう。"]},{"id":9,"year":"2021","theme":"環境・エネルギー","no":4,"title":"木質バイオマス発電への関心が高まる 燃料調達と地域林業の連携が課題に","body":"脱炭素政策を背景に木質バイオマス発電への新規参入が2021年に相次いだ。しかし燃料となる木材の安定調達が難しく、地域の林業と一体化していない発電事業が木材を遠方から調達する「地域外流出」の問題も浮上。「地域の森林と連動したバイオマス」の重要性が改めて議論された。","glossary":[{"term":"木質バイオマス","explanation":"木材・間伐材・木くずなどを原料とするエネルギー資源"},{"term":"バイオマス","explanation":"木材や農業廃棄物など生物由来の資源。燃料や電力に活用できる"}],"nishi_main":"西粟倉村のバイオマス事業は村内の間伐材・端材を燃料にしており、燃料調達と林業が一体化している点が全国的な評価を受けている。","nishi_hint":"「燃料はどこから来ているか」を追うことで、エネルギー地産地消の実態が見えてくる。","field_items":["村のバイオマスボイラーの燃料は全て村内から調達できているを確かめてみよう。","燃料調達の現状と課題を聞いてみよう。"]},{"id":10,"year":"2021","theme":"環境・エネルギー","no":5,"title":"企業の脱炭素経営宣言が相次ぎ 森林・農山村との連携に関心が集まる","body":"2021年、大手企業が相次いでカーボンニュートラル・脱炭素経営を宣言し、CO₂吸収源としての森林への関心が急速に高まった。企業が農山村の森林保全活動にお金を出す「企業版ふるさと納税」や森林の協定管理の事例が増え、農山村の林業に新しい資金の流れが生まれ始めた。","glossary":[{"term":"カーボンニュートラル","explanation":"CO₂などの排出量と吸収量を差し引きゼロにすること"},{"term":"企業版ふるさと納税","explanation":"企業が地方自治体に寄付すると法人税が大幅控除される制度"}],"nishi_main":"企業が脱炭素のために「森林にお金を出す」という流れは西粟倉村にとっても大きなチャンスだ。","nishi_hint":"村の森林を守るためにどんな企業と連携しているか、または連携の可能性を探っているかを聞いてみよう。","field_items":["村の林業・森林保全に協力している企業を見つけてみよう。","どんな形での連携がある（または可能か）を調べてみよう。"]},{"id":11,"year":"2021","theme":"マーケティング","no":1,"title":"コロナ禍でEC・ネット通販が急拡大 農山村産品のオンライン販売が加速","body":"2021年、外出自粛の影響でEC（電子商取引）市場が大幅拡大した。農山村の産品もオンライン販売に活路を見出す事業者が急増し、生産者直販ECやSNSを活用した販売が一気に普及した。「産地・生産者の顔が見える」産品への都市消費者の需要が高まり、農山村産品のEC販売額が急増した年となった。","glossary":[{"term":"SNS","explanation":"インターネット上で人々が情報を共有・交流できるサービスの総称"},{"term":"EC","explanation":"インターネットを通じて商品を売買するオンライン通販サービス（電子商取引）"}],"nishi_main":"コロナ禍の巣ごもり需要を追い風に、西粟倉の「ようび」はECでの直販を強化した。","nishi_hint":"「コロナ前と後でEC売上はどう変わったか」を聞くと、危機が新しいビジネス機会になった実態が見えてくる。","field_items":["コロナ禍で村の産品・事業者のオンライン販売の変化を聞き取ってみよう。","EC活用で新たに繋がった顧客層を見つけてみよう。"]},{"id":12,"year":"2021","theme":"マーケティング","no":2,"title":"「応援消費」が広がる 被災地・農山村・小規模事業者への共感購買が増加","body":"コロナ禍で経営が苦しくなった飲食店・農家・農山村事業者を「応援したい」という消費行動が2021年に広がった。クラウドファンディングによる事業者支援、産品購入による農家応援、地元商店街への意識的な消費など、「誰かを支えるために買う」という動機が若年層を中心に定着し始めた。","glossary":[{"term":"クラウドファンディング","explanation":"インターネットで多くの人から少額ずつ資金を集める仕組み"},{"term":"応援消費","explanation":"共感する地域や事業者を支えたいという気持ちから行う購買行動"}],"nishi_main":"「ようび」や「森の学校」が都市の消費者から応援される背景には、「西粟倉という村の未来を一緒に支えたい」という共感がある。","nishi_hint":"応援消費として西粟倉の産品を選ぶ人にはどんな思いがあるかを考えると、マーケティングの本質が見えてくる。","field_items":["村の産品を「応援」として買ってくれるお客さんはどんな人を直接聞いてみよう。","リピーターになる理由を聞いてみよう。"]},{"id":13,"year":"2021","theme":"マーケティング","no":3,"title":"ふるさと納税の寄付額が急増 返礼品競争の過熱と地域ブランドの重要性が増す","body":"コロナ禍の外出自粛で「おうち消費」が増え、2021年のふるさと納税寄付額が前年を大幅に上回った。人気の返礼品を持つ自治体への寄付集中がさらに進む一方、返礼品の質・ストーリー・地域ブランドが差別化の鍵として認識され、地域産品のブランディングへの投資が活発化した。","glossary":[{"term":"地域ブランド","explanation":"農山村の産品・景観・文化を差別化して地域全体の価値を高める取り組み"},{"term":"ふるさと納税","explanation":"自分が選んだ自治体に寄付すると税金控除と返礼品が受けられる制度"}],"nishi_main":"西粟倉村はふるさと納税を活用しつつも、それに依存しない直販ブランド戦略を軸にしている。","nishi_hint":"「ふるさと納税に頼りすぎるリスク」と「独自ブランドを育てる意義」を事業者に聞くと、マーケティング戦略の違いが見えてくる。","field_items":["ふるさと納税で西粟倉の産品を知った人が、その後も継続購入しているケースを見つけてみよう。","きっかけから継続へのプロセスを調べてみよう。"]},{"id":14,"year":"2021","theme":"マーケティング","no":4,"title":"地域産品の「ストーリー性」が 購買決定の重要因子として定着","body":"2021年の消費者調査で、農山村産品を選ぶ際に「誰がどんな想いで作ったか」というストーリーが価格・品質と並んで重要な購買動機になっていることが確認された。生産者の顔・製造工程・地域の自然・作り手の哲学を丁寧に伝えるコンテンツマーケティングが、都市の消費者の心を動かす有力な手法として定着し始めた。","glossary":[{"term":"コンテンツマーケティング","explanation":"役に立つ情報や魅力的な記事・動画を通じて消費者の関心を引く販促手法"},{"term":"購買動機","explanation":"人が商品を買おうと思うきっかけや理由のこと"}],"nishi_main":"「ようび」の製品には「この木がどの山で育ち、誰が加工したか」というストーリーが丁寧に添えられている。","nishi_hint":"ストーリーを知った上で製品を見ると、何がどう違って感じるか——体験してみると、ストーリーマーケティングの力が実感できる。","field_items":["「ようび」の商品にはどんなストーリーが込められているを直接聞いてみよう。","そのストーリーを知った前と後で、商品の印象はどう変わるを直接聞いてみよう。"]},{"id":15,"year":"2021","theme":"マーケティング","no":5,"title":"巣ごもり需要でDIY・木工への 関心が急上昇・農山村ブランドに追い風","body":"コロナ禍の外出自粛で家で過ごす時間が増え、DIYや木工への関心が急上昇した。ホームセンターの木材売上が急増し、「本物の木の製品を使いたい」「手仕事のものを暮らしに取り入れたい」という意識が高まった。農山村の木工品・クラフト品への都市からの需要が一気に拡大した年となった。","glossary":[{"term":"農山村ブランド","explanation":"農山村の産品や地域イメージを差別化して魅力を高めるブランド戦略"}],"nishi_main":"「ようび」が手がけるヒノキ製の生活用品への問い合わせは、コロナ禍の巣ごもり需要で急増したとされる。","nishi_hint":"「コロナ禍が売上にどんな影響を与えたか」を聞くと、社会の変化がビジネスに波及する仕組みが見えてくる。","field_items":["コロナ禍でDIY・木工への関心が高まったことは「ようび」のビジネスにどんな追い風をもたらしたを直接聞いてみよう。","数字で教えてもらえるを確かめてみよう。"]},{"id":16,"year":"2021","theme":"まちづくり・行政","no":1,"title":"デジタル庁が発足 行政のデジタル化・データ連携が本格始動","body":"2021年9月、菅政権の肝いり政策としてデジタル庁が発足した。行政手続きのオンライン化・マイナンバー活用推進・自治体システムの標準化が重点課題として掲げられ、「デジタルの恩恵を全国津々浦々に届ける」という方針のもと、農山村の自治体も対応を迫られた。","glossary":[{"term":"デジタル庁","explanation":"行政デジタル化を一元的に推進するために2021年に設立された国の機関"}],"nishi_main":"西粟倉村は2009年から全村ブロードバンド整備を進め、ICTを活用したまちづくりの先進事例として知られる。デジタル庁が発足した2021年、村はすでに10年以上の実績を持っていた。「デジタル庁に村から言いたいことは何か」を役場職員に聞いてみると、現場の声が聞ける。","nishi_hint":"","field_items":["デジタル庁の発足で村の行政手続きは何か変わったを直接聞いてみよう。","国の動きと村の実態のギャップを聞いてみよう。"]},{"id":17,"year":"2021","theme":"まちづくり・行政","no":2,"title":"地方創生臨時交付金でコロナ対応と 地域振興を両立する事業が各地で展開","body":"コロナ禍への対応として国が創設した地方創生臨時交付金を活用し、農山村の自治体がWi-Fi整備・オンライン相談窓口・移住促進・産業支援など多様な事業を2021年に展開した。「コロナ禍を機に地域の課題を解決する」という発想で、デジタル化・移住促進・産業強化を一気に進めた自治体が評価された。","glossary":[{"term":"地方創生","explanation":"地方の人口減少と活力低下に対応し地域を活性化するための国の政策"}],"nishi_main":"西粟倉村もコロナ関連の交付金を活用して、村の課題解決に向けた事業を進めた。","nishi_hint":"「交付金でどんな事業をして、今何が残っているか」を聞くと、一時的な補助金を長続きするものに変えるための工夫が見えてくる。","field_items":["コロナ関連の交付金で村は何をしたを直接聞いてみよう。","補助金が終わった後も続いている取り組みを見つけてみよう。"]},{"id":18,"year":"2021","theme":"まちづくり・行政","no":3,"title":"農山村の「移住促進」条例・ 支援制度を制定する自治体が急増","body":"移住促進を自治体の重要施策として条例化する動きが2021年に加速した。移住費用補助・空き家改修支援・就業マッチング・子育て支援のセット提供など、競争力ある移住支援パッケージを整備する自治体が急増。移住希望者が複数の自治体を比較・選択する「移住先競争」が本格化した。","glossary":[{"term":"移住支援","explanation":"地方移住を希望する人に住まい・仕事・補助金などを総合的に支援する取り組み"}],"nishi_main":"西粟倉村の移住支援はどこが他の自治体と違うのか。「支援の内容」ではなく「村の文化・コミュニティ・仕事の豊かさ」で選んでもらう戦略が西粟倉の強みだ。","nishi_hint":"移住者が「なぜ他の自治体ではなく西粟倉を選んだか」を聞くとその違いが明確になる。","field_items":["他の自治体と比べて、西粟倉の移住支援の特徴は何を直接聞いてみよう。","「支援内容」以外の選ばれる理由を調べてみよう。"]},{"id":19,"year":"2021","theme":"まちづくり・行政","no":4,"title":"農山村の小学校統廃合問題が各地で深刻化 地域コミュニティの核としての学校の意義が問われる","body":"少子化により小規模校の統廃合計画が2021年に各地で動き出し、学校をなくすことへの地域住民の反発と、財政効率化を求める行政の論理がぶつかった。農山村では小学校が地域コミュニティの核であり、学校がなくなると移住者が来なくなるという現実から、「少人数でも学校を存続させる意義」が議論された。","glossary":[{"term":"コミュニティ","explanation":"地域や共通の関心でつながる人々の集まりや共同体のこと"},{"term":"統廃合","explanation":"学校や施設を整理統合してコストを削減する行政の方針"}],"nishi_main":"西粟倉村にも学校があり、その存続は村の将来と直結する。「学校がある村に移住したい」という家族は多く、学校の存続が移住促進に繋がっている面もある。","nishi_hint":"村の学校の現状と将来について、保護者や先生に聞いてみよう。","field_items":["村の学校の児童数は増えているを確かめてみよう。","減っているを確かめてみよう。","学校の存続が移住促進にどう関係しているか考えてみよう。"]},{"id":20,"year":"2021","theme":"まちづくり・行政","no":5,"title":"農山村の若者定住に向けた 「奨学金返還支援」制度が全国に広がる","body":"2021年、地方移住・就職を条件に奨学金の返還を自治体が肩代わりする「奨学金返還支援制度」を導入する都道府県・市町村が急増した。都市部の大学卒業生が奨学金の負担から農山村への移住を検討しやすくする効果があり、若者の地方定着促進策として注目を集めた。","glossary":[{"term":"奨学金返還支援","explanation":"地方移住・就職を条件に自治体が奨学金の返還を肩代わりする制度"},{"term":"奨学金","explanation":"学生が勉強できるよう国や団体が支給・貸与するお金のこと"}],"nishi_main":"奨学金の負担を抱える若者が西粟倉村に移住・就職するとき、経済的な支援があるかどうかは重要な判断材料になる。","nishi_hint":"村や岡山県の奨学金支援制度を調べてみると、移住の経済的ハードルがどう下がっているかが分かる。","field_items":["奨学金返還支援を活用して村に来た移住者を見つけてみよう。","制度を知らずに損している人はいないか調べてみよう。"]},{"id":21,"year":"2021","theme":"ものづくり","no":1,"title":"ウッドショックが発生 輸入木材の急騰で国産材への注目が一気に高まる","body":"2021年春から「ウッドショック」と呼ばれる木材価格の急騰が始まった。アメリカのコロナ禍需要拡大により輸入材の確保が困難になり、国内の住宅着工や建材価格に大打撃を与えた。この混乱を機に、安定調達できる国産材への転換を検討する住宅メーカー・工務店が急増し、国内林業地への関心が一気に高まった歴史的な転換点となった。","glossary":[{"term":"ウッドショック","explanation":"2021年に起きた輸入木材の急激な価格高騰のこと"},{"term":"産材","explanation":"山で育てた木を切り出した丸太や製材品のこと"}],"nishi_main":"ウッドショックは西粟倉の林業・製材業にとって大きな転換点だった。「あのとき何が起きたか」「どんな問い合わせが来たか」を製材所の方に聞くと、外の世界の変化が村の林業に波及する様子がリアルに感じられる。","nishi_hint":"","field_items":["ウッドショック前後で「森の学校」への問い合わせや注文の変化を聞き取ってみよう。","あの時期の木材価格の変化を教えてもらおう。"]},{"id":22,"year":"2021","theme":"ものづくり","no":2,"title":"コロナ禍で「職人の仕事」の価値が再評価 手仕事・ものづくりへの関心が上昇","body":"コロナ禍で大量生産品への不信感と、手仕事・職人技への信頼が高まった。「丁寧に作られたものを長く使いたい」「作り手の顔が見えるものを選びたい」という意識が都市の消費者に広がり、農山村の木工・漆器・陶芸・織物などの職人産品への需要が高まった。職人の仕事のSNS発信が若者の共感を呼ぶ事例も増えた。","glossary":[{"term":"大量生産","explanation":"同じ商品を機械を使って大量かつ低コストで作る生産方式"},{"term":"SNS","explanation":"インターネット上で人々が情報を共有・交流できるサービスの総称"}],"nishi_main":"「ようび」の職人が丁寧に作るヒノキ製品は、まさに「手仕事の価値」が再評価されるこの流れに乗っている。","nishi_hint":"「職人として仕事をすることへの誇りや変化」を聞くと、ものづくりの哲学が見えてくる。","field_items":["コロナ禍で「ようび」の職人への関心は高まったを確かめてみよう。","SNSや動画発信が売上や認知に与えた影響を聞いてみよう。"]},{"id":23,"year":"2021","theme":"ものづくり","no":3,"title":"木材自給率が40%を超え過去最高を更新 国産材利用拡大の成果が数字に現れる","body":"2021年の木材自給率が40%を超え、1960年代以来の高水準となった。ウッドショックによる輸入材不足が国産材利用を後押しした側面はあるが、林野庁の長年の国産材利用促進策の成果も数字に反映された。「40%を超えた」という象徴的な数字が林業関係者に自信を与え、業界全体の活性化につながった。","glossary":[{"term":"ウッドショック","explanation":"2021年に起きた輸入木材の急激な価格高騰のこと"},{"term":"木材自給率","explanation":"国内で使う木材のうち国産材でまかなえる割合のこと"}],"nishi_main":"木材自給率40%超という歴史的な数字が出た2021年、西粟倉の製材量はどうだったか。","nishi_hint":"「全国の数字と村の実感」を聞き比べると、統計の背景にあるリアルが見えてくる。","field_items":["木材自給率40%超という数字は西粟倉の現場にどう感じられたを直接聞いてみよう。","数字が示す変化を実際の仕事の変化と結びつけよう。"]},{"id":24,"year":"2021","theme":"ものづくり","no":4,"title":"林業の担い手不足解消に向け 就業支援・機械化補助が拡充","body":"2021年、農林水産省が林業の就業者確保と機械化を支援する補助事業を大幅に拡充した。林業大学校の充実・就業体験ツアーの推進・機械購入補助の拡大などが打ち出され、「若者が入れる林業」への転換が政策的に後押しされた。処遇改善も進み始め、林業の平均賃金が少しずつ上昇し始めた。","glossary":[{"term":"林業大学校","explanation":"林業の担い手を育成するために設置された専門の職業訓練校"},{"term":"処遇改善","explanation":"給与・労働条件など働く環境を良くして定着率を高める取り組み"}],"nishi_main":"西粟倉村の林業現場には若い担い手が入り始めており、機械化も進んでいる。「10年前の林業現場と今の林業現場は何が変わったか」をベテランと若手の両方に聞くと、変化の実感がリアルに伝わってくる。","nishi_hint":"","field_items":["村に林業で就職した若者を見つけてみよう。","就業のきっかけや最初の壁、今の仕事の魅力を聞いてみよう。"]},{"id":25,"year":"2021","theme":"ものづくり","no":5,"title":"「森林経営管理制度」が動き出し 市町村が山林管理の主体として機能し始める","body":"2019年に始まった「森林経営管理制度」が2021年頃から全国の市町村で実際に動き始めた。管理が困難な山林の所有者が市町村に管理を委託し、市町村が林業経営者に再委託する仕組みで、放置された山林の整備が進み始めた。農山村自治体が山林管理の主体として機能する新しい枠組みが形成されつつある。","glossary":[{"term":"森林経営管理制度","explanation":"管理困難な山林を市町村が受け林業事業者に再委託する制度"}],"nishi_main":"西粟倉村も村内の山林管理において行政・事業者・所有者の三者連携が重要だ。","nishi_hint":"「森林経営管理制度が実際に村でどう機能しているか」を聞くと、制度の理想と現実のギャップが見えてくる。","field_items":["村内の放置林・管理が難しい山林はどう管理されているを直接聞いてみよう。","行政と事業者の役割分担を教えてもらおう。"]},{"id":26,"year":"2021","theme":"先端技術","no":1,"title":"農業分野でのドローン活用が本格化 農薬散布・種まきが農山村に普及","body":"2021年、農業用ドローンの農薬散布・種まきへの活用が本格化し、農水省の補助制度拡充を受けて農山村への普及が加速した。急傾斜地・狭小圃場など人が入りにくい場所での作業もドローンが代行できるようになり、農山村の農業の安全性と効率が向上し始めた。","glossary":[{"term":"ドローン","explanation":"遠隔操作や自動制御で飛行する無人航空機。農薬散布や空撮に活用"},{"term":"農薬散布","explanation":"農作物の病害虫を防ぐため農薬を均一に散布する農作業のこと"}],"nishi_main":"西粟倉村の山間の農地は急傾斜が多く、農薬散布・作業の効率化にドローンが役立つ可能性がある。","nishi_hint":"「ドローンを使っている農家はいるか」「使ってみてどうだったか」を聞くと、技術導入のリアルが見えてくる。","field_items":["村内でドローンを農業に活用している事例を見つけてみよう。","ドローン導入のコストと効果はどう評価されているを直接聞いてみよう。"]},{"id":27,"year":"2021","theme":"先端技術","no":2,"title":"スマート農業の実証実験が全国展開 AI・IoT・センサーが農山村に入り始める","body":"農林水産省がスマート農業の社会実装を加速する「スマート農業実証プロジェクト」を全国各地で展開した2021年、農山村の農地・山林にAIカメラ・土壌センサー・気象計測機器が設置される事例が急増した。「デジタルの恩恵を農山村に届ける」という国の方針のもと、先進技術の農山村への普及が本格化した。","glossary":[{"term":"スマート農業","explanation":"AI・IoT・ドローンなどを活用して農業を効率化・自動化する取り組み"},{"term":"AIカメラ","explanation":"人工知能が映像を解析して自動で判断・検出を行うカメラ"}],"nishi_main":"西粟倉村でも農業・林業へのIoT・センサー導入の試みが始まっている。","nishi_hint":"「どんな技術を試したか、うまくいったこと・いかなかったことは何か」を聞くと、農山村での技術導入のリアルが見えてくる。","field_items":["村でスマート農業・林業の技術を試したことを見つけてみよう。","導入した技術の中で実際に役立っているものは何を直接聞いてみよう。"]},{"id":28,"year":"2021","theme":"先端技術","no":3,"title":"農山村への光ブロードバンド整備が加速 「デジタルデバイド」解消に向け国が集中投資","body":"2021年、政府が農山村の光ブロードバンド整備に向けた集中投資を打ち出し、未整備地域の解消が加速した。高速通信が整うことで遠隔医療・オンライン教育・スマート農林業の基盤が整い、農山村と都市の「デジタルデバイド（情報格差）」が縮まり始めた。","glossary":[{"term":"デジタルデバイド","explanation":"デジタル技術や情報通信を使える人と使えない人の格差"},{"term":"光ブロードバンド","explanation":"光ファイバーを使った超高速インターネット回線"}],"nishi_main":"西粟倉村は2009年に全村ブロードバンドを整備しており、この分野では全国より10年以上先行していた。","nishi_hint":"「通信インフラがあったからこそできたこと」を聞くと、通信環境の整備が村の可能性をどう広げたかが具体的にわかる。","field_items":["全村ブロードバンドが整備された後、村でどんな新しいことができるようになったを直接聞いてみよう。","通信環境が村を変えた具体例を教えてもらおう。"]},{"id":29,"year":"2021","theme":"先端技術","no":4,"title":"獣害対策にAI・センサーを活用する 実証実験が農山村各地で始まる","body":"シカ・イノシシ・クマなどによる農作物被害が深刻化するなか、2021年にAI画像認識とセンサーカメラを組み合わせた獣害対策の実証実験が全国の農山村で始まった。従来の罠・柵の管理に加えてデジタル技術を組み合わせることで、被害面積の縮小と労力の軽減が期待された。","glossary":[{"term":"センサー","explanation":"温度・湿度・位置など環境の情報をデジタルデータとして取得する機器"},{"term":"獣害対策","explanation":"シカ・イノシシなどによる農作物被害を防ぐための取り組み全般"}],"nishi_main":"西粟倉村でもシカ・イノシシによる農作物被害が深刻な問題になっている。","nishi_hint":"「年間の被害額はいくらか」「どんな対策をしているか」を聞くと、山と農地が隣接する農山村ならではの課題の深刻さが実感できる。","field_items":["村で最も深刻な獣害は何（シカ・イノシシ・クマ）を直接聞いてみよう。","デジタル技術を獣害対策に使っている事例を見つけてみよう。"]},{"id":30,"year":"2021","theme":"先端技術","no":5,"title":"林業でのICT活用が進み スマートフォン・タブレットが作業現場に普及","body":"2021年、林業現場でのスマートフォン・タブレットを使った作業記録・森林情報管理・発注管理が普及し始めた。紙と口頭で行われてきた現場管理がデジタルデータに置き換わり始め、若い林業従事者が「デジタルツールが普通に使える職場」を選ぶ傾向も見られるようになった。","glossary":[{"term":"スマートフォン","explanation":"高機能なソフトウェアが動く携帯電話。アプリで多様な用途に使える"},{"term":"タブレット","explanation":"画面をタッチ操作する平板型のコンピュータ端末"}],"nishi_main":"西粟倉の林業現場でスマホやタブレットはどう使われているか。","nishi_hint":"「10年前は全部紙だった」というベテランと「最初からデジタルが当たり前」という若手の話を聞き比べると、現場のデジタル化の進み方が見えてくる。","field_items":["林業の現場でデジタルツールはどう使われているを直接聞いてみよう。","使い始めて便利になったこと・難しかったことを聞いてみよう。"]},{"id":31,"year":"2021","theme":"イノベーション","no":1,"title":"コロナ禍でスタートアップの農山村移転・ 分散拠点化が加速","body":"テレワークの普及により東京のスタートアップが本社機能を地方に移転したり、農山村にサテライトオフィスを設ける「分散型経営」が2021年に広がった。都市の高い賃料・生活コストから脱出しつつ、自然豊かな環境で働く「コロナ移転スタートアップ」が農山村に新しいビジネスと雇用をもたらした。","glossary":[{"term":"サテライトオフィス","explanation":"企業の本社とは別の場所に設ける少人数の業務拠点"},{"term":"スタートアップ","explanation":"革新的なビジネスで急成長を目指す新興企業のこと"}],"nishi_main":"西粟倉村にも都市のスタートアップや企業がサテライトオフィスを構えた事例が出てきている。","nishi_hint":"「都市の企業が村に来ることで村に何がもたらされたか」を聞くと、農山村イノベーションの新しい形が見えてくる。","field_items":["村に拠点を移した・分散した都市企業を見つけてみよう。","村と都市をつなぐことで新しいビジネスが生まれた事例を教えてもらおう。"]},{"id":32,"year":"2021","theme":"イノベーション","no":2,"title":"農山村でのクラウドファンディング活用が急増 地域プロジェクトへの共感資金が集まる","body":"コロナ禍でイベント・観光が困難になった農山村事業者がクラウドファンディングで都市の応援者から資金を集める事例が2021年に急増した。「プロジェクトのストーリーへの共感」が資金調達の鍵となり、地域の課題解決・伝統文化継承・新事業立上げなどのプロジェクトに全国から支援が集まった。","glossary":[{"term":"クラウドファンディング","explanation":"インターネットで多くの人から少額ずつ資金を集める仕組み"}],"nishi_main":"西粟倉の事業者がクラウドファンディングを使ったことはあるか。","nishi_hint":"「支援してくれた人はどんな人か」「その後も繋がりが続いているか」を聞くと、クラウドファンディングが関係人口づくりにも機能する実態が見えてくる。","field_items":["村の事業者でクラウドファンディングを活用した例を見つけてみよう。","支援者との関係がその後どう続いているかを調べてみよう。"]},{"id":33,"year":"2021","theme":"イノベーション","no":3,"title":"農山村の「ソーシャルビジネス」が 注目され資金・人材が流入し始める","body":"地域課題を事業で解く「ソーシャルビジネス」「社会的企業」への関心が2021年に高まり、農山村に拠点を置く事業者への取材・投資・就職希望が増加した。ESG投資の広がりとともに「社会に良いビジネス」への資金流入が始まり、農山村のソーシャルビジネスが新しい投資先として認知され始めた。","glossary":[{"term":"ソーシャルビジネス","explanation":"社会課題をビジネスとして解決する企業・NPOの活動"},{"term":"ESG投資","explanation":"環境・社会・企業統治を重視してお金を投じる投資スタイル"}],"nishi_main":"西粟倉の「ようび」「森の学校」「エーゼログループ」はソーシャルビジネスの代表例だ。","nishi_hint":"「ビジネスと社会貢献をどう両立しているか」を聞くと、単なる利益追求ではない農山村経営の哲学が見えてくる。","field_items":["村の事業者は「社会課題を解く」という意識で仕事をしているを確かめてみよう。","ビジネスと社会貢献のバランスをどう考えているか聞いてみよう。"]},{"id":34,"year":"2021","theme":"イノベーション","no":4,"title":"地方移住×副業・フリーランスの組み合わせが 「新しい農山村での生き方」として定着","body":"テレワーク・副業解禁の流れを受け、農山村に移住しながら都市の仕事をオンラインで続けつつ、地域の農業や観光にも関わる「複業農山村ライフ」が2021年に実現可能な生き方として広まった。一つの仕事・収入源に依存しない複数の事業を組み合わせる生き方が、農山村でのリスク分散にも機能することが認識された。","glossary":[{"term":"フリーランス","explanation":"特定の会社に属さず個人として仕事を請け負う働き方"},{"term":"テレワーク","explanation":"会社に通わず自宅などでインターネットを使って働く仕事スタイル"}],"nishi_main":"西粟倉村の移住者のなかには「都市での仕事をリモートで続けながら村で農業もする」という人が増えている。","nishi_hint":"「複数の仕事をどうやって組み合わせているか」を聞くと、新しい農山村での生き方のモデルが見えてくる。","field_items":["村内で複数の仕事を掛け持ちしている移住者を見つけてみよう。","どんな組み合わせが成り立っているを直接聞いてみよう。","うまくいく秘訣はを確かめてみよう。"]},{"id":35,"year":"2021","theme":"イノベーション","no":5,"title":"農山村×テクノロジーの融合で 「アグリテック」スタートアップが急増","body":"農業・林業の課題をテクノロジーで解く「アグリテック」スタートアップへの投資が2021年に急増した。センサー・AIを使った精密農業・自動収穫ロボット・農産品の品質検査AIなど多様な技術が生まれ、農山村の課題を事業機会として捉える起業家が増えた。都市のエンジニアが農山村に移住してアグリテックを起業するケースも出始めた。","glossary":[{"term":"スタートアップ","explanation":"革新的なビジネスで急成長を目指す新興企業のこと"},{"term":"アグリテック","explanation":"農業の課題をAI・ドローンなどのテクノロジーで解く新産業"}],"nishi_main":"「農業や林業の課題をテクノロジーで解きたい」という都市のエンジニアが西粟倉を訪ねてくるケースはある？「どんなテクノロジーが村の課題を解決できるか」を現場で考えると、起業アイデアの種が見つかるかもしれない。","nishi_hint":"","field_items":["村の農業・林業でテクノロジーで解決したい課題はどこにあるを直接聞いてみよう。","アグリテック起業家に村のどの課題を解いてほしいか考えてみよう。"]},{"id":36,"year":"2021","theme":"介護・看護","no":1,"title":"コロナ禍が介護施設に打撃 面会制限・クラスターで高齢者の孤立が深刻化","body":"2021年、コロナ禍の感染対策で介護施設での家族面会が制限され、入所者の孤立・認知機能低下・精神的な不調が深刻化した。「施設に入れてしまったら会えなくなる」という恐れから在宅ケアを選ぶ家族も増え、「最後まで地域で暮らす」ことへの関心が高まった。","glossary":[{"term":"クラスター","explanation":"特定の場所で感染症が集中して広がった集団感染のこと"},{"term":"介護施設","explanation":"高齢者や障がい者が生活支援・医療ケアを受けながら暮らす施設"}],"nishi_main":"西粟倉村では施設に入らず地域で暮らし続ける高齢者が多い。","nishi_hint":"コロナ禍を経て「地域で暮らすことの大切さ」を村の人はどう感じたか——特に介護に関わる方に聞くと、農山村型ケアの価値が改めて見えてくる。","field_items":["コロナ禍で村の高齢者ケアの変化を聞き取ってみよう。","施設に頼らず地域で支える仕組みはコロナでどう機能したを直接聞いてみよう。"]},{"id":37,"year":"2021","theme":"介護・看護","no":2,"title":"農山村の介護予防モデルが注目される 「元気なうちから地域で役割を」が健康長寿の鍵に","body":"2021年、農山村の高齢者が都市部の同年代より健康で活動的であることを示す研究データが複数発表された。「毎日歩く・農作業をする・人と話す・旬のものを食べる」という農山村の生活スタイルが、認知症・生活習慣病・孤立死の予防に高い効果を持つと確認された。","glossary":[{"term":"健康長寿","explanation":"病気を予防しながら長く元気に生きること。農山村での実践が注目される"},{"term":"介護予防","explanation":"要介護状態になることを防ぎ高齢者が自立して生活できるよう支援すること"}],"nishi_main":"西粟倉村の高齢者が元気に活動している理由を実際に見て・聞いてみよう。","nishi_hint":"「農作業をしている80代のおじいちゃん」「集落の集まりに欠かさず参加するおばあちゃん」の生活から、健康長寿のヒントが見えてくる。","field_items":["村の元気な高齢者に「一日の過ごし方」を聞いてみよう。","都市の高齢者との生活スタイルの違いはどこにあるを直接聞いてみよう。"]},{"id":38,"year":"2021","theme":"介護・看護","no":3,"title":"地域包括ケア「2025年問題」への対応が 本格化・団塊世代が後期高齢者へ","body":"2025年に団塊世代が全員75歳以上（後期高齢者）となる「2025年問題」に向けた医療・介護体制の整備が2021年に本格化した。施設の整備だけでは対応しきれないとして、地域全体で高齢者を支える地域包括ケアシステムの充実が急務とされ、農山村でも体制整備が加速した。","glossary":[{"term":"地域包括ケア","explanation":"医療・介護・生活支援を一体化して高齢者を地域全体で支える仕組み"}],"nishi_main":"「2025年問題」は全国的な課題だが、すでに高齢化率が高い農山村にとっては「先に経験してきた問題」でもある。西粟倉村が先行して取り組んできた地域包括ケアの工夫を、都市が学べることはたくさんある。","nishi_hint":"","field_items":["村の高齢化率は全国平均と比べてどのくらい高いを確かめてみよう。","農山村が先行して経験してきた高齢社会の課題と対策を整理してみよう。"]},{"id":39,"year":"2021","theme":"介護・看護","no":4,"title":"テクノロジーを活用した在宅見守りサービスが 農山村に普及し始める","body":"独居高齢者の見守りにIoTセンサー・GPS・スマートスピーカーを活用するサービスが2021年に農山村への普及を始めた。電気のスイッチ・冷蔵庫の開閉・トイレの使用状況などから「今日も元気」を確認できる仕組みは、遠くに住む家族の不安を和らげ、高齢者が一人で暮らし続けられる環境づくりに貢献した。","glossary":[{"term":"IoTセンサー","explanation":"インターネットにつながって環境データをリアルタイムで送信するセンサー"},{"term":"センサー","explanation":"温度・湿度・位置など環境の情報をデジタルデータとして取得する機器"}],"nishi_main":"西粟倉村でも独居高齢者の見守りは重要な課題だ。","nishi_hint":"テクノロジーによる見守りと、近所の人による声かけ・訪問の違いと補完関係を考えると、「人の温かさとテクノロジーの効率」のバランスが見えてくる。","field_items":["村で独居高齢者の見守りはどうやっているを直接聞いてみよう。","テクノロジーと人の繋がりはどう組み合わされているを直接聞いてみよう。"]},{"id":40,"year":"2021","theme":"介護・看護","no":5,"title":"「農福連携」の取り組みが全国で急拡大 障がい者・高齢者が農業で生き生きと働く","body":"障がい者・高齢者が農業に参加することで生きがいを得ながら農家の人手不足も解消する「農福連携」の取り組みが2021年に全国で急拡大した。農林水産省が農福連携推進を重点施策として掲げ、先進事例の全国展開・補助金の拡充が進んだ。農山村の農業が福祉の場としても機能し始めた。","glossary":[{"term":"農福連携","explanation":"障がい者・高齢者が農業に参加し生きがいと農家の人手不足を解決する取り組み"}],"nishi_main":"西粟倉村でも農業と福祉を結びつける可能性は十分にある。「障がいのある方や高齢者が農作業に参加している事例はあるか」「農福連携をやってみたいと思っている人はいるか」を聞いてみると、村の可能性が広がる。","nishi_hint":"","field_items":["村内で農福連携の取り組みを見つけてみよう。","農業が生きがいや社会参加の場として機能している事例を探してみよう。"]},{"id":41,"year":"2022","theme":"地域社会","no":1,"title":"コロナ明けの移住実行者が急増 「考えていた移住」が「実行する移住」へ","body":"コロナ禍で移住を「検討」していた都市住民が、行動制限の緩和とともに2022年に「実行」に移るケースが急増した。移住相談から実際の転入に至る転換率が高まり、特に子育て世代が自然環境・教育環境を求めて農山村を選ぶ傾向が鮮明になった。岡山・長野・宮崎が移住先として人気を集め、農山村への人口流入が明確なトレンドとして定着した。","glossary":[{"term":"移住ブーム","explanation":"特定の時期に地方移住を希望・実行する人が急増する社会現象"},{"term":"子育て世代","explanation":"子育て中の30〜40代の世代。教育環境を重視して移住先を選ぶ傾向が強い"}],"nishi_main":"「考えていたが、コロナ明けにやっと動いた」という移住者が西粟倉にも来ているはずだ。","nishi_hint":"移住を決断した具体的なきっかけを聞くと、「情報→共感→行動」というプロセスがどう機能しているかが見えてくる。","field_items":["2022年頃に移住してきた人に「なぜその年に動いたか」を聞いてみよう。","コロナ明けが背中を押した経験を教えてもらおう。"]},{"id":42,"year":"2022","theme":"地域社会","no":2,"title":"東京一極集中が初めて是正の兆し 地方圏の転入超過が注目される","body":"2022年の人口移動データで、コロナ禍を経て東京都の転出超過傾向が続き、地方圏への人口分散の動きが継続していることが確認された。特に30代子育て世代の地方移住が顕著で、政府が長年取り組んできた「東京一極集中の是正」が統計上初めて現れ始めた歴史的な年となった。","glossary":[{"term":"転入超過","explanation":"ある地域へ引っ越してくる人がでていく人より多い状態のこと"},{"term":"一極集中","explanation":"人口・企業・機能などが特定の場所（東京など）に集中する現象"}],"nishi_main":"東京一極集中の是正という全国的なトレンドの中で、西粟倉村はどんな位置づけにあるか。","nishi_hint":"「村に来る前はどこに住んでいたか」を移住者に聞くと、人口移動の流れが村レベルで見えてくる。","field_items":["村への移住者の出身地はどこが多いを直接聞いてみよう。","東京・大阪などの大都市から来る人はどれくらいいるを直接聞いてみよう。"]},{"id":43,"year":"2022","theme":"地域社会","no":3,"title":"「コミュニティ疲れ」と「つながりの再構築」 農山村のコミュニティが都市住民に刺さる","body":"コロナ禍でSNS・オンラインのつながりが増えた一方、「本物の人間関係」への渇望が都市住民に広がった2022年。農山村の濃密な対面コミュニティ・近所付き合い・祭りへの参加が「失われた繋がりを取り戻す場」として都市住民の関心を集め、移住の動機として「コミュニティ」が急浮上した。","glossary":[{"term":"コミュニティ","explanation":"地域や共通の関心でつながる人々の集まりや共同体のこと"},{"term":"SNS","explanation":"インターネット上で人々が情報を共有・交流できるサービスの総称"}],"nishi_main":"西粟倉村の「人の繋がりの濃さ」は移住者が村を選ぶ大きな理由のひとつだ。","nishi_hint":"「都市とは違う人間関係の在り方」を移住者と元からの村民の両方から聞くと、農山村コミュニティの魅力と難しさが両方見えてくる。","field_items":["都市から来た移住者は村の人間関係をどう感じているを直接聞いてみよう。","濃いコミュニティの「良い面」と「大変な面」を正直に聞いてみよう。"]},{"id":44,"year":"2022","theme":"地域社会","no":4,"title":"農山村の「子育て移住」が急増 自然教育・少人数学級を求める親が全国から集まる","body":"2022年、子どもの教育環境を重視して農山村を選ぶ「子育て移住」が急増した。自然のなかで体を動かす・少人数学級でのきめ細かい指導・地域と関わる体験学習を求める親が全国から農山村に移住し、複式学級の小学校がある村に子育て世代が集まる現象が生まれた。","glossary":[{"term":"複式学級","explanation":"異なる学年の児童が同じ教室で一緒に学ぶ少人数学校の学習形態"}],"nishi_main":"「子どもにここで育ってほしい」と思って西粟倉に来た家族はいる？「村の学校・自然・コミュニティが子どもにどんな影響を与えているか」を子育て中の移住者に聞くと、農山村教育の価値が見えてくる。","nishi_hint":"","field_items":["子育てを理由に移住してきた家族を見つけてみよう。","村での子育ての「都市にはない魅力」をリストアップしてみよう。"]},{"id":45,"year":"2022","theme":"地域社会","no":5,"title":"「転職なき移住」が普及 リモートワーク活用で仕事をそのままに農山村へ","body":"2022年、仕事を変えずにリモートワークを活用して農山村に移住する「転職なき移住」が広く普及した。これまで「農山村に移住＝農業や地域の仕事に転職」という固定観念があったが、都市の仕事を続けながら農山村に住む選択肢が一般化し、移住のハードルが大幅に下がった。","glossary":[{"term":"リモートワーク","explanation":"会社に通わず自宅などでインターネットを使って働く仕事スタイル"},{"term":"転職なき移住","explanation":"今の仕事を変えずにリモートワークを活用して農山村へ移住するスタイル"}],"nishi_main":"西粟倉村にも「東京の会社に在籍したまま村に住んでいる」移住者がいる可能性がある。","nishi_hint":"「都市の仕事と村の生活を両立するコツ」を聞くと、新しい働き方と住み方の可能性が見えてくる。","field_items":["リモートワークで都市の仕事を続けながら村に住んでいる人を見つけてみよう。","どんな仕事をしていて、村での生活とどう組み合わせているを直接聞いてみよう。"]},{"id":46,"year":"2022","theme":"環境・エネルギー","no":1,"title":"ロシアのウクライナ侵攻でエネルギー危機が深刻化 再生可能エネルギーの重要性が世界で高まる","body":"2022年2月のロシアによるウクライナ侵攻を受け、世界的なエネルギー価格の急騰が始まった。化石燃料への依存リスクが改めて浮き彫りになり、再生可能エネルギーへの移行を急ぐ動きが各国で加速した。日本でも電気・ガス・石油の価格が急上昇し、「エネルギーを地域で自給できる農山村」への注目が急激に高まった。","glossary":[{"term":"再生可能エネルギー","explanation":"太陽光・風力・水力・バイオマスなど繰り返し使えるエネルギーの総称"},{"term":"化石燃料","explanation":"石炭・石油・天然ガスなど地中に埋まった過去の生物由来の燃料"}],"nishi_main":"エネルギー価格高騰は農山村の生活にも直撃した。しかし木質バイオマスで熱を自給している西粟倉村は、その影響を一定程度抑えられた部分もある。","nishi_hint":"「エネルギー危機のとき、村は何を感じ・何をしたか」を聞いてみよう。","field_items":["2022年のエネルギー価格高騰は村の生活・事業にどんな影響を与えたを直接聞いてみよう。","バイオマスがどれだけ助けになったか数字で確認しよう。"]},{"id":47,"year":"2022","theme":"環境・エネルギー","no":2,"title":"「電力の地産地消」モデルへの関心が急上昇 農山村の再エネが改めて評価される","body":"エネルギー価格高騰を受け、地域で発電した電力を地域で使う「電力の地産地消」への関心が2022年に急上昇した。地域新電力・コミュニティ電力・自家消費型太陽光発電のシステムが農山村に普及し始め、「外から買わなくていいエネルギー」を実現する自治体・事業者が増加した。","glossary":[{"term":"コミュニティ電力","explanation":"地域住民が主体となって再生可能エネルギーを発電・利用する仕組み"},{"term":"コミュニティ","explanation":"地域や共通の関心でつながる人々の集まりや共同体のこと"}],"nishi_main":"西粟倉村のエネルギー循環モデルは、まさに電力の地産地消の先行事例だ。「村のエネルギー収支はどうなっているか——どれだけ自給して、どれだけ外から買っているか」を数字で確認してみよう。","nishi_hint":"","field_items":["村のエネルギー自給率は何%くらいを直接聞いてみよう。","バイオマス・太陽光を合わせるとどこまで自給できているを直接聞いてみよう。"]},{"id":48,"year":"2022","theme":"環境・エネルギー","no":3,"title":"GX（グリーントランスフォーメーション）が 政策の最重要テーマに浮上","body":"2022年末、岸田政権がGX推進を国家戦略として本格化し、今後10年間で150兆円以上のGX投資を誘発する計画が打ち出された。カーボンプライシング導入・再エネ拡大・省エネ推進・水素活用など幅広い施策が議論され、林業・農業を含む農山村産業も脱炭素化の担い手として位置づけられた。","glossary":[{"term":"グリーントランスフォーメーション","explanation":"化石燃料から再生可能エネルギーへの経済・産業の大転換"},{"term":"カーボンプライシング","explanation":"CO₂の排出に価格をつけ排出削減を経済的に促す政策手法"}],"nishi_main":"GXが国家戦略になったことで、西粟倉村が長年実践してきた「森とエネルギーの循環」が国全体の政策と一致するようになった。","nishi_hint":"「GXという言葉が広まって、村の取り組みへの見られ方は変わったか」を聞いてみよう。","field_items":["GX政策が始まって、村のエネルギー・林業事業にどんな変化が起きたを直接聞いてみよう。","国の政策と村の実践の接点はどこにあるを直接聞いてみよう。"]},{"id":49,"year":"2022","theme":"環境・エネルギー","no":4,"title":"森林吸収クレジットへの企業需要が拡大 農山村に新たなビジネスチャンスが生まれる","body":"2022年、カーボンニュートラル宣言企業が増えるなか、CO₂オフセットのために森林吸収クレジットを購入したい企業需要が急拡大した。J-クレジット制度への申請件数が急増し、山林を多く持つ農山村自治体・事業者にとって「森がお金になる」新しいビジネスモデルが現実味を帯びてきた。","glossary":[{"term":"カーボンニュートラル","explanation":"CO₂などの排出量と吸収量を差し引きゼロにすること"},{"term":"森林吸収クレジット","explanation":"森林のCO₂吸収量を認証し企業が購入できる排出権のこと"}],"nishi_main":"面積の95%が森林の西粟倉村は、クレジット発行のポテンシャルが全国屈指だ。","nishi_hint":"「クレジット化の検討はどこまで進んでいるか」「計算してみると年間いくらになるか」を聞くと、村の新しい収益の可能性が具体的に見えてくる。","field_items":["西粟倉の森林が吸収するCO₂を全てクレジット化したら年間いくらになるを直接聞いてみよう。","計算して村の他の収入と比較してみよう。"]},{"id":50,"year":"2022","theme":"環境・エネルギー","no":5,"title":"洋上風力発電の整備計画が本格化 再エネの主力電源化に向けた議論が加速","body":"2022年、政府が洋上風力発電の大規模整備計画を打ち出し、再エネの主力電源化に向けた取り組みが加速した。太陽光・風力・バイオマスなどを組み合わせた電力ミックスで安定した電力供給を実現する構想が具体化し始め、農山村のバイオマス・小水力が系統全体の「調整力」として評価されるようになった。","glossary":[{"term":"バイオマス","explanation":"木材や農業廃棄物など生物由来の資源。燃料や電力に活用できる"},{"term":"洋上風力","explanation":"海上に風車を設置して発電する再生可能エネルギーの一形態"}],"nishi_main":"西粟倉村の木質バイオマス発電・熱供給は、大規模な洋上風力とは対極にある「地域密着の小さなエネルギー」だ。","nishi_hint":"大きなエネルギーと小さなエネルギーの違いと補完関係について、村のエネルギー担当者に聞いてみよう。","field_items":["地域の小さなバイオマスと国の大きな洋上風力はどう補完し合えるを直接聞いてみよう。","エネルギーの規模と地域の関係を考えてみよう。"]},{"id":51,"year":"2022","theme":"マーケティング","no":1,"title":"円安が加速しインバウンドが急回復 農山村への外国人旅行者が増加し始める","body":"2022年10月の水際対策緩和とともに訪日外国人が急回復し始めた。記録的な円安も追い風となり、「本物の日本」を求める外国人旅行者が農山村にも足を運び始めた。農林業体験・伝統工芸・古民家ステイなど都市では体験できないコンテンツへの需要が急増し、農山村観光の新しい可能性が開けた。","glossary":[{"term":"インバウンド","explanation":"日本を訪れる外国人旅行者・観光客のこと"},{"term":"円安","explanation":"円の価値が下がり外国通貨に対して円で多く支払う状態"}],"nishi_main":"2022年の水際対策緩和以降、西粟倉村に外国人訪問者は来ている？「外国人に村を体験してもらった事例」から、どんなことが喜ばれてどんな課題があるかを聞いてみよう。","nishi_hint":"","field_items":["村を訪れた外国人を見つけてみよう。","外国語での情報発信・受け入れ体制はどこまで整っているを直接聞いてみよう。"]},{"id":52,"year":"2022","theme":"マーケティング","no":2,"title":"物価高騰による消費者の「節約志向」と 地域産品の「本物志向」が共存","body":"2022年、物価高騰が家計を直撃し消費者の節約志向が強まった一方、「安いものより本物を少し」という意識も同時に広がった。量より質・長く使える・ストーリーがある産品への需要は底堅く推移し、農山村の高品質な産品は価格高騰のなかでも一定のファンを維持した。","glossary":[{"term":"物価高騰","explanation":"生活に必要な商品やサービスの価格が急激に上がること"}],"nishi_main":"物価高騰が進む中、「ようび」のような比較的高価な木工品の需要はどう変化したか。","nishi_hint":"「節約志向と本物志向の両立」という消費者心理をどう読んで販売戦略に活かしているかを聞いてみよう。","field_items":["物価高騰が村の産品販売に与えた影響はを確かめてみよう。","高くても売れる理由と、価格に敏感な顧客への対応をどう考えているを直接聞いてみよう。"]},{"id":53,"year":"2022","theme":"マーケティング","no":3,"title":"TikTok・ショート動画を活用した 地域PR・農山村発信が急拡大","body":"2022年、TikTokをはじめとするショート動画プラットフォームが若年層に急速に普及し、農山村の事業者・地域おこし協力隊が林業・農業・暮らしの魅力を短い動画で発信するケースが急増した。1分以内の動画が数万〜数百万回再生され、農山村の認知度が一気に全国・世界に広がる事例が相次いだ。","glossary":[{"term":"地域おこし協力隊","explanation":"都市から農山村に移住して地域活性化を担う最長3年の国の制度"}],"nishi_main":"西粟倉の事業者はTikTokやショート動画を活用しているか。","nishi_hint":"「動画で発信したことで何が変わったか——新規顧客・移住問い合わせ・メディア取材など」を聞くと、短い動画の威力が数字で見えてくる。","field_items":["村の事業者のSNS・動画発信の現状を調べてみよう。","どんな投稿が最も反応を得ているを直接聞いてみよう。","なぜそれが刺さっているか考えよう。"]},{"id":54,"year":"2022","theme":"マーケティング","no":4,"title":"「ローカルD2C」が全国に広がる 農山村から消費者への直接販売が定着","body":"2022年、農山村の事業者が仲介業者を介さず消費者に直接届けるD2C（ダイレクト・トゥ・コンシューマー）モデルが全国で定着した。自社ECサイト・Instagram販売・定期便サービスを組み合わせたローカルD2Cにより、農山村事業者の手取り収益が向上し、消費者との直接的な関係構築が進んだ。","glossary":[{"term":"D2C","explanation":"メーカーや農家が仲介業者を通さず消費者に直接販売する方式"},{"term":"EC","explanation":"インターネットを通じて商品を売買するオンライン通販サービス（電子商取引）"}],"nishi_main":"「ようび」は早くからD2Cを実践している先進事例だ。","nishi_hint":"「仲介業者を通す場合とD2Cの収益の違い」「顧客との関係の違い」を具体的に教えてもらうと、D2Cの本当の価値が数字と体感で理解できる。","field_items":["「ようび」のD2Cの仕組みを詳しく教えてもらおう。","年間の売上に占めるEC直販の割合はどのくらいを確かめてみよう。"]},{"id":55,"year":"2022","theme":"マーケティング","no":5,"title":"農山村産品の「サブスクリプション定期便」が 都市の若年層に普及","body":"農山村の旬の食材・加工品・クラフト品を毎月定期的に届けるサブスクリプション型サービスが2022年に都市の若年層に広まった。「地域を応援しながら季節の恵みを楽しむ」という共感消費の形として定着し、農山村事業者にとって安定した継続収益を生む新しいビジネスモデルとして注目された。","glossary":[{"term":"サブスクリプション","explanation":"月額など定額料金を払うことで継続してサービスを利用できる仕組み"}],"nishi_main":"西粟倉の事業者でサブスクリプション型のサービスを試みている例はあるか。","nishi_hint":"「定期的に届け続けることの難しさ」と「安定収益の良さ」のバランスを聞くと、農山村でのサブスク事業の現実が見えてくる。","field_items":["村の産品・サービスでサブスク型に向いているものを見つけてみよう。","継続購入してもらうためにどんな工夫が必要か考えてみよう。"]},{"id":56,"year":"2022","theme":"まちづくり・行政","no":1,"title":"デジタル田園都市国家構想が本格始動 農山村のデジタル化に国が集中投資","body":"2022年、岸田政権がデジタル田園都市国家構想を本格始動させ、農山村へのデジタルインフラ整備に向けた大規模な交付金制度を打ち出した。遠隔医療・オンライン教育・農林業スマート化・行政デジタル化を一体的に推進する計画が各都道府県・市町村で動き出し、農山村の変革が政策的に後押しされる環境が整った。","glossary":[{"term":"デジタル田園都市","explanation":"農山村にもデジタルの恩恵を届けようとする国の政策構想"},{"term":"遠隔医療","explanation":"インターネットを通じて離れた場所から医師の診察を受けること"}],"nishi_main":"デジタル田園都市国家構想が本格化した2022年、西粟倉村はすでに10年以上の先行事例を持っていた。","nishi_hint":"「村が先にやってきたことを国が政策にした」という体験を担当者に聞くと、政策と現場の関係が面白く見えてくる。","field_items":["デジタル田園都市国家構想の交付金を村は申請したを確かめてみよう。","国の政策と村がやりたいことはうまく合っているを確かめてみよう。"]},{"id":57,"year":"2022","theme":"まちづくり・行政","no":2,"title":"農山村への「企業版ふるさと納税」が拡充 民間資金が農山村の課題解決に流れ込む","body":"2022年の税制改正で企業版ふるさと納税の寄附上限が拡充され、大企業が農山村自治体の地方創生事業に資金を提供しやすくなった。林業・移住促進・教育・福祉など多様な分野でのプロジェクトに民間資金が流れ込み、行政予算だけでは難しかった事業が実現する事例が増えた。","glossary":[{"term":"企業版ふるさと納税","explanation":"企業が地方自治体に寄付すると法人税が大幅控除される制度"},{"term":"ふるさと納税","explanation":"自分が選んだ自治体に寄付すると税金控除と返礼品が受けられる制度"}],"nishi_main":"西粟倉村に企業版ふるさと納税を通じて資金を提供している企業はあるか。","nishi_hint":"「どんな企業がなぜ村に投資しているか」を聞くと、農山村に共感するビジネスの動機が見えてくる。","field_items":["村への企業版ふるさと納税の実績を調べてみよう。","どんな企業がどんな目的で支援しているを直接聞いてみよう。"]},{"id":58,"year":"2022","theme":"まちづくり・行政","no":3,"title":"過疎地域の「自動運転バス」実証実験が 各地で始まる・移動問題解決の切り札として期待","body":"交通空白地帯を抱える農山村での自動運転バス・電動カートの実証実験が2022年に全国各地で始まった。運転手不足と路線バス廃止が深刻化するなか、自動運転技術が「車を運転できない高齢者の移動手段」として農山村に希望をもたらした。まだ実証段階だが、2025〜30年の実用化に向けた取り組みが加速した。","glossary":[{"term":"自動運転","explanation":"車が人の操作なしにセンサーとAIで安全に走行する技術"}],"nishi_main":"西粟倉村の高齢者が車を運転できなくなったときの移動手段は？自動運転が実用化されたら村の何が変わるか——「移動が難しい」という現実を抱える村の人と一緒に考えてみよう。","nishi_hint":"","field_items":["車を運転できない村の高齢者はどうやって移動しているを直接聞いてみよう。","自動運転が実現したら何が変わると思うを直接聞いてみよう。"]},{"id":59,"year":"2022","theme":"まちづくり・行政","no":4,"title":"農山村の「移住コーディネーター」制度が普及 専門担当者が移住者を徹底サポート","body":"移住者の受け入れ・マッチング・定着支援を専門に担う「移住コーディネーター」を配置する農山村自治体が2022年に急増した。住まい探し・仕事マッチング・地域コミュニティへの橋渡しまで一人担当者が伴走する仕組みが移住者の定住率を高める効果があると確認され、全国に普及した。","glossary":[{"term":"移住コーディネーター","explanation":"移住希望者の相談・マッチング・定着支援を専門に担当する人"},{"term":"コミュニティ","explanation":"地域や共通の関心でつながる人々の集まりや共同体のこと"}],"nishi_main":"西粟倉村でも移住者のサポートを担う人・仕組みがある。","nishi_hint":"「移住を支援する立場の人は何を大変だと感じているか」「うまくいった・いかなかった事例」を聞くと、移住支援のリアルが見えてくる。","field_items":["村で移住者のサポートを担っている人・組織はどこを直接聞いてみよう。","移住成功・定着のカギは何かを聞いてみよう。"]},{"id":60,"year":"2022","theme":"まちづくり・行政","no":5,"title":"地方議会の「なり手不足」が深刻化 農山村の自治機能維持が課題に","body":"2022年の統一地方選に向けた準備過程で、農山村の市町村議会における議員の「なり手不足」が深刻な社会問題として浮上した。定数割れや無投票当選が相次ぎ、「地方自治の担い手がいない」という民主主義の危機が農山村で顕在化した。若者・女性の議会参加を促す改革が各地で議論された。","glossary":[{"term":"なり手不足","explanation":"議員・職員など地域の担い手になろうとする人が足りない状態"},{"term":"地方議会","explanation":"都道府県や市町村の条例制定・予算決定などを行う住民代表の議会"}],"nishi_main":"西粟倉村の村議会はどうなっているか。","nishi_hint":"「議員になっている人はどんな人か」「若者や女性の参加はあるか」を調べると、小さな村の民主主義のリアルが見えてくる。","field_items":["村議会の議員の年齢・性別・職業の現状を確認してみよう。","若者が地域の意思決定に参加するためにどんな工夫が必要を直接聞いてみよう。"]},{"id":61,"year":"2022","theme":"ものづくり","no":1,"title":"物価高騰・資材高騰が農山村のものづくり事業者を直撃 付加価値化で乗り越える動きが広がる","body":"2022年の急激な物価高騰・円安により、農山村のものづくり事業者が仕入れコストの上昇に直面した。安い価格競争からの脱却が急務となり、製品の品質・ストーリー・ブランドによる「付加価値化」で単価を上げる戦略へシフトする事業者が増加した。「安く売るのをやめる決断」をした事業者が生き残るケースが相次いだ。","glossary":[{"term":"付加価値化","explanation":"素材や商品に手を加えてより高い価格で売れるようにすること"},{"term":"物価高騰","explanation":"生活に必要な商品やサービスの価格が急激に上がること"}],"nishi_main":"物価高騰のなかで「ようび」はどう対応したか。","nishi_hint":"「価格を上げる判断をしたとき、顧客はどう反応したか」を聞くと、ブランド価値が価格決定力にどう機能するかが見えてくる。","field_items":["「ようび」は物価高騰にどう対応したを直接聞いてみよう。","価格改定の経験と、その判断の根拠を聞いてみよう。"]},{"id":62,"year":"2022","theme":"ものづくり","no":2,"title":"国産材の安定供給が課題として浮上 製材能力不足が国産材普及のボトルネックに","body":"ウッドショック後に国産材需要が高まった一方、国内製材所の処理能力不足が顕在化した2022年。原木は十分あっても製材して市場に供給できる体制が追いつかず、「国産材は欲しいが入手できない」というミスマッチが生じた。製材所への設備投資補助が拡充され、製材能力の増強が全国的な課題として取り上げられた。","glossary":[{"term":"ウッドショック","explanation":"2021年に起きた輸入木材の急激な価格高騰のこと"},{"term":"産材","explanation":"山で育てた木を切り出した丸太や製材品のこと"}],"nishi_main":"西粟倉の「森の学校」の製材能力はどのくらいか。「原木はあるのに製材が追いつかない」という経験はあるか。","nishi_hint":"設備投資の判断と課題を聞くと、製材業のリアルが見えてくる。","field_items":["「森の学校」が年間に製材できる量と、潜在的な需要量はどれくらいを直接聞いてみよう。","製材能力拡大のために何が必要か考えてみよう。"]},{"id":63,"year":"2022","theme":"ものづくり","no":3,"title":"「林業×観光」のグリーンツーリズムが 農山村の新収益源として定着","body":"2022年、コロナ明けの旅行需要回復とともに林業体験・木工ワークショップ・森林トレッキングなどを組み合わせた「グリーンツーリズム」が農山村の新たな収益源として定着した。「体験に来た人が産品を買って帰る」「リピーターが移住を検討し始める」という循環が生まれ、林業が単なる産業を超えた地域振興の核になり始めた。","glossary":[{"term":"グリーンツーリズム","explanation":"農山村で農林業体験や自然観光を楽しむ旅行のスタイル"}],"nishi_main":"「森の学校」「ようび」のワークショップ・体験プログラムへの参加者数は2022年にどう変化したか。","nishi_hint":"「体験参加者がリピーター・移住者になった事例」を聞くと、体験経済の力が実感できる。","field_items":["村の体験プログラムに参加した人がその後リピーターや移住者になった例を見つけてみよう。","体験が長期的な関係につながるプロセスを調べてみよう。"]},{"id":64,"year":"2022","theme":"ものづくり","no":4,"title":"「SDGsウッド」として林業・木材が 企業のCSR活動と結びつく","body":"SDGsへの関心が高まった2022年、「地域の森林を守ることがSDGsの貢献になる」という認識が企業に広まり、林業地の木材を使う・林業体験に社員を派遣する・森林保全に資金を出す「SDGsウッド」の取り組みが急拡大した。農山村の林業が企業のSDGs活動のパートナーとして認知される市場が形成された。","glossary":[{"term":"SDGs","explanation":"2030年までに達成すべき17の持続可能な開発目標"}],"nishi_main":"西粟倉の林業・木材事業に「SDGsに取り組みたい企業」からの問い合わせや連携はあるか。","nishi_hint":"「どんな企業がなぜ村の木を使いたいのか」を聞くと、ビジネスとSDGsの接点が見えてくる。","field_items":["SDGsを理由に西粟倉の木材や林業体験を選んでいる企業を見つけてみよう。","どんな連携が生まれているか調べてみよう。"]},{"id":65,"year":"2022","theme":"ものづくり","no":5,"title":"木造・木質化建築の普及が加速 都市の公共建築・オフィスに国産材が使われ始める","body":"2022年、脱炭素・CO₂貯蔵・温かみのある空間づくりを目的に、都市の公共建築・学校・オフィスへの木造・木質化採用が一気に加速した。国土交通省の推進策と民間建築主の意識変化が重なり、「木の建物が増える時代」の到来が明確になった。国産材を使った建築物への需要拡大が林業地の収益改善につながり始めた。","glossary":[{"term":"脱炭素","explanation":"化石燃料への依存をやめCO₂排出をゼロに近づける取り組みの総称"},{"term":"産材","explanation":"山で育てた木を切り出した丸太や製材品のこと"}],"nishi_main":"都市に木の建物が増えることは、西粟倉の林業収益に直結する可能性がある。","nishi_hint":"「森の学校」の木材がどんな建物に使われているか・都市の建築プロジェクトとの連携はあるかを調べると、村と都市の新しい繋がりが見えてくる。","field_items":["西粟倉の木材が使われた建物で最も印象的なものは何を直接聞いてみよう。","都市の建築家や施工会社との繋がりはどう生まれているを直接聞いてみよう。"]},{"id":66,"year":"2022","theme":"先端技術","no":1,"title":"農業用ロボットの実用化が加速 自動収穫・草刈り・運搬ロボットが農山村に登場","body":"2022年、自動収穫・雑草除去・農産物運搬を行うロボットの農山村への導入が本格化した。高齢化・人手不足に悩む農家にとって、作業ロボットは「引退を先延ばしできる技術」として期待されており、農水省の補助制度活用とともに全国の農山村に普及し始めた。","glossary":[{"term":"ロボット","explanation":"プログラムにより自律的に動作し人間の作業を代替する機械"}],"nishi_main":"西粟倉村の農業現場でロボット・機械化はどこまで進んでいるか。","nishi_hint":"「人手が足りなくてやめようとしていた農家がロボットで続けられた」という事例があるか聞いてみると、技術が地域農業の存続に貢献する実態が見えてくる。","field_items":["村でロボット・機械を使っている農家を見つけてみよう。","機械化で何が変わったを直接聞いてみよう。","高齢農家が農業を続けられている理由を聞いてみよう。"]},{"id":67,"year":"2022","theme":"先端技術","no":2,"title":"ChatGPT登場の前夜 AI・機械学習が農林業の現場に浸透し始める","body":"ChatGPTが登場する直前の2022年、画像認識AI・機械学習を使った農産物選別・病害虫検出・木材品質判定などのシステムが農山村の現場に浸透し始めた。AIを「難しい技術」ではなく「使える道具」として活用する農山村事業者が増え、「AIは都市の大企業だけのもの」という固定観念が崩れ始めた。","glossary":[{"term":"ChatGPT","explanation":"人間と自然な会話ができるOpenAI社の生成AIサービス"},{"term":"機械学習","explanation":"AIがデータから自動的に規則やパターンを学習する技術"}],"nishi_main":"西粟倉の事業者でAIや機械学習を活用している例はあるか。","nishi_hint":"「AIを使ってみて何が変わったか・何が難しかったか」を聞くと、農山村でのAI活用の実態が見えてくる。","field_items":["村でAI・機械学習を使っている事例を探してみよう。","使っている人に「AIの印象は使う前と後でどう変わったか」を聞いてみよう。"]},{"id":68,"year":"2022","theme":"先端技術","no":3,"title":"林業向け「フォワーダ・ハーベスタ」の 高性能化が進み導入が加速","body":"2022年、林業機械メーカーが高性能・省エネ・コンパクトな機械を相次いで発売し、これまで大型機械が入れなかった中小規模の山林でも機械化作業が可能になり始めた。農水省の機械化補助の拡充も後押しし、農山村の林業現場の機械化率が着実に向上した。","glossary":[{"term":"ハーベスタ","explanation":"木の伐倒・枝払い・玉切りを一台でこなす高性能な林業機械"},{"term":"フォワーダ","explanation":"伐採した丸太を山の中から集材場まで運び出す林業専用の機械"}],"nishi_main":"西粟倉の山林で使われている林業機械の種類と導入時期を教えてもらおう。","nishi_hint":"「機械を入れてから仕事は何が楽になり、何はまだ人手に頼っているか」を聞くと、機械化の進捗と限界が見えてくる。","field_items":["村の林業現場にある機械を全部リストアップしてみよう。","それぞれが何人分の仕事をどれくらいの時間短縮で実現しているを直接聞いてみよう。"]},{"id":69,"year":"2022","theme":"先端技術","no":4,"title":"衛星測位（GNSS）を活用した 精密農林業管理が農山村に普及","body":"2022年、農林業の現場でGPS・GNSS（全球測位衛星システム）を活用した精密位置管理が普及した。農地の均一施肥・農薬散布の精密制御・山林内の作業位置記録などに活用され、「どこで何をしたか」のデータ管理が農山村の農林業に導入され始めた。","glossary":[{"term":"GNSS","explanation":"GPSなど複数の人工衛星を使って地球上の位置を正確に測る技術"},{"term":"農薬散布","explanation":"農作物の病害虫を防ぐため農薬を均一に散布する農作業のこと"}],"nishi_main":"西粟倉の農業・林業現場でGPS・位置情報技術はどう使われているか。","nishi_hint":"「位置データを記録することで何が変わったか」を聞くと、見えなかった農林業の現場が「データ」として管理されていく変化が実感できる。","field_items":["村の農林業現場でGPSや位置情報を活用している例を見つけてみよう。","データ管理をすることでどんな改善が生まれたを直接聞いてみよう。"]},{"id":70,"year":"2022","theme":"先端技術","no":5,"title":"農山村の通信環境改善が進み リモートワーカーの移住条件が整う","body":"2022年、農山村への光ブロードバンド・5G整備が進み、安定した高速通信が確保される農山村が増えた。「通信環境が悪くてリモートワークができない」という移住障壁が解消され始め、都市の仕事を続けながら農山村に移住する「転職なき移住」が現実的な選択肢として広まった。","glossary":[{"term":"光ブロードバンド","explanation":"光ファイバーを使った超高速インターネット回線"},{"term":"リモートワーク","explanation":"会社に通わず自宅などでインターネットを使って働く仕事スタイル"}],"nishi_main":"西粟倉村は2009年の全村ブロードバンド整備で通信面では先行した。","nishi_hint":"「通信環境が整ったことで移住者にどんな変化があったか」を聞くと、インフラが人の行動を変える様子が具体的に見えてくる。","field_items":["通信環境の整備が村への移住者数にどんな影響を与えたを直接聞いてみよう。","整備前後の移住者の仕事の種類の変化を調べてみよう。"]},{"id":71,"year":"2022","theme":"イノベーション","no":1,"title":"Web3・NFTへの関心が農山村にも波及 地域資源のデジタル化が議論される","body":"2022年、Web3・NFT・メタバースへの社会的な関心が高まるなか、「農山村の森林・景観・産品をNFTにして都市の人と繋がる」という試みが各地で始まった。「村の木をNFTで所有する」「農地を仮想空間で体験する」など、デジタル技術が農山村と都市を新しい形でつなぐ可能性が議論された。","glossary":[{"term":"NFT","explanation":"デジタルデータに唯一性を証明するブロックチェーン技術（非代替性トークン）"}],"nishi_main":"西粟倉の森林・産品をNFTやデジタル資産として活用する試みはあるか。「デジタルで村の価値を都市に届ける」という発想が、どんな可能性を開くかを起業家と話し合ってみよう。","nishi_hint":"","field_items":["「西粟倉の森の木一本をNFTで所有する」というアイデアはどう思うを直接聞いてみよう。","デジタルが農山村の価値をどう広げられるか考えてみよう。"]},{"id":72,"year":"2022","theme":"イノベーション","no":2,"title":"農山村での「シェアリングエコノミー」が拡大 空き家・農機具・スキルを共有する仕組みが普及","body":"2022年、農山村でも空き家・農機具・軽トラック・職人スキルなどを共有する「シェアリングエコノミー」の取り組みが広がった。人口が少なく資源が限られる農山村ほど、持っているものを皆で使う「共有の文化」が合理的に機能し、コストを下げながら地域の繋がりを強める効果があることが確認された。","glossary":[{"term":"シェアリングエコノミー","explanation":"車・空き部屋・スキルなどを個人同士で共有・貸し借りする経済の仕組み"},{"term":"職人","explanation":"手仕事の技術を身につけ手作りで製品を作り続ける専門職の人"}],"nishi_main":"西粟倉村では農機具・車・技術のシェアは日常的に行われているはずだ。","nishi_hint":"「村のシェアの文化」を聞くと、お金を介さない農山村の経済の回し方が見えてくる。","field_items":["村でシェアされているものを全部リストアップしてみよう。","お金のやりとりなしに何がどう共有されているを直接聞いてみよう。"]},{"id":73,"year":"2022","theme":"イノベーション","no":3,"title":"農山村の「食」が新しいビジネス領域に フードテック×農山村の事例が急増","body":"2022年、フードテック（食×テクノロジー）の潮流が農山村の食農事業と結びつく事例が急増した。地域食材の新加工技術・発酵食品のブランド化・地域版食品ECの立ち上げなど、「農山村の食の可能性をテクノロジーで広げる」起業が全国各地で始まった。","glossary":[{"term":"フードテック","explanation":"食にまつわる課題をテクノロジーで解くビジネスや研究の総称"},{"term":"EC","explanation":"インターネットを通じて商品を売買するオンライン通販サービス（電子商取引）"}],"nishi_main":"西粟倉村の食材（山菜・キノコ・米・野菜）をフードテックで活かすとしたら何ができるか。","nishi_hint":"「村の食の強みと弱み」を聞きながら、テクノロジーで解決できることを一緒に考えてみよう。","field_items":["村の食材・食文化の「もったいない点」は何を直接聞いてみよう。","テクノロジーで付加価値をつけるとしたらどんなアイデアを見つけてみよう。"]},{"id":74,"year":"2022","theme":"イノベーション","no":4,"title":"農山村の「ローカルベンチャー」が 全国メディアで相次いで取り上げられる","body":"2022年、地方・農山村で起業した「ローカルベンチャー」が全国メディアで多数取り上げられ、農山村起業への社会的関心が急上昇した。NHK・大手経済誌・YouTubeなどのメディアで農山村の若手起業家が注目を集め、「農山村で起業するのがかっこいい」という空気が都市の若者に広まった。","glossary":[{"term":"ローカルベンチャー","explanation":"地方・農山村で地域課題を事業で解く起業家や企業のこと"}],"nishi_main":"西粟倉村の事業者はメディアにどれだけ取り上げられているか。","nishi_hint":"「取材が来るようになってから何が変わったか」を聞くと、メディア露出が移住・ビジネス・採用にどう影響するかが見えてくる。","field_items":["村の事業者でメディアに多く取り上げられている人を見つけてみよう。","取材によって何が変わったを直接聞いてみよう。","どんな反響があったを直接聞いてみよう。"]},{"id":75,"year":"2022","theme":"イノベーション","no":5,"title":"地方大学と農山村の連携が活性化 学生が農山村でフィールドワーク・起業を実践","body":"2022年、都市や地方の大学生が農山村でフィールドワーク・課題解決型授業・起業実践を行う連携が全国で活発化した。「教室では学べないリアル」を求める学生と、「若い視点で課題解決してほしい」農山村自治体・事業者のニーズが一致し、農山村が大学教育のフィールドとして機能し始めた。","glossary":[{"term":"フィールドワーク","explanation":"教室の外に出て実際に調査・観察・体験をする学習活動"}],"nishi_main":"西粟倉村には大学との連携プロジェクトや学生の訪問はあるか。","nishi_hint":"「学生が来ると村に何がもたらされるか」「逆に学生が得るものは何か」を両方から聞くと、大学×農山村の相互価値が見えてくる。","field_items":["村と連携している大学・学生団体を見つけてみよう。","学生が村に来ることで生まれた新しいアイデアや変化を教えてもらおう。"]},{"id":76,"year":"2022","theme":"介護・看護","no":1,"title":"コロナ禍後の介護施設でクラスター対応が常態化 デジタル・遠隔ツールの活用が広がる","body":"コロナとの共存が求められた2022年、介護施設でのクラスター発生対応が常態化するなかで、入居者・家族・スタッフをオンラインでつなぐデジタルツールの活用が急速に広まった。面会制限下でもタブレットを使った家族との顔出し面会・音楽療法のオンライン実施・遠隔健康観察などが普及し、デジタルがケアの質を守るツールとして機能した。","glossary":[{"term":"クラスター","explanation":"特定の場所で感染症が集中して広がった集団感染のこと"},{"term":"タブレット","explanation":"画面をタッチ操作する平板型のコンピュータ端末"}],"nishi_main":"コロナ禍での介護・見守りデジタル化が西粟倉の高齢者ケアにどんな変化をもたらしたか。","nishi_hint":"「デジタルが入ってよくなったこと・逆に失われたこと」を介護に携わる方に聞いてみよう。","field_items":["コロナ禍でデジタルツールを介護に使い始めた事例を聞いてみよう。","コロナが終わった後もそのツールを使い続けているを確かめてみよう。"]},{"id":77,"year":"2022","theme":"介護・看護","no":2,"title":"「8050問題」が農山村でも深刻化 引きこもりの中高年と高齢の親が孤立するリスク","body":"80代の親が50代の子どもを養う「8050問題」（中高年の引きこもりと高齢の親の同居・共倒れ）が農山村でも深刻化している実態が2022年に明らかになった。農山村では地域の目が行き届く一方、プライバシーを守ろうとする文化もあり、問題が表面化しにくい傾向がある。早期発見・支援体制の構築が急務となった。","glossary":[{"term":"8050問題","explanation":"80代の親が50代の引きこもりの子どもを養い家族全体が孤立するリスク"}],"nishi_main":"農山村の「小さなコミュニティ」は問題を早期発見できる反面、「プライバシーがない」という難しさもある。","nishi_hint":"「村で孤立しそうな人をどう見つけ・どう助けるか」を福祉関係者に聞くと、農山村型支援の工夫が見えてくる。","field_items":["村内で孤立している・助けが必要な家庭をどうやって見つけているを直接聞いてみよう。","農山村コミュニティの「温かさ」と「プライバシーの難しさ」の両面を聞いてみよう。"]},{"id":78,"year":"2022","theme":"介護・看護","no":3,"title":"農山村の高齢者が「健康長寿の先生」として 都市研究者に注目される","body":"2022年、農山村の高齢者の健康長寿の秘訣を研究する医学・公衆衛生の研究者が農山村に訪れる事例が増えた。「動く・食べる・繋がる・役割を持つ」という農山村の生活スタイルが都市の高齢者医療・予防医学に応用できると評価され、農山村が「健康長寿の研究フィールド」として機能し始めた。","glossary":[{"term":"健康長寿","explanation":"病気を予防しながら長く元気に生きること。農山村での実践が注目される"}],"nishi_main":"西粟倉村の高齢者を研究対象として訪れた研究者はいるか。「村の高齢者が元気な理由を外部の専門家はどう分析しているか」を聞くと、当事者には見えない客観的な視点が得られる。","nishi_hint":"","field_items":["村の元気な高齢者の「健康長寿の秘訣」を3つ挙げるとしたら何を直接聞いてみよう。","それを都市の高齢者に応用するとしたらどうするを直接聞いてみよう。"]},{"id":79,"year":"2022","theme":"介護・看護","no":4,"title":"「地域共生社会」の実現に向けた 制度改革が農山村をモデルに進む","body":"年齢・障害・貧困などの違いを超えて全ての人が地域で共に生きる「地域共生社会」の実現に向けた制度整備が2022年に加速した。農山村はもともと「老若男女が顔見知りで支え合う」文化があり、国が目指す地域共生社会の先行モデルとして農山村が注目された。","glossary":[{"term":"地域共生社会","explanation":"年齢・障害・国籍に関わらず全ての人が地域で支え合う社会の理念"}],"nishi_main":"西粟倉村は年齢・障害・出身の違いを超えて人々が支え合う「地域共生社会」を自然に実践している。","nishi_hint":"「村で誰かが誰かを助けている場面」を観察・収集すると、制度ではなく文化として育った共生の形が見えてくる。","field_items":["村内で「地域共生」を感じる場面はどこを直接聞いてみよう。","年齢・立場・出身の違いを超えた助け合いの事例を集めてみよう。"]},{"id":80,"year":"2022","theme":"介護・看護","no":5,"title":"「ケアワーカーの処遇改善」が最重要政策に 農山村の介護人材確保が急務","body":"2022年2月、岸田政権が介護・保育・看護など「ケアワーカー」の処遇改善を最重要政策として打ち出し、給与引上げの補助金が大幅に拡充された。農山村では特に人材確保が難しく、処遇改善が定着率・新規採用に直接影響することから、農山村の介護事業者にとって大きな追い風となった。","glossary":[{"term":"ケアワーカー","explanation":"介護・保育・看護など人のケアを担う職業の総称"},{"term":"処遇改善","explanation":"給与・労働条件など働く環境を良くして定着率を高める取り組み"}],"nishi_main":"西粟倉村で介護・看護に携わっている方の処遇はどうか。","nishi_hint":"「処遇改善補助を活用できているか」「それで採用や定着率は変わったか」を聞くと、政策が現場に届く速度と効果が見えてくる。","field_items":["村の介護・看護職の給与・待遇の現状を確認してみよう。","処遇改善の政策は現場に届いているを確かめてみよう。","人材確保の課題と工夫を聞いてみよう。"]},{"id":81,"year":"2023","theme":"地域社会","no":1,"title":"コロナ禍明けの地方移住ブームが本格化 移住相談件数が過去最高を更新","body":"コロナ禍を経てテレワークが定着した2023年、都市から農山村への移住相談件数が過去最高を更新。感染症対策で都市部の密集リスクを実感した若い世代を中心に「自然のなかで豊かに暮らしたい」という意識が高まり、農山村を選ぶ人が急増した。","glossary":[{"term":"移住ブーム","explanation":"特定の時期に地方移住を希望・実行する人が急増する社会現象"},{"term":"テレワーク","explanation":"会社に通わず自宅などでインターネットを使って働く仕事スタイル"}],"nishi_main":"西粟倉村はコロナ禍前から移住者受け入れに取り組んでおり、移住ブームの「先行事例」として注目されてきた。2023年はコロナ明けの移住ブームを受け、村への問い合わせもさらに増加した。","nishi_hint":"","field_items":["最近村に移住してきた人に「なぜ西粟倉を選んだか」を聞いてみよう。","コロナ禍が移住のきっかけになった人を見つけてみよう。"]},{"id":82,"year":"2023","theme":"地域社会","no":2,"title":"「関係人口」が国の地方創生政策の 正式な柱として位置づけられる","body":"2023年の地方創生推進交付金の制度改正で「関係人口」の創出・拡大が政策の重点項目として正式に位置づけられた。移住・定住だけでなく継続的に関わり続ける都市住民を増やすことが地域活性化の重要な戦略として国に認められ、各自治体が関係人口向けの仕組みづくりに取り組み始めた。","glossary":[{"term":"関係人口","explanation":"移住でも観光でもなく地域と継続的に関わり続ける都市住民のこと"},{"term":"地方創生","explanation":"地方の人口減少と活力低下に対応し地域を活性化するための国の政策"}],"nishi_main":"西粟倉村は「関係人口」という概念が国に採用されるより前から実践してきた。国の政策が村の取り組みに「追いついた」ともいえる。","nishi_hint":"村がどうやって関係人口と繋がり続けているかを聞いてみよう。","field_items":["村と継続的に関わっている都市の人はどんな人たちを直接聞いてみよう。","どんなきっかけで繋がり続けているを直接聞いてみよう。"]},{"id":83,"year":"2023","theme":"地域社会","no":3,"title":"地域おこし協力隊の全国人数が 7000人超え・過去最多を更新","body":"2023年度に全国の地域おこし協力隊員数が7,000人を超え、制度開始以来の最多を更新した。卒業後の定住率も60%を超え、農山村の新しい担い手として定着しつつある。","glossary":[{"term":"地域おこし協力隊","explanation":"都市から農山村に移住して地域活性化を担う最長3年の国の制度"}],"nishi_main":"西粟倉村では地域おこし協力隊の卒業生が「森の学校」「ようび」「エーゼログループ」などの主力メンバーになっているケースが多い。","nishi_hint":"","field_items":["協力隊として来て村に定着した人に「なぜ残ることにしたか」を聞いてみよう。","決め手は何だったを直接聞いてみよう。"]},{"id":84,"year":"2023","theme":"地域社会","no":4,"title":"テレワーク定着で「二地域居住」が 現実的な選択肢として急速に普及","body":"2023年、コロナ禍で定着したテレワークを活用して都市と農山村の2か所に拠点を持つ「二地域居住」が急速に普及した。国土交通省が二地域居住の促進策を打ち出し、農山村側の受け入れ体制整備も加速している。","glossary":[{"term":"テレワーク","explanation":"会社に通わず自宅などでインターネットを使って働く仕事スタイル"},{"term":"二地域居住","explanation":"都市と農山村の2か所に生活拠点を持ち行き来するライフスタイル"}],"nishi_main":"西粟倉村にも「週末だけ来る都市住民」「月に数日滞在するフリーランス」が増えており、二地域居住の受け皿として機能し始めている。","nishi_hint":"","field_items":["二地域居住者として村に来ている人を見つけてみよう。","都市と農村を行き来しながらどんな生活をしているか聞いてみよう。"]},{"id":85,"year":"2023","theme":"地域社会","no":5,"title":"消滅リスクのある集落が急増 「限界集落」の自治・維持が危機的状況に","body":"2023年の調査で高齢化率が50%を超え自治機能の維持が困難になった「限界集落」がさらに増加した。集落の存続と地域文化の継承が農山村全体の課題となっている。","glossary":[{"term":"限界集落","explanation":"高齢化率が50%を超え集落の自治機能維持が難しくなった集落"}],"nishi_main":"西粟倉村にも高齢化が進む集落があり、「この集落をどう続けるか」という問いは村全体で共有されている。村が移住者受け入れとローカルベンチャーを育ててきた背景にはこの思いがある。","nishi_hint":"","field_items":["村内のいくつかの集落を訪ねてみよう。","どこが元気で、どこが課題を抱えているかを直接聞いてみよう。","違いを生む要因は何だろうを直接聞いてみよう。"]},{"id":86,"year":"2023","theme":"環境・エネルギー","no":1,"title":"GX推進法が成立 脱炭素社会へ向けた国家的大転換が始まる","body":"2023年5月、GX推進法が成立し今後10年間で20兆円規模のGX投資を国が支援する枠組みが整った。再生可能エネルギーの拡大・省エネ推進・水素・アンモニア活用など幅広い施策が動き出し、林業・農業も脱炭素化の担い手として期待されている。","glossary":[{"term":"再生可能エネルギー","explanation":"太陽光・風力・水力・バイオマスなど繰り返し使えるエネルギーの総称"},{"term":"脱炭素","explanation":"化石燃料への依存をやめCO₂排出をゼロに近づける取り組みの総称"}],"nishi_main":"GX推進法の成立は、森林を持つ農山村にとって大きな追い風だ。西粟倉村が長年取り組んできた事業が「国の重点政策」と一致するようになった。","nishi_hint":"","field_items":["GX推進法で林業・木材産業はどんな支援を受けられるを直接聞いてみよう。","西粟倉の事業者が活用できる制度を調べてみよう。"]},{"id":87,"year":"2023","theme":"環境・エネルギー","no":2,"title":"「ゼロカーボンシティ」宣言の自治体が 1,000を突破・農山村も続々参加","body":"2050年までにCO₂排出量を実質ゼロにする「ゼロカーボンシティ」を宣言する国内自治体数が2023年に1,000を突破した。林業・農業・再エネを活かせる農山村の自治体も積極的に宣言している。","glossary":[{"term":"ゼロカーボンシティ","explanation":"2050年までにCO₂排出量を実質ゼロにすると宣言した自治体"}],"nishi_main":"西粟倉村は「百年の森林構想」のもと森林のCO₂吸収を通じた脱炭素に長年取り組んできた。「村が排出するCO₂ vs 村の森が吸収するCO₂」の収支を実際の数字で確認してみよう。","nishi_hint":"","field_items":["西粟倉村の年間CO₂排出量と森林吸収量を調べてみよう。","村はすでに「実質ゼロ」を達成しているを確かめてみよう。"]},{"id":88,"year":"2023","theme":"環境・エネルギー","no":3,"title":"エネルギー価格高騰を受け 農山村での再エネ自給の動きが加速","body":"ロシアのウクライナ侵攻に端を発した世界的なエネルギー価格高騰が続くなか、農山村での再エネ自給の動きが加速。「エネルギーを外から買わなくていい地域」づくりへの関心が急速に高まった。","glossary":[{"term":"エネルギー価格高騰","explanation":"ウクライナ侵攻などを機に石油・ガス・電気の価格が急激に上昇したこと"},{"term":"再エネ自給","explanation":"太陽光・バイオマスなど再生可能エネルギーで地域のエネルギーを賄うこと"}],"nishi_main":"西粟倉村は木質バイオマスボイラーによる熱供給で一部のエネルギーコストを抑えることができた。「エネルギーを地域内で回す」という構想を早期から実践していたことが強みになっている。","nishi_hint":"","field_items":["エネルギー価格が上がったとき、村の家庭や事業所はどんな影響を受けたを直接聞いてみよう。","バイオマスボイラーがどう助けになったか聞いてみよう。"]},{"id":89,"year":"2023","theme":"環境・エネルギー","no":4,"title":"J-クレジット制度の全国展開が進み 森林吸収量の「見える化」が始まる","body":"2023年、森林整備によるCO₂吸収量を「クレジット」として企業に販売できるJ-クレジット制度の普及が本格化した。「森のCO₂吸収」が金銭価値として評価されるようになり、森林を多く持つ農山村自治体が新たな収益源を得る可能性が現実味を帯びてきた。","glossary":[{"term":"J-クレジット","explanation":"省エネや森林管理でCO₂を減らした量を国が認証し売買できる制度"}],"nishi_main":"面積の95%が森林の西粟倉村は、J-クレジット制度で最も恩恵を受けられる可能性がある自治体のひとつだ。村でもJ-クレジット活用の研究が進んでいる段階にある。","nishi_hint":"","field_items":["西粟倉の森林面積からCO₂吸収量を概算してみよう。","J-クレジットで販売したら年間いくらの収入になるを直接聞いてみよう。"]},{"id":90,"year":"2023","theme":"環境・エネルギー","no":5,"title":"間伐遅れの人工林が全国で増加 放置された山が土砂災害リスクを高める","body":"林業の担い手不足と採算悪化により適切に間伐されずに放置された人工林が全国で増加している。2023年の台風・豪雨でも間伐が遅れた山が崩れやすくなっているケースが報告されており、「森を守ることは命を守ること」として林業の社会的役割が改めて問われている。","glossary":[{"term":"間伐","explanation":"森林の木が密集しすぎないよう一部を切り残りの木を健全に育てること"}],"nishi_main":"西粟倉村は「百年の森林構想」のもと村内の人工林を適切に管理する取り組みを長年続けてきた。","nishi_hint":"「手入れされた山」と「放置された山」の違いを村の山で実際に見れば、林業が果たす防災の役割がリアルに理解できる。","field_items":["村内の山を歩いて、間伐された山と放置された山の違いを観察してみよう。","地面の状態や木の太さはどう違うを直接聞いてみよう。"]},{"id":91,"year":"2023","theme":"マーケティング","no":1,"title":"ふるさと納税の寄付総額が初の1兆円超え 地域産品に大きな追い風","body":"2023年度のふるさと納税寄付額が初めて1兆円を超え、地域産品の全国PRと販売に大きな貢献をしていることが明らかになった。一方で返礼品競争の激化や制度の「節税目的化」への批判も高まっており、ふるさと納税に依存せず地域ブランドを自立させることの重要性も議論されるようになった。","glossary":[{"term":"地域ブランド","explanation":"農山村の産品・景観・文化を差別化して地域全体の価値を高める取り組み"},{"term":"ふるさと納税","explanation":"自分が選んだ自治体に寄付すると税金控除と返礼品が受けられる制度"}],"nishi_main":"西粟倉村はふるさと納税を活用しつつも、「ようび」を中心に独自ブランドの直販ECを軸にしているのが特徴だ。","nishi_hint":"「ふるさと納税に頼りすぎるリスク」と「独自ブランドを育てる意義」を事業者に聞くと、マーケティング戦略の違いが見えてくる。","field_items":["ふるさと納税で西粟倉の産品を知った人が、その後も継続購入しているケースを見つけてみよう。","きっかけから継続へのプロセスを調べてみよう。"]},{"id":92,"year":"2023","theme":"マーケティング","no":2,"title":"Z世代の「エシカル消費」意識が高まり 農山村産品・環境配慮型商品に注目","body":"2023年、環境・社会・人権に配慮した消費行動「エシカル消費」への意識が特にZ世代で高まった。「どこで誰がどう作ったか」を大切にして購買する若者が増え、農山村の産品にとって追い風が吹いている。","glossary":[{"term":"エシカル消費","explanation":"環境・社会・人権への影響を考えて商品やサービスを選ぶ消費行動"}],"nishi_main":"西粟倉の「ようび」が作るヒノキ製品は「誰が・どの山で・どんな想いで作ったか」が明確で、エシカル消費の考え方と完全に一致する。","nishi_hint":"","field_items":["「ようび」の商品ページを見てみよう。","どんな情報がエシカル消費を重視する若者の心に刺さるを直接聞いてみよう。"]},{"id":93,"year":"2023","theme":"マーケティング","no":3,"title":"SNSインフルエンサーを活用した 地域PR・移住促進が急増","body":"フォロワー数万〜数十万のSNSインフルエンサーが農山村を訪れ体験を発信することで、地域の認知度を一気に高める「インフルエンサーマーケティング」が2023年に急増した。","glossary":[{"term":"インフルエンサーマーケティング","explanation":"SNSの発信力を持つ人に商品・地域を体験・発信してもらうPR手法"},{"term":"インフルエンサー","explanation":"SNSで多くのフォロワーに影響を与えられる情報発信者"}],"nishi_main":"西粟倉村には農山村の暮らしや林業に共感したインフルエンサーが訪れ発信してくれるケースが出てきている。","nishi_hint":"「村に来た体験をSNSで発信してもらうとしたら、どんなシーンが映える？」を考えてみよう。","field_items":["西粟倉の魅力を若者向けのSNSで発信するとしたら、どんなシーン・言葉・ハッシュタグを使うを直接聞いてみよう。","実際に下書きを作ってみよう。"]},{"id":94,"year":"2023","theme":"マーケティング","no":4,"title":"農山村の体験型観光予約数が コロナ前を超えて過去最高を記録","body":"2023年、インバウンドの本格回復とともに農林業体験・食農体験・里山ツーリズムなどの体験型農山村観光の予約数がコロナ前の水準を大きく上回った。","glossary":[{"term":"インバウンド","explanation":"日本を訪れる外国人旅行者・観光客のこと"}],"nishi_main":"西粟倉村の体験プログラムへの問い合わせも2023年に増加した。今回の探究合宿も「最高の里山ツーリズム」のひとつだ。","nishi_hint":"","field_items":["今回の体験プログラムに参加してみて、「もっと改善したらいい」と感じた点はを確かめてみよう。","観光商品として磨くとしたらどこを変えるを直接聞いてみよう。"]},{"id":95,"year":"2023","theme":"マーケティング","no":5,"title":"「ローカルガストロノミー」が注目 地域の食材・食文化が高級観光コンテンツに","body":"その土地の食材・調理法・食文化を「最高の食体験」として提供する「ローカルガストロノミー」が2023年に日本でも広まった。星付きシェフが農山村に移住したり、地域食材だけを使った高級レストランが農山村に誕生したりする事例が増えている。","glossary":[{"term":"ローカルガストロノミー","explanation":"その土地固有の食材・食文化を活かした最高の食体験を提供する観光の形"}],"nishi_main":"西粟倉村には山菜・キノコ・清流の魚・地元野菜など豊かな食材がある。","nishi_hint":"これらをローカルガストロノミーの考え方で発信・提供できれば、村の食が観光の大きなコンテンツになる。","field_items":["村で食べたもので「これは特別だ」と感じた食材・料理はあったを確かめてみよう。","その価値をどう伝えれば都市の人が「食べに来たい」と思うを直接聞いてみよう。"]},{"id":96,"year":"2023","theme":"まちづくり・行政","no":1,"title":"デジタル田園都市構想の交付金が 初年度採択・全国各地で計画が動き出す","body":"2023年度から本格的に交付が始まったデジタル田園都市国家構想交付金の採択結果が発表され、農山村を含む全国各地の自治体でデジタル化計画が動き出した。","glossary":[{"term":"デジタル田園都市","explanation":"農山村にもデジタルの恩恵を届けようとする国の政策構想"}],"nishi_main":"西粟倉村は2009年から全村ブロードバンドを整備し、ICT活用のまちづくりを実践してきた先駆者だ。デジタル田園都市国家構想が始まる10年以上前から実践してきた村の取り組みが今まさに国の政策の手本になっている。","nishi_hint":"","field_items":["西粟倉のICT・デジタル活用の歴史を調べてみよう。","国の政策と村の取り組みはどこが似ていて、どこが違うを直接聞いてみよう。"]},{"id":97,"year":"2023","theme":"まちづくり・行政","no":2,"title":"マイナンバーカードの普及率が70%超え 行政手続きのデジタル化が加速","body":"2023年にマイナンバーカードの全国普及率が70%を超え、健康保険証・運転免許証との一体化も進められるなか、行政手続きのオンライン化が加速した。","glossary":[{"term":"マイナンバーカード","explanation":"個人番号が記載された顔写真付きの公的身分証で電子証明書も搭載"}],"nishi_main":"西粟倉村のような小規模自治体では職員が少ないため、マイナンバーを使ったオンライン手続きの普及は職員の負担軽減に直結する。一方で高齢の村民がスマホに不慣れな場合の対応も課題だ。","nishi_hint":"","field_items":["村役場の職員さんにマイナンバー活用の現状を聞いてみよう。","高齢の村民へのサポートはどうしているを直接聞いてみよう。"]},{"id":98,"year":"2023","theme":"まちづくり・行政","no":3,"title":"農山村の路線バス廃止が加速 「交通空白地帯」が各地で拡大","body":"利用者減少と運転手不足を理由に、農山村の路線バスの廃止・減便が2023年に相次いだ。デマンドタクシー・ライドシェア・自動運転など新たな移動手段の整備が急務となっている。","glossary":[{"term":"デマンドタクシー","explanation":"利用者の予約に応じてルートや時刻を柔軟に変える乗合タクシー"},{"term":"ライドシェア","explanation":"一般のドライバーが自家用車で有償送迎するサービス"}],"nishi_main":"西粟倉村でも路線バスは限られており、車がない村民——特に高齢者——の移動手段が課題だ。","nishi_hint":"「どうやって病院や買い物に行くか」を聞くと、移動の自由がいかに貴重か実感できる。","field_items":["車を運転しない村民（高齢者・子ども）はどうやって移動しているを直接聞いてみよう。","村の交通課題の実態を調べてみよう。"]},{"id":99,"year":"2023","theme":"まちづくり・行政","no":4,"title":"空き家対策特別措置法の改正で 「特定空き家」の活用・除却が加速","body":"2023年の空き家対策特別措置法改正で管理が不十分な空き家への対応が強化された。農山村での空き家活用・除却の取り組みが加速している。","glossary":[{"term":"空き家対策特別措置法","explanation":"管理が不十分な空き家を行政が特定し対処できる法律"}],"nishi_main":"西粟倉村でも空き家の活用は重要な課題で、移住者への住居提供・古民家の宿泊施設転換などに取り組んでいる。「この家、誰かに使ってもらえないか」という思いを持つ高齢の村民も多い。","nishi_hint":"","field_items":["村内の空き家を見つけてみよう。","どんな活用方法が考えられるを直接聞いてみよう。","移住者のニーズと空き家のマッチングはどう進めればいいを直接聞いてみよう。"]},{"id":100,"year":"2023","theme":"まちづくり・行政","no":5,"title":"自治体間の広域連携が農山村の 持続可能性の鍵として注目される","body":"人口が少ない農山村の自治体が単独で行政サービスを維持することへの限界が顕在化するなか、複数の自治体が協力して担う「広域連携」の取り組みが注目を集めた。","glossary":[{"term":"広域連携","explanation":"複数の自治体が協力して行政サービスを共同で提供する仕組み"}],"nishi_main":"西粟倉村（人口約1,500人）は単独で全ての行政サービスを維持することに限界があり、近隣との連携が重要だ。","nishi_hint":"「小さい村が単独でできること」と「近隣と協力しないといけないこと」の境界線を考えると、村の自治の難しさが見えてくる。","field_items":["西粟倉村が近隣自治体と連携している取り組みを見つけてみよう。","単独では維持できない行政サービスは何かを調べてみよう。"]},{"id":101,"year":"2023","theme":"ものづくり","no":1,"title":"ウッドショック後も国産材転換が定着 製材業への設備投資が活発化","body":"2021〜22年の「ウッドショック」を経て、住宅メーカー・建材メーカーが国産材調達比率を高める動きが2023年も続いた。輸入材依存からの脱却が産業全体で「本物の変化」として定着し始めている。","glossary":[{"term":"ウッドショック","explanation":"2021年に起きた輸入木材の急激な価格高騰のこと"},{"term":"産材","explanation":"山で育てた木を切り出した丸太や製材品のこと"}],"nishi_main":"ウッドショックは西粟倉の「森の学校」にとっても大きな出来事だった。","nishi_hint":"「外から変化した市場が村の林業収益に直結している」という感触を製材所の人に聞いてみよう。","field_items":["「森の学校」の製材量や販売先は2021年以降どう変わったを直接聞いてみよう。","ウッドショックが西粟倉の林業に与えた影響を聞いてみよう。"]},{"id":102,"year":"2023","theme":"ものづくり","no":2,"title":"「サーキュラーエコノミー」の考え方が 木材・林業分野に浸透し始める","body":"廃棄物をなくして資源を循環させる「サーキュラーエコノミー（循環経済）」の考え方が、2023年に木材・林業分野でも広まった。端材をゼロにする「ゼロウェイスト林業」が注目されている。","glossary":[{"term":"サーキュラーエコノミー","explanation":"廃棄物を出さず資源を繰り返し活用する循環型の経済の仕組み"},{"term":"ゼロウェイスト","explanation":"廃棄物を出さないことを目標にする取り組みの考え方"}],"nishi_main":"西粟倉の「森の学校」は端材をボイラー燃料や小物製品に活用し、廃棄物をできる限り出さない「丸ごと活用」を実践している。これはサーキュラーエコノミーそのものだ。","nishi_hint":"","field_items":["「森の学校」の製材工場を見学して、端材・廃材がどう活用されているか記録してみよう。"]},{"id":103,"year":"2023","theme":"ものづくり","no":3,"title":"職人技の後継者不足が深刻化 デジタルアーカイブで技術継承を試みる動きが広がる","body":"木工・漆など日本の伝統的な職人技の後継者不足が深刻化するなか、2023年に動画・3Dスキャン・AIを活用して職人の技をデジタルで記録・伝承する取り組みが広がった。","glossary":[{"term":"職人","explanation":"手仕事の技術を身につけ手作りで製品を作り続ける専門職の人"},{"term":"AI","explanation":"人間の知的作業をコンピュータが代わりに行う人工知能技術"}],"nishi_main":"西粟倉の「ようび」には木工の熟練職人がおり、その技術をどう次世代に伝えるかが課題だ。木工体験をしながら「体で覚えることの価値」を実感してみよう。","nishi_hint":"","field_items":["木工体験をしてみて「動画で見るだけでは絶対に分からないこと」は何だったを直接聞いてみよう。","職人技の継承にデジタルの限界はどこにあるを直接聞いてみよう。"]},{"id":104,"year":"2023","theme":"ものづくり","no":4,"title":"林業の機械化・省力化が進む ハーベスタ導入で生産性が大幅向上","body":"木を切り・枝を払い・玉切りを一台でこなすハーベスタの導入が2023年に全国で加速した。人手不足と重労働問題を同時に解決する手段として期待が高まっている。","glossary":[{"term":"ハーベスタ","explanation":"木の伐倒・枝払い・玉切りを一台でこなす高性能な林業機械"},{"term":"機械化","explanation":"手作業を機械で代替し作業の効率・安全性を高めること"}],"nishi_main":"西粟倉村の林業現場でも機械化が進んでいる。","nishi_hint":"「20年前の林業と今の林業は何が変わったか」を現役の林業従事者に聞くと、機械化がどれほど仕事を変えたかが具体的にわかる。","field_items":["村の林業現場を訪問して使われている機械を確認しよう。","ハーベスタや集材機は何人分の仕事をしているを直接聞いてみよう。"]},{"id":105,"year":"2023","theme":"ものづくり","no":5,"title":"地域材を使った「地産地消建築」が 公共施設・学校・市役所に広がる","body":"2023年、地域で育てた木材をその地域の建物に使う「地産地消建築」が公共施設に広がった。地元の木で地元の建物を作る考え方は、林業活性化・CO₂削減・地域愛着向上を同時に実現できる。","glossary":[{"term":"地産地消建築","explanation":"地域で育てた木材をその地域の建物に使う建築スタイル"},{"term":"地産地消","explanation":"地域で生産したものをその地域で消費する取り組み"}],"nishi_main":"西粟倉のヒノキが村内の施設・建物に使われていれば、「自分たちの山から来た木だ」という誇りと愛着が生まれる。「西粟倉の木がどこに使われているか」を調べてみよう。","nishi_hint":"","field_items":["村内で西粟倉の木材が使われている建物・施設を探してみよう。","木が使われることで空間の雰囲気はどう変わるを直接聞いてみよう。"]},{"id":106,"year":"2023","theme":"先端技術","no":1,"title":"ChatGPTの登場でAI活用の波が 農山村・中小事業者にも広がる","body":"2023年、ChatGPTをはじめとする生成AIが世界に衝撃を与え、農山村の事業者や自治体職員にもAI活用の機運が一気に高まった。少ない人員で多くのことを行う農山村の現場でも活用が始まっている。","glossary":[{"term":"ChatGPT","explanation":"人間と自然な会話ができるOpenAI社の生成AIサービス"},{"term":"生成AI","explanation":"文章・画像・動画などを自動で作り出すAI技術の総称"}],"nishi_main":"西粟倉の事業者・村役場でもChatGPTの登場以降、AI活用の試みが始まっている。","nishi_hint":"「AIを使ってみて何が便利になったか？」を聞いてみると、農山村の現場でのAIの実際の使われ方が見えてくる。","field_items":["村の事業者や役場職員にAIの活用状況を聞いてみよう。","どんな場面で使って、どんな効果があったを直接聞いてみよう。"]},{"id":107,"year":"2023","theme":"先端技術","no":2,"title":"ドローンの農業・林業利用が本格化 農薬散布から森林調査まで活用範囲が拡大","body":"2023年、航空法改正によりドローンの飛行規制が緩和され、農薬散布・種まき・害獣監視・森林資源調査などへの利用が本格化した。急傾斜地の多い農山村では安全性と生産性の両面で大きな効果が出始めている。","glossary":[{"term":"ドローン","explanation":"遠隔操作や自動制御で飛行する無人航空機。農薬散布や空撮に活用"},{"term":"農薬散布","explanation":"農作物の病害虫を防ぐため農薬を均一に散布する農作業のこと"}],"nishi_main":"西粟倉村の急峻な山でドローンを活用できれば「人が入れない山」の状態把握や管理が可能になる。","nishi_hint":"「ドローンで何ができるようになったか」を林業従事者に聞いてみよう。","field_items":["村でドローンが使われている場面を見つけてみよう。","使ってみた人に「どんな課題が解決できて、何が残っているか」を聞いてみよう。"]},{"id":108,"year":"2023","theme":"先端技術","no":3,"title":"林業向けIoTセンサーの実証実験が 全国展開・山の「リアルタイム監視」が始まる","body":"土砂崩れリスクの検知・倒木検出・野生動物の侵入感知などを目的としたIoTセンサーの林業向け実証実験が2023年に全国展開された。「山の状態をスマートフォンで確認できる」時代が近づいている。","glossary":[{"term":"IoTセンサー","explanation":"インターネットにつながって環境データをリアルタイムで送信するセンサー"},{"term":"スマートフォン","explanation":"高機能なソフトウェアが動く携帯電話。アプリで多様な用途に使える"}],"nishi_main":"西粟倉村の山にIoTセンサーが設置されれば「今どこの山が崩れそうか」「シカがどこにいるか」をリアルタイムで把握できるようになる。実際にセンサーが設置されている場所があるか確認しよう。","nishi_hint":"","field_items":["村の山にセンサーや監視カメラを見つけてみよう。","山のリアルタイムデータを活用して林業がどう変われるか、具体的なアイデアを考えよう。"]},{"id":109,"year":"2023","theme":"先端技術","no":4,"title":"農山村への5G整備が始まる スマート農業・林業の「つながる」基盤が整う","body":"2023年、中山間地域への5G基地局の整備が始まり、高速・大容量・低遅延の通信が農山村の林業・農業現場にも届き始めた。ドローンのリアルタイム映像送信・IoTセンサーの大量データ処理など5Gがなければ難しかった技術の実用化が見えてきた。","glossary":[{"term":"IoTセンサー","explanation":"インターネットにつながって環境データをリアルタイムで送信するセンサー"},{"term":"スマート農業","explanation":"AI・IoT・ドローンなどを活用して農業を効率化・自動化する取り組み"}],"nishi_main":"西粟倉村は2009年の全村ブロードバンド整備で通信面では先行した。","nishi_hint":"5G整備が進めば、山奥でのドローン遠隔操作・スマート林業のさらなる高度化が現実になる。","field_items":["村内を歩いてスマホの電波（4G/5G）をチェックしてみよう。","繋がりにくい場所はどこを直接聞いてみよう。","そこで5Gが使えるようになると何が変わるを直接聞いてみよう。"]},{"id":110,"year":"2023","theme":"先端技術","no":5,"title":"衛星データを活用した農林業管理が 実用段階へ・スマート農業が加速","body":"2023年、人工衛星から取得した植生・土壌・気象データを農林業の管理に活用するサービスが実用段階に入った。大規模な農地・山林を少ない人員で管理できる環境が整いつつある。","glossary":[{"term":"スマート農業","explanation":"AI・IoT・ドローンなどを活用して農業を効率化・自動化する取り組み"},{"term":"衛星データ","explanation":"人工衛星から取得した植生・土壌・気象などの地球観測データ"}],"nishi_main":"西粟倉村の広大な森林を衛星データで管理できれば「全部の山を歩いて確認する」大変な作業が大幅に楽になる。","nishi_hint":"技術の進化が「山を管理する人の仕事」をどう変えていくかを考えてみよう。","field_items":["スマート農林業の技術のうち、西粟倉で今すぐ使えそうなものと5年後に使えそうなものを分類してみよう。"]},{"id":111,"year":"2023","theme":"イノベーション","no":1,"title":"ローカルベンチャーへの注目が高まる 農山村起業支援の政策・資金が充実","body":"2023年、内閣府・農林水産省・経済産業省が連携して農山村での起業を支援する政策パッケージを拡充し、「地域密着型の社会課題解決ビジネス」に対する評価が高まり農山村に起業家が集まる流れが加速している。","glossary":[{"term":"ローカルベンチャー","explanation":"地方・農山村で地域課題を事業で解く起業家や企業のこと"}],"nishi_main":"西粟倉村は「ローカルベンチャーの聖地」として全国から注目を集めており、村内に10社以上の事業者が集積している。国の政策が「ローカルベンチャー支援」に力を入れ始めた2023年は村の存在感がさらに高まった。","nishi_hint":"","field_items":["「なぜ西粟倉で起業したのかを直接聞いてみよう。","」を複数の起業家に聞いて、共通点と違いをまとめてみよう。"]},{"id":112,"year":"2023","theme":"イノベーション","no":2,"title":"「インパクト投資」が日本でも本格普及 農山村の社会課題解決事業に資金流入","body":"財務リターンと社会的効果の両立を目指す「インパクト投資」が2023年に日本でも本格普及した。農山村の林業再生・地域包括ケア・食料生産・再エネなどの事業に都市の投資家の資金が流れ込むケースが出てきた。","glossary":[{"term":"インパクト投資","explanation":"利益だけでなく社会や環境への好影響も重視する投資手法"},{"term":"地域包括ケア","explanation":"医療・介護・生活支援を一体化して高齢者を地域全体で支える仕組み"}],"nishi_main":"西粟倉の事業者が追求してきた「村と自然のために良い事業をする」という哲学は、インパクト投資が求める「財務と社会の両立」そのものだ。","nishi_hint":"","field_items":["村の事業者に「資金をどこから調達しているか」を聞いてみよう。","インパクト投資家との繋がりを見つけてみよう。"]},{"id":113,"year":"2023","theme":"イノベーション","no":3,"title":"地域商社の設立が全国で増加 農山村産品の新たな販路を開拓","body":"農山村の産品・サービスを地域外に売り出す「地域商社」の設立が2023年に全国で相次いだ。地域全体の産品を束ねて商社が一括して販売することで、大口取引・海外輸出・チェーン展開が可能になっている。","glossary":[{"term":"地域商社","explanation":"農山村の産品を束ねて地域外に販売する機能を持つ組織"}],"nishi_main":"西粟倉村の産品を地域の外に売り出すとき「誰が交渉して・どこに売るか」という課題がある。エーゼログループが地域商社的な役割を担っている部分もある。","nishi_hint":"","field_items":["村の産品はどんなルートで消費者に届いているを直接聞いてみよう。","地域商社的な機能を持つ組織を見つけてみよう。"]},{"id":114,"year":"2023","theme":"イノベーション","no":4,"title":"高校生の「起業家教育」が全国の 学校に広がる・農山村起業が題材に","body":"文部科学省が推進するアントレプレナーシップ（起業家精神）教育が高校を中心に全国に広がり、2023年には農山村のローカルベンチャーを題材にした探究学習が各地で行われた。","glossary":[{"term":"アントレプレナーシップ","explanation":"新しいビジネスや社会課題の解決に果敢に挑戦する起業家精神"},{"term":"ローカルベンチャー","explanation":"地方・農山村で地域課題を事業で解く起業家や企業のこと"}],"nishi_main":"今回のJR西日本×西粟倉の探究合宿はまさにこのトレンドの最前線だ。「農山村の課題を発見し・起業家から学び・自分の考えを形にする」体験がアントレプレナーシップ教育の理想形と重なっている。","nishi_hint":"","field_items":["この合宿で「自分がビジネスをつくるとしたら何をするを直接聞いてみよう。","」というアイデアが生まれたを確かめてみよう。","西粟倉の課題と自分の関心を組み合わせて考えてみよう。"]},{"id":115,"year":"2023","theme":"イノベーション","no":5,"title":"大企業と農山村ベンチャーの協業が増加 オープンイノベーションが農山村へ","body":"大企業が外部の中小企業・スタートアップと連携して新事業を生み出す「オープンイノベーション」が、2023年に農山村のベンチャーとの協業にも広がった。大企業の資金・ブランド・流通網と農山村の地域資源・現場知識を組み合わせることで新しい事業が生まれ始めている。","glossary":[{"term":"オープンイノベーション","explanation":"大企業が社外の中小企業・スタートアップと協力して新事業を生む仕組み"},{"term":"スタートアップ","explanation":"革新的なビジネスで急成長を目指す新興企業のこと"}],"nishi_main":"西粟倉の事業者には都市の大企業や他業種との協業の経験がある。","nishi_hint":"「農山村×大企業」の組み合わせが生み出す新しい価値を聞いてみよう。","field_items":["村の事業者に「都市の企業や組織とどんな協業をしているか」を聞いてみよう。","協業によって何が生まれたを直接聞いてみよう。"]},{"id":116,"year":"2023","theme":"介護・看護","no":1,"title":"介護人材不足が深刻化 外国人材の受け入れ拡大が本格化","body":"2023年、高齢化の加速により介護施設・訪問介護の人材不足がさらに深刻化した。国は特定技能・EPA（経済連携協定）などの制度を活用した外国人介護人材の受け入れを本格拡大しており、農山村の介護施設でも外国人スタッフが活躍するケースが増えている。","glossary":[{"term":"介護施設","explanation":"高齢者や障がい者が生活支援・医療ケアを受けながら暮らす施設"},{"term":"外国人材","explanation":"日本で働く外国人労働者のこと。介護分野での受け入れが拡大中"}],"nishi_main":"西粟倉村では外国人介護スタッフはまだ多くないが、将来的な担い手確保の選択肢として議論が始まっている。","nishi_hint":"村の介護・医療の現状と将来を担当者に聞いてみよう。","field_items":["村の高齢者ケアを誰が担っているか調べてみよう。","将来の担い手不足にどう備えようとしているか聞いてみよう。"]},{"id":117,"year":"2023","theme":"介護・看護","no":2,"title":"在宅と施設の「中間」サービスが拡充 通いながらケアを受ける「小規模多機能」が普及","body":"2023年、自宅に住みながら必要に応じて「通い」「訪問」「泊まり」を組み合わせて使える「小規模多機能型居宅介護」の普及が農山村でも進んだ。「最後まで地域で生きる」環境が整いつつある。","glossary":[{"term":"小規模多機能型居宅介護","explanation":"通い・訪問・泊まりを柔軟に組み合わせて在宅生活を支えるサービス"},{"term":"小規模多機能","explanation":"通い・訪問・泊まりを組み合わせて高齢者の在宅生活を支えるサービス"}],"nishi_main":"西粟倉村では施設に入らず地域で暮らし続ける高齢者が多く、小規模多機能サービスのようなきめ細かいケアが求められている。","nishi_hint":"","field_items":["村の高齢者が使っているケアサービスはどんなものを見つけてみよう。","「施設に入らず地域で暮らし続ける」ために何が必要か考えてみよう。"]},{"id":118,"year":"2023","theme":"介護・看護","no":3,"title":"ヤングケアラー問題が社会課題として浮上 学校・行政・地域の支援体制整備が急務","body":"大人が担うべき介護・家事・育児などを日常的に行う18歳未満の子ども「ヤングケアラー」の問題が2023年に社会問題として広く認識された。農山村では問題が表面化しにくい傾向があり、早期発見・支援体制の構築が急務となった。","glossary":[{"term":"ヤングケアラー","explanation":"大人が担うべき介護や家事を日常的に行う18歳未満の子ども"},{"term":"ケアラー","explanation":"家族の介護を担う人。精神的・身体的な負担が社会問題になっている"}],"nishi_main":"農山村の「小さなコミュニティ」は問題を早期発見できる反面「プライバシーがない」という難しさもある。","nishi_hint":"「村で孤立しそうな人をどう見つけ・どう助けるか」を聞くと農山村型支援の工夫が見えてくる。","field_items":["「子どもが家族の世話をすること」はどこまでが「当然」でどこからが「問題」だろうを直接聞いてみよう。","村の大人の考えを聞いて自分の意見と比べてみよう。"]},{"id":119,"year":"2023","theme":"介護・看護","no":4,"title":"介護ロボット・ICT機器の導入補助が拡充 職員負担軽減と質の向上を両立","body":"2023年、介護施設での移乗補助ロボット・見守りセンサー・音声記録システムなどの導入を支援する補助事業が拡充された。人材不足が深刻な農山村の介護現場でも活用が広がりつつある。","glossary":[{"term":"介護施設","explanation":"高齢者や障がい者が生活支援・医療ケアを受けながら暮らす施設"},{"term":"センサー","explanation":"温度・湿度・位置など環境の情報をデジタルデータとして取得する機器"}],"nishi_main":"農山村の介護現場は人手不足が深刻で少ない職員で多くの利用者を支えている。テクノロジーが介護の何を楽にして、何は人が担い続けるべきかを考えると「人とテクノロジーの役割分担」という問いに向き合える。","nishi_hint":"","field_items":["介護の現場で「機械に任せられること」と「人でないとできないこと」を分類してみよう。","その境界線はどこにあるを直接聞いてみよう。"]},{"id":120,"year":"2023","theme":"介護・看護","no":5,"title":"農山村の地域包括支援センターが コミュニティの核として機能し始める","body":"高齢者の総合相談窓口として全市町村に設置されている「地域包括支援センター」が、農山村では介護・医療の窓口を超えて「地域のなんでも相談所」として機能し始めている。2023年、農山村型地域包括ケアの優良事例が国に表彰された。","glossary":[{"term":"地域包括支援センター","explanation":"高齢者の医療・介護・生活に関するあらゆる相談を受ける総合窓口"},{"term":"コミュニティ","explanation":"地域や共通の関心でつながる人々の集まりや共同体のこと"}],"nishi_main":"西粟倉村では高齢者が困ったとき「役場・事業者・近所の人・医療機関」が連携して助ける文化が自然に育っている。これは地域包括ケアの理想形だ。","nishi_hint":"","field_items":["村の高齢者が困ったとき、どこに・誰に相談しているを直接聞いてみよう。","村独自のサポートネットワークを図に描いてみよう。"]},{"id":121,"year":"2024","theme":"地域社会","no":1,"title":"関係人口が250万人超え 統計開始以来の最多を記録","body":"農山村と継続的にかかわる「関係人口」が初めて250万人を突破した。国が地方創生の新たな担い手として本格的な政策化を進めている。","glossary":[{"term":"関係人口","explanation":"移住でも観光でもなく地域と継続的に関わり続ける都市住民のこと"},{"term":"地方創生","explanation":"地方の人口減少と活力低下に対応し地域を活性化するための国の政策"}],"nishi_main":"西粟倉村は「関係人口」という言葉が広まる前からサポーターとの関係づくりを実践してきた先行事例だ。","nishi_hint":"","field_items":["村にはどんな「関係人口」を見つけてみよう。","どんなきっかけで繋がった人たちなのか聞いてみよう。"]},{"id":122,"year":"2024","theme":"地域社会","no":2,"title":"農山村への移住者が前年比15%増加 若年層が牽引する地方移住ブーム","body":"2024年度の移住実績調査で農山村への転入者が前年比15%増加し20〜30代が過半を占めた。岡山県・長野県が人気上位に並ぶ。","glossary":[{"term":"移住ブーム","explanation":"特定の時期に地方移住を希望・実行する人が急増する社会現象"}],"nishi_main":"西粟倉村の移住者数はここ10年で倍増しており、人口の約3割が移住者という構成になっている。","nishi_hint":"","field_items":["移住者はどんな仕事をしているを直接聞いてみよう。","移住前と移住後でどんな変化があったか、実際に聞いてみよう。"]},{"id":123,"year":"2024","theme":"地域社会","no":3,"title":"地域おこし協力隊の卒業後定住率が 過去最高の67%に到達","body":"総務省の調査で2024年度に任期を終えた協力隊員の67%が同じ地域に定住・就業していることが明らかになった。","glossary":[{"term":"地域おこし協力隊","explanation":"都市から農山村に移住して地域活性化を担う最長3年の国の制度"}],"nishi_main":"西粟倉では協力隊卒業者が「森の学校」「ようび」「エーゼログループ」の主力メンバーになっているケースが多い。","nishi_hint":"","field_items":["元・地域おこし協力隊のメンバーが今どんな仕事をしているか、直接話を聞いてみよう。"]},{"id":124,"year":"2024","theme":"地域社会","no":4,"title":"都市部の若者「多拠点生活」が急増 地方滞在日数が年間平均60日超に","body":"農山村での年間滞在日数が平均60日を超えた。二拠点居住者の40%が「将来的な移住を検討」と回答している。","glossary":[{"term":"二拠点居住","explanation":"都市と地方など2か所に拠点を持ち行き来するライフスタイル"}],"nishi_main":"西粟倉村にも「週末だけ村に来る都市住民」「月に数回泊まるフリーランス」が増えており、今回の合宿もその体験だといえる。","nishi_hint":"","field_items":["この合宿での滞在体験を通して「また来たい」と感じた理由は何だろうを直接聞いてみよう。"]},{"id":125,"year":"2024","theme":"地域社会","no":5,"title":"空き家バンクの成約件数が全国で倍増 地方移住の受け皿として機能強化","body":"自治体が運営する空き家バンクの年間成約数が2023年度比で倍増し過去最多を更新した。","glossary":[{"term":"空き家バンク","explanation":"自治体が空き家情報を登録し移住者とマッチングする制度"}],"nishi_main":"西粟倉村にも空き家は存在し、移住者への提供が進んでいる一方で改修費用の課題も残る。","nishi_hint":"","field_items":["村内の空き家はどのように活用されているを確かめてみよう。","移住者にどんな形で引き継がれているのか聞いてみよう。"]},{"id":126,"year":"2024","theme":"環境・エネルギー","no":1,"title":"再エネ自給100%を目指す自治体が 前年比10倍以上に急増","body":"GX推進法の施行を機に木質バイオマスや太陽光を組み合わせてエネルギー自給率100%を目指す自治体が急増した。","glossary":[{"term":"エネルギー自給","explanation":"地域で使うエネルギーをその地域内で生産して賄うこと"},{"term":"木質バイオマス","explanation":"木材・間伐材・木くずなどを原料とするエネルギー資源"}],"nishi_main":"西粟倉村は「エネルギーの自産自消」を10年以上前から掲げ、今急増している自治体が参考にしている原型だ。","nishi_hint":"","field_items":["村のバイオマスボイラーは実際にどこにあるを直接聞いてみよう。","燃料の木材はどこから来ているを直接聞いてみよう。"]},{"id":127,"year":"2024","theme":"環境・エネルギー","no":2,"title":"森林由来カーボンクレジット市場が 2024年に急拡大・発行申請が3倍増","body":"J-クレジット制度の改定で森林吸収量の算定が容易になり、クレジット発行申請が前年比3倍に増加した。","glossary":[{"term":"J-クレジット","explanation":"省エネや森林管理でCO₂を減らした量を国が認証し売買できる制度"}],"nishi_main":"面積の95%が森林の西粟倉村はカーボンクレジット事業のポテンシャルが極めて高い。村でも活用研究が進んでいる。","nishi_hint":"","field_items":["西粟倉の森が吸収するCO₂はどのくらいを確かめてみよう。","それをお金に換えると村にどれだけの収入になるか計算してみよう。"]},{"id":128,"year":"2024","theme":"環境・エネルギー","no":3,"title":"木質バイオマス熱供給の新設が加速 ローカルエネルギー会社が急増","body":"林業と電力・熱供給を一体化したローカルエネルギー事業が各地で始動し新設件数が過去最多を更新した。","glossary":[{"term":"木質バイオマス","explanation":"木材・間伐材・木くずなどを原料とするエネルギー資源"},{"term":"バイオマス","explanation":"木材や農業廃棄物など生物由来の資源。燃料や電力に活用できる"}],"nishi_main":"西粟倉ではエーゼログループがバイオマスエネルギー事業を手がけており、間伐材・端材をボイラー燃料として活用している。","nishi_hint":"","field_items":["間伐材がどうやってエネルギーになるのかを直接聞いてみよう。","燃料調達から熱供給までの流れを追ってみよう。"]},{"id":129,"year":"2024","theme":"環境・エネルギー","no":4,"title":"農山村の太陽光共同発電プロジェクトが 補助金倍増を受けて各地に広がる","body":"農地や山林の遊休地を活用した地域共同の太陽光発電が各地で始まっている。","glossary":[{"term":"太陽光発電","explanation":"太陽の光エネルギーをパネルで電気に変換する再生可能エネルギー"}],"nishi_main":"西粟倉村でも太陽光パネルの設置は進んでいるが、山に囲まれた地形ゆえに日照条件の良い場所が限られるという課題がある。","nishi_hint":"","field_items":["村内の太陽光パネルはどこに設置されているを直接聞いてみよう。","バイオマスとどう組み合わされているのか確認しよう。"]},{"id":130,"year":"2024","theme":"環境・エネルギー","no":5,"title":"林野庁「脱炭素林業」実証地区が 全国35か所に拡大・採択数が過去最多","body":"間伐材・端材のゼロ廃棄とCO₂固定を両立するモデル林業の実証地区が全国35か所に拡大した。","glossary":[{"term":"脱炭素","explanation":"化石燃料への依存をやめCO₂排出をゼロに近づける取り組みの総称"},{"term":"間伐","explanation":"森林の木が密集しすぎないよう一部を切り残りの木を健全に育てること"}],"nishi_main":"西粟倉の「森の学校」が実践する「丸ごと活用」モデルは脱炭素林業の考え方と一致する。","nishi_hint":"山で全工程を見ることができる。","field_items":["木が切られてから製品・燃料になるまでの全工程を追ってみよう。","どこにCO₂が固定されているのかを直接聞いてみよう。"]},{"id":131,"year":"2024","theme":"マーケティング","no":1,"title":"ふるさと納税制度改正を機に 地域産品D2Cへのシフトが加速","body":"返礼品規制の強化を受け継続購入・ファンづくりを目的とした直販ECへ転換する生産者・事業者が急増した。","glossary":[{"term":"ふるさと納税","explanation":"自分が選んだ自治体に寄付すると税金控除と返礼品が受けられる制度"},{"term":"D2C","explanation":"メーカーや農家が仲介業者を通さず消費者に直接販売する方式"}],"nishi_main":"西粟倉の「ようび」はふるさと納税に頼らず自社ECでヒノキ製品を直接届けるD2Cを実践している先駆けだ。","nishi_hint":"","field_items":["「ようび」のECサイトを見てみよう。","どんなストーリーが書かれているを直接聞いてみよう。"]},{"id":132,"year":"2024","theme":"マーケティング","no":2,"title":"農家直売ECの市場規模が 初めて1兆円超えを達成","body":"生産者が直接消費者に届けるEC取引の市場規模が初めて1兆円を超えた。「顔の見える農産物」を求める需要が底堅い。","glossary":[{"term":"EC","explanation":"インターネットを通じて商品を売買するオンライン通販サービス（電子商取引）"}],"nishi_main":"西粟倉の事業者が直販ECで扱う商品は木工品だけでなく農産物・加工食品にも広がっている。仲介なしで手取りが2〜3割増えた事例も。","nishi_hint":"","field_items":["村の産品が店頭に並ぶまでの流れとECで直接届く場合の流れを比べてみよう。","何が変わるを直接聞いてみよう。"]},{"id":133,"year":"2024","theme":"マーケティング","no":3,"title":"地域産品「サブスクリプション型」定期便が 全国で急成長・解約率の低さが強み","body":"毎月定期的に地域産品を届けるサブスク型サービスが若年層を中心に急成長している。解約率の低さが地域の安定収入源として機能。","glossary":[{"term":"サブスクリプション","explanation":"月額など定額料金を払うことで継続してサービスを利用できる仕組み"}],"nishi_main":"西粟倉でもサブスク型の定期頒布を試みる事業者が出始めているが、毎月の在庫・生産量をどう確保するかが課題だ。","nishi_hint":"","field_items":["サブスクを続けてもらうために必要なことは何だろうを直接聞いてみよう。","生産者の立場で考えてみよう。"]},{"id":134,"year":"2024","theme":"マーケティング","no":4,"title":"SNS×ローカルコンテンツで 地域ブランドが全国区へ拡大する事例が続出","body":"Instagram・TikTokを活用して地域のストーリーを発信し購買・移住のきっかけにつなげる事例が急増した。","glossary":[{"term":"ローカルコンテンツ","explanation":"地域の暮らし・文化・産品を題材にしたSNSや動画の情報発信"},{"term":"地域ブランド","explanation":"農山村の産品・景観・文化を差別化して地域全体の価値を高める取り組み"}],"nishi_main":"西粟倉の事業者はInstagramやYouTubeを活用した情報発信で都市の消費者・移住希望者の関心を引きつけている。","nishi_hint":"","field_items":["村の事業者のSNSを調べてみよう。","どんな投稿が反応を得ているを直接聞いてみよう。","自分ならどんな発信をするか考えてみよう。"]},{"id":135,"year":"2024","theme":"マーケティング","no":5,"title":"インバウンド需要の高付加価値化で 「農山村体験」単価が2倍に上昇","body":"農山村の滞在プログラムや地域産品の外国人向け販売単価が大幅に上昇している。「本物の日本の暮らし」を求める層が増加。","glossary":[{"term":"インバウンド","explanation":"日本を訪れる外国人旅行者・観光客のこと"},{"term":"付加価値化","explanation":"素材や商品に手を加えてより高い価格で売れるようにすること"}],"nishi_main":"西粟倉村でも外国人旅行者の受け入れ検討が進んでおり、木工体験・森林トレッキング・暮らし体験が高付加価値コンテンツとして期待されている。","nishi_hint":"","field_items":["外国人旅行者に西粟倉の何を体験してもらいたいを直接聞いてみよう。","英語で紹介するとしたらどんな言葉を使うを直接聞いてみよう。"]},{"id":136,"year":"2024","theme":"まちづくり・行政","no":1,"title":"デジタル田園都市構想が 中山間地域の実装フェーズへ本格移行","body":"人口1,000人以下の自治体でもAI窓口・遠隔医療・オンライン教育が一体的に整備されるモデル地区が急拡大した。","glossary":[{"term":"デジタル田園都市","explanation":"農山村にもデジタルの恩恵を届けようとする国の政策構想"},{"term":"遠隔医療","explanation":"インターネットを通じて離れた場所から医師の診察を受けること"}],"nishi_main":"西粟倉村は政府が「デジタル田園都市」と呼ぶ姿を10年以上前から試行錯誤で作り上げてきた。人口1,500人の村が全国に先駆けて示したモデルを今まさに国が広げている。","nishi_hint":"","field_items":["西粟倉のICT整備がいつ、どんな経緯で始まったのかを調べてみよう。"]},{"id":137,"year":"2024","theme":"まちづくり・行政","no":2,"title":"小規模自治体のAI行政窓口が 全国100か所を突破","body":"住民からの問い合わせにAIが24時間対応するシステムが小規模自治体に普及し全国100か所を突破した。職員の業務負担が平均30%削減。","glossary":[{"term":"AI","explanation":"人間の知的作業をコンピュータが代わりに行う人工知能技術"}],"nishi_main":"西粟倉村の役場は職員数が非常に少なく、AI活用は村にとっても切実なテーマ。「顔の見える行政」との両立をどう図るかも議論になっている。","nishi_hint":"","field_items":["村役場の職員さんに「一日の仕事の流れ」を聞いてみよう。","AIがあればどの作業が楽になりそうを確かめてみよう。"]},{"id":138,"year":"2024","theme":"まちづくり・行政","no":3,"title":"過疎地域の遠隔医療が 保険適用範囲をさらに拡大","body":"2024年の診療報酬改定で中山間地域での初診オンライン診療が正式に認められ高齢者への医療アクセスが改善された。","glossary":[{"term":"遠隔医療","explanation":"インターネットを通じて離れた場所から医師の診察を受けること"}],"nishi_main":"西粟倉村から最寄りの総合病院まで車で約1時間かかる。遠隔医療の整備は生活の質に直結する課題だ。","nishi_hint":"","field_items":["村の医療環境の実態を調べてみよう。","最寄りの病院まで何分かかるを直接聞いてみよう。","高齢者はどうやって通院しているを直接聞いてみよう。"]},{"id":139,"year":"2024","theme":"まちづくり・行政","no":4,"title":"農山村の「道の駅」が地域防災拠点として 法制化・補助金が拡充","body":"改正道路法で道の駅の防災機能が公式に位置づけられ非常用発電・備蓄倉庫整備への補助金が拡充された。","glossary":[{"term":"道の駅","explanation":"国道沿いの休憩施設で地域産品の販売・観光情報発信の拠点にもなる"}],"nishi_main":"西粟倉村の道の駅「あわくら温泉元気村」は村の産品販売や観光情報発信の拠点として機能している。山深い地域での防災拠点としての意義も大きい。","nishi_hint":"","field_items":["村の道の駅を訪問して、どんな機能があるかリストアップしてみよう。","防災の観点から改善できる点を見つけてみよう。"]},{"id":140,"year":"2024","theme":"まちづくり・行政","no":5,"title":"集落維持「小さな拠点」整備の補助金が 大幅に増額・30か所以上で計画始動","body":"過疎集落の買い物・医療・福祉・交通を一か所に集約する「小さな拠点」整備への国の連携補助が大幅増額された。","glossary":[{"term":"小さな拠点","explanation":"人口が減った過疎集落の生活機能を一か所に集約するコンパクト化の取り組み"}],"nishi_main":"西粟倉村では集落ごとの生活インフラ維持が重要課題。村内の各集落を訪れると「誰がこの地域を支えていくのか」という問いが浮かぶ。","nishi_hint":"","field_items":["村内のいくつかの集落を比較してみよう。","人口・年齢構成・施設の違いから「どこが課題か」を分析しよう。"]},{"id":141,"year":"2024","theme":"ものづくり","no":1,"title":"国産材需要が急増 住宅メーカーが調達比率引き上げを相次いで発表","body":"輸入材リスクへの対応として大手住宅・建材メーカーが国産木材の調達比率目標を引き上げる発表が相次いだ。","glossary":[{"term":"産材","explanation":"山で育てた木を切り出した丸太や製材品のこと"}],"nishi_main":"西粟倉村の森林の9割以上がスギ・ヒノキで構成されており、国産材需要の高まりは村の林業に直結する追い風だ。","nishi_hint":"","field_items":["西粟倉の木材はどんな場所で使われているを直接聞いてみよう。","製材所を見学して年間の生産量と販売先を聞いてみよう。"]},{"id":142,"year":"2024","theme":"ものづくり","no":2,"title":"CLT工法による木造建築が過去最多の着工数 中高層木造ビルが各地に登場","body":"強度・耐火性に優れたCLTを使った中高層木造建築の着工数が過去最多を記録した。国産スギ・ヒノキの大量消費につながっている。","glossary":[{"term":"CLT","explanation":"木板を直角方向に貼り合わせた強度・耐火性に優れた建材（直交集成板）"}],"nishi_main":"西粟倉の「ようび」は無垢材中心だが、CLT普及によって「木を使う文化」が都市にも広がれば、西粟倉のような木の産地への関心もさらに高まる。","nishi_hint":"","field_items":["CLT建築の事例を調べてみよう。","西粟倉の木材がCLTに使われる可能性はあるか、製材所の人に聞いてみよう。"]},{"id":143,"year":"2024","theme":"ものづくり","no":3,"title":"「木育」が全国の学校・保育園に広がり 必修化の動きも","body":"木材のぬくもりや林業の仕事を子どもたちに伝える「木育」活動を推進する学校・保育園が急増している。","glossary":[{"term":"木育","explanation":"子どもが木に触れたり林業について学んだりする教育活動"}],"nishi_main":"西粟倉の「ようび」は子どもたちが木に触れる体験ワークショップを定期的に開催しており、木育の実践者として注目されている。","nishi_hint":"","field_items":["木に触れてみて、どんなことを感じたを直接聞いてみよう。","木育体験が地域への愛着にどうつながるか考えてみよう。"]},{"id":144,"year":"2024","theme":"ものづくり","no":4,"title":"林業就業者数が10年ぶりに増加 若者の新規参入が拡大","body":"2024年の林業センサスで就業者数の10年ぶりの増加が確認された。機械化による重労働の軽減と処遇改善が若者の参入障壁を下げた。","glossary":[{"term":"処遇改善","explanation":"給与・労働条件など働く環境を良くして定着率を高める取り組み"},{"term":"機械化","explanation":"手作業を機械で代替し作業の効率・安全性を高めること"}],"nishi_main":"西粟倉の林業従事者には20〜30代の若者が増えており、移住して林業に就いたケースも多い。","nishi_hint":"「なぜ林業を選んだのか」を直接聞いてみよう。","field_items":["村の若い林業従事者に話を聞いてみよう。","どんなきっかけで林業を選んだを直接聞いてみよう。","一日の仕事はどんな流れを直接聞いてみよう。"]},{"id":145,"year":"2024","theme":"ものづくり","no":5,"title":"地域製材業のスマート化支援が 経産省の重点施策に位置づけ・補助が拡充","body":"製材工場のIoT化・AI選別システム・自動化ラインの導入を支援する補助事業が経産省の重点施策として位置づけられ予算が拡充された。","glossary":[{"term":"IoT","explanation":"機械や家電などをインターネットでつなぎデータを活用する仕組み"},{"term":"AI","explanation":"人間の知的作業をコンピュータが代わりに行う人工知能技術"}],"nishi_main":"西粟倉の製材所は小規模なため最新のIoT設備を導入するための初期費用が大きな壁。補助金を活用してスマート化を進めたい気持ちはあっても申請手続きの煩雑さが課題。","nishi_hint":"","field_items":["製材所でどんな機械が使われているかを見てみよう。","スマート化によって何が変わりそうか考えてみよう。"]},{"id":146,"year":"2024","theme":"先端技術","no":1,"title":"スマート林業実証地区が全国50か所以上に拡大 林野庁が予算を大幅増額","body":"ドローン・AI・IoTセンサーを組み合わせたスマート林業の実証地区が全国50か所以上に拡大した。一部で作業効率が従来比2倍以上に向上。","glossary":[{"term":"IoTセンサー","explanation":"インターネットにつながって環境データをリアルタイムで送信するセンサー"},{"term":"ドローン","explanation":"遠隔操作や自動制御で飛行する無人航空機。農薬散布や空撮に活用"}],"nishi_main":"西粟倉村は早期からスマート林業の導入を検討してきた村のひとつで、急峻な山という固有条件での実証経験が全国の先行知見になっている。","nishi_hint":"","field_items":["スマート林業の技術のうち、西粟倉で実際に使われているものは何かを直接聞いてみよう。","現場の人に聞いてみよう。"]},{"id":147,"year":"2024","theme":"先端技術","no":2,"title":"ドローンによる森林資源調査が国有林・民有林で 全面展開・コストが10分の1以下に","body":"ドローンを活用した3D森林マップ・資源量調査が普及し従来の10分の1以下のコストで精度の高い資源量把握が可能になった。","glossary":[{"term":"ドローン","explanation":"遠隔操作や自動制御で飛行する無人航空機。農薬散布や空撮に活用"}],"nishi_main":"西粟倉村の森林は95%が急傾斜地に広がっており、ドローン調査を使えば数時間で村全体の森林マップが作れる可能性がある。","nishi_hint":"","field_items":["村の森林面積と急傾斜地の割合を調べてみよう。","ドローンで調査するとコストはどれくらい節約できるを直接聞いてみよう。"]},{"id":148,"year":"2024","theme":"先端技術","no":3,"title":"AIを活用した獣害予測システムが 全国市町村に普及・被害額が平均40%減少","body":"センサーカメラとAI画像解析を組み合わせた獣害予測システムが農山村に急速に普及した。導入市町村では農作物被害額が平均40%減少。","glossary":[{"term":"センサー","explanation":"温度・湿度・位置など環境の情報をデジタルデータとして取得する機器"},{"term":"AI","explanation":"人間の知的作業をコンピュータが代わりに行う人工知能技術"}],"nishi_main":"西粟倉村でもシカによる農作物被害と森林の下層植生の消失が深刻。AI予測システムを導入すれば対策コストを下げられるが導入費用が課題だ。","nishi_hint":"","field_items":["村内の防護ネットや獣害対策の現場を観察してみよう。","農家はどんな苦労をしているか聞いてみよう。"]},{"id":149,"year":"2024","theme":"先端技術","no":4,"title":"農山村への5G整備が過疎地域支援法改正で 義務化対象に・通信格差解消へ","body":"通信事業者に対して中山間地域への5G基地局整備が義務づけられ2025年末までに人口500人以上の集落をカバーする計画が始動した。","glossary":[{"term":"5G","explanation":"超高速・大容量・低遅延の第5世代移動通信システム"}],"nishi_main":"西粟倉村は2009年の全村ブロードバンド整備で通信格差を早期に解消した。5G整備は次のステップとして期待されている。","nishi_hint":"","field_items":["村内を歩いてスマホの電波状況を確認してみよう。","電波が弱い場所ではどんな不便が生じているか考えよう。"]},{"id":150,"year":"2024","theme":"先端技術","no":5,"title":"林業用自動搬送ロボットの実証実験が 各地の山間地で本格開始","body":"急峻な地形での木材搬出を自動化するロボットの実証実験が各地の林業現場で本格化した。農水省が開発支援予算を大幅に拡充。","glossary":[{"term":"ロボット","explanation":"プログラムにより自律的に動作し人間の作業を代替する機械"}],"nishi_main":"西粟倉の山は急傾斜が多く、木材の搬出が林業コストの大きな部分を占めている。実際に山に入って「ここにロボットがいたら？」という目線で歩いてみよう。","nishi_hint":"","field_items":["実際に山の斜面を歩いてみよう。","木材をここから運び出すとしたら、どんな方法が考えられるを直接聞いてみよう。"]},{"id":151,"year":"2024","theme":"イノベーション","no":1,"title":"地方発スタートアップへのVC投資額が 過去最高を更新・全体の20%超に","body":"東京以外の地域に本社を置くスタートアップへのVC投資額が過去最高を更新し全体の20%超を占めるまでに拡大した。","glossary":[{"term":"スタートアップ","explanation":"革新的なビジネスで急成長を目指す新興企業のこと"},{"term":"VC投資","explanation":"将来性ある未上場企業（スタートアップ）に出資するベンチャーキャピタル投資"}],"nishi_main":"西粟倉村は「ローカルベンチャーの聖地」として全国的に名が知られており、村内企業が都市のVC・投資家から注目を集めている。","nishi_hint":"","field_items":["村の起業家に「どんな投資家・支援者と繋がっているか」を聞いてみよう。","資金調達の実態を知ろう。"]},{"id":152,"year":"2024","theme":"イノベーション","no":2,"title":"農林水産省「アグリスタートアップ」支援が 採択件数2倍・食農林の革新事例が急増","body":"農林水産分野の課題を事業で解くスタートアップへの支援が強化され採択件数が前年比2倍になった。","glossary":[{"term":"スタートアップ","explanation":"革新的なビジネスで急成長を目指す新興企業のこと"},{"term":"アグリ","explanation":"農業・農林水産業を意味する言葉。アグリスタートアップは農業×テクノロジーの起業"}],"nishi_main":"西粟倉の事業者は「食×林業」「観光×福祉」「ICT×農業」など分野を掛け合わせたビジネスを次々と生み出してきた。","nishi_hint":"国の支援制度と村の起業家精神が結びつく可能性を現地で確認できる。","field_items":["村の事業者のビジネスモデルを調べてみよう。","何と何を掛け合わせているを直接聞いてみよう。","国の補助制度をどう活用しているを直接聞いてみよう。"]},{"id":153,"year":"2024","theme":"イノベーション","no":3,"title":"ローカルベンチャーの売上成長率が 都市型ベンチャーを初めて上回る","body":"経済産業省の調査で地方に根ざしたローカルベンチャーの3年平均売上成長率が都市型ベンチャーを初めて上回った。","glossary":[{"term":"ローカルベンチャー","explanation":"地方・農山村で地域課題を事業で解く起業家や企業のこと"}],"nishi_main":"西粟倉の「ようび」は創業から数年で売上を着実に伸ばし都市のスタートアップと遜色ない成長率を実現している。「地方にいるからこそ生まれる強み」が数字として現れている。","nishi_hint":"","field_items":["「ようび」の創業から現在までの成長の軌跡を聞いてみよう。","何が成長の鍵だったか整理しよう。"]},{"id":154,"year":"2024","theme":"イノベーション","no":4,"title":"「移住×起業」支援の自治体プログラムが 全国200か所以上に拡大","body":"移住者の起業を支援する自治体独自プログラムが急増し全国200か所以上に広がった。補助金・シェアオフィス・メンタリングをセットで提供するモデルが標準化されつつある。","glossary":[{"term":"シェアオフィス","explanation":"複数の企業や個人が費用を分担して共同利用するオフィス空間"}],"nishi_main":"西粟倉村でも移住×起業を支援する仕組みが整えられてきたが「起業した後に事業を軌道に乗せること」の難しさは全国共通の課題だ。村内の起業家は成功事例だけでなく苦労も率直に語ってくれる。","nishi_hint":"","field_items":["起業家に「失敗した経験や苦労した点」を聞いてみよう。","成功の裏にどんな試行錯誤があったを直接聞いてみよう。"]},{"id":155,"year":"2024","theme":"イノベーション","no":5,"title":"地域課題解決型の社会的インパクト投資が 急拡大・農山村事業に資金流入","body":"ESG投資の広がりとともに農山村の課題解決事業への「インパクト投資」が急増した。財務的リターンと社会的リターンを両立する事業への資金流入が加速している。","glossary":[{"term":"インパクト投資","explanation":"利益だけでなく社会や環境への好影響も重視する投資手法"},{"term":"ESG投資","explanation":"環境・社会・企業統治を重視してお金を投じる投資スタイル"}],"nishi_main":"西粟倉村の事業は「儲かること」と「村が豊かになること」を同時に目指している。それがインパクト投資が求める「財務と社会の両立」だ。","nishi_hint":"","field_items":["村の事業者のビジネスを「売上（財務）」と「社会的効果」の2軸でマッピングしてみよう。"]},{"id":156,"year":"2024","theme":"介護・看護","no":1,"title":"農山村型「互助ケア」が 都市型施設介護の代替モデルとして注目","body":"高齢化率40%超の中山間地域で地域住民が日常的に支え合うケアの仕組みが発展し厚生労働省が全国に先進事例として紹介した。","glossary":[{"term":"互助ケア","explanation":"地域住民が専門家に頼らず互いに支え合うケアの仕組み"}],"nishi_main":"西粟倉村の高齢化率は約45%と高水準だが「おじいちゃん・おばあちゃんが普通に畑で働いている」という光景が日常だ。「互助ケアモデル」の原型が村の日常にある。","nishi_hint":"","field_items":["村の高齢者に「普段どんな活動をしているか」を聞いてみよう。","生き生きとしている理由は何だろうを直接聞いてみよう。"]},{"id":157,"year":"2024","theme":"介護・看護","no":2,"title":"農業と福祉を組み合わせた「農福連携」が 法制化に向けた議論が本格化","body":"障がい者・高齢者が農業に参加することで生きがいと収入を得る「農福連携」の普及促進法案が国会で議論されている。全国の農福連携の取り組み件数も過去最多を更新した。","glossary":[{"term":"農福連携","explanation":"障がい者・高齢者が農業に参加し生きがいと農家の人手不足を解決する取り組み"}],"nishi_main":"西粟倉村では高齢者や障がいを持つ村民が農作業や木工作業に参加できる場づくりが少しずつ始まっている。村の人口規模の小ささゆえに全員の顔が見える形で進められている。","nishi_hint":"","field_items":["村内で農業や木工に参加している高齢者・障がいのある方の話を聞いてみよう。","何を感じているか教えてもらおう。"]},{"id":158,"year":"2024","theme":"介護・看護","no":3,"title":"過疎地域での訪問看護ステーション設立への 支援が大幅拡充","body":"中山間地域で訪問看護を展開する事業者への設立・運営補助が大幅に拡充された。遠隔モニタリング技術と補助制度の組み合わせで採算が取れるモデルが整いつつある。","glossary":[{"term":"訪問看護","explanation":"看護師が自宅を訪問して医療ケアやリハビリを行うサービス"}],"nishi_main":"西粟倉村には訪問看護ステーションがなく、高齢の村民が在宅医療を必要とする際に近隣市町村のステーションに頼っている状況だ。","nishi_hint":"","field_items":["村で医療やケアを必要としている人はどんな状況にあるを直接聞いてみよう。","現状の課題を整理して、解決策を提案してみよう。"]},{"id":159,"year":"2024","theme":"介護・看護","no":4,"title":"「元気な高齢者」が地域の担い手になるモデルが 内閣府の地域づくり表彰を受賞","body":"農作業・子育て支援・観光案内・防災活動など多彩な役割を高齢者が担い続ける集落が全国に広がり内閣府の地域づくり表彰を受賞した。","glossary":[{"term":"地域の担い手","explanation":"地域の農業・福祉・防災などの活動を支える人材・住民のこと"},{"term":"介護予防","explanation":"要介護状態にならないよう高齢者が役割を持ち活動し続けることが大切"}],"nishi_main":"西粟倉村では70代・80代の村民が林業の補助作業や農産物の加工・販売に積極的に関わっているケースが多い。都市の高齢者ケアとどう違うかを比較してみると面白い。","nishi_hint":"","field_items":["元気に活動している高齢者に「仕事・活動をする理由」を聞いてみよう。","生きがいはどこから来ているを直接聞いてみよう。"]},{"id":160,"year":"2024","theme":"介護・看護","no":5,"title":"高齢者の孤立防止に「デジタル見守り」が 農山村に急速普及","body":"スマートスピーカー・生活センサーを活用した高齢者の異変検知システムが中山間地域に急速に普及している。孤立死防止・早期発見に効果を上げている。","glossary":[{"term":"デジタル見守り","explanation":"センサー・スマートスピーカーを使って高齢者の異変をデジタルで検知する仕組み"},{"term":"センサー","explanation":"温度・湿度・位置など環境の情報をデジタルデータとして取得する機器"}],"nishi_main":"西粟倉村でも独居高齢者の見守りは重要な課題だ。","nishi_hint":"デジタル見守りは「人のつながり」を補うものとして期待されるが「テクノロジーで代替できるものとできないものは何か？」を考えてみよう。","field_items":["デジタルで見守ることと、人が直接会うことの違いは何だろうを直接聞いてみよう。","村の高齢者の話を聞きながら考えてみよう。"]},{"id":161,"year":"2025","theme":"地域社会","no":1,"title":"「生活圏移住」が新潮流 職場より「暮らしたい場所」を先に選ぶ時代へ","body":"2025年の移住調査で「先に住む場所を決めてから仕事を探す」移住スタイルが初めて全体の4割を超えた。","glossary":[{"term":"生活圏移住","explanation":"仕事よりも「住みたい場所」を優先して移住先を決める新しいスタイル"}],"nishi_main":"「どこで生きるかを自分で選ぶ」という価値観が広まるなか、西粟倉村は「暮らしの質」を前面に出したブランドで移住希望者を引きつけている。","nishi_hint":"","field_items":["「ここに住みたい」と思える場所の条件は何だろうを直接聞いてみよう。","西粟倉で感じたことを言葉にしてみよう。"]},{"id":162,"year":"2025","theme":"地域社会","no":2,"title":"過疎地域の小学校「複式学級」が 全国で3割増・地域ぐるみの学びが再評価","body":"複数学年が一つの教室で学ぶ「複式学級」の学校が全国で3割増加。異学年が一緒に学ぶ環境が主体的な学びを育むとして再評価されている。","glossary":[{"term":"複式学級","explanation":"異なる学年の児童が同じ教室で一緒に学ぶ少人数学校の学習形態"}],"nishi_main":"西粟倉村の小学校も少人数・複式に近い学習環境があり、地域の大人が授業に参加するなど村全体が学びの場になっている。","nishi_hint":"","field_items":["村の学校の授業はどんな特色を見つけてみよう。","都市の学校との違いを聞いて比較してみよう。"]},{"id":163,"year":"2025","theme":"地域社会","no":3,"title":"「共助経済」が農山村に広がる 住民同士のスキル交換・助け合いアプリが普及","body":"現金を介さず住民同士がスキルや時間を交換する「共助経済」の取り組みが農山村に広がりつつある。","glossary":[{"term":"共助経済","explanation":"現金を介さず住民同士がスキルや時間を交換し助け合う経済の仕組み"}],"nishi_main":"西粟倉村では昔から住民同士の助け合いが根付いており「共助経済」のアプリが普及する前から実践されてきた村の文化がある。","nishi_hint":"","field_items":["村の住民同士はどんな場面で助け合っているを直接聞いてみよう。","共助のエピソードを聞き集めてみよう。"]},{"id":164,"year":"2025","theme":"地域社会","no":4,"title":"移住者受け入れ「伴走型支援」が標準化 定住率90%超の自治体が続出","body":"移住後も担当者が寄り添い続ける「伴走型支援」を導入する自治体が急増した。支援を受けた移住者の3年定住率が90%を超える事例が相次いでいる。","glossary":[{"term":"伴走型支援","explanation":"移住後も担当者が継続して寄り添いサポートし続ける支援のこと"}],"nishi_main":"西粟倉村では村内の先輩移住者がコミュニティの橋渡し役を担う文化がある。村が小さいからこそ全員の顔が見え困ったときにすぐ相談できる環境が自然に整っている。","nishi_hint":"","field_items":["移住して間もない人に「村に溶け込めた理由」を聞いてみよう。","誰がどんな形でサポートしてくれたを直接聞いてみよう。"]},{"id":165,"year":"2025","theme":"地域社会","no":5,"title":"「地域の継承者」育成が急務に 空き家・農地・山林の次の担い手不足が深刻化","body":"農山村では所有者の高齢化・死去により空き家・農地・山林が管理されないまま増加する「継承問題」が深刻化している。","glossary":[{"term":"地域の継承者","explanation":"空き家・農地・山林など地域資源を次世代に引き継ぐ担い手のこと"}],"nishi_main":"西粟倉村でも土地や農地の継承が課題になっており、移住者がその担い手として期待されている。「誰かが手放した土地をどう活かすか」という議論が日々行われている。","nishi_hint":"","field_items":["村のなかで管理が難しくなっている土地や建物を見つけてみよう。","次の担い手をどう見つけようとしているか聞いてみよう。"]},{"id":166,"year":"2025","theme":"環境・エネルギー","no":1,"title":"森林クレジットが農山村の 「第4の収入源」として定着しつつある","body":"林業・農業・観光に次ぐ「第4の収入源」として、森林由来のカーボンクレジット収益を活用する農山村が2025年に急増した。","glossary":[{"term":"森林クレジット","explanation":"森林整備によるCO₂吸収量を金銭価値に換算して売買できる仕組み"}],"nishi_main":"面積の95%が森林の西粟倉村はカーボンクレジット市場の拡大において最も恩恵を受け得る自治体のひとつだ。村でもクレジット活用の研究が進んでいる。","nishi_hint":"","field_items":["西粟倉の森が吸収するCO₂はどのくらいを確かめてみよう。","それをお金に換えると村にどれだけの収入になるか計算してみよう。"]},{"id":167,"year":"2025","theme":"環境・エネルギー","no":2,"title":"「ネイチャーポジティブ」が企業の 必須指標に・自然資本の金銭評価が拡大","body":"2025年、生物多様性の損失を止め自然を回復させる「ネイチャーポジティブ」が企業の経営指標として普及し始めた。豊かな自然を持つ農山村が企業との新たな連携先として注目されている。","glossary":[{"term":"ネイチャーポジティブ","explanation":"生物多様性の損失を止め自然を積極的に回復させる取り組みや指標"}],"nishi_main":"西粟倉村の森は多様な動植物が暮らす豊かな生態系を持っている。「森の価値はお金だけじゃない」という考え方が経済的にも認められる時代が来ようとしている。","nishi_hint":"","field_items":["村の森で観察できる生き物を記録してみよう。","その多様性が「ネイチャーポジティブ」とどう結びつくか考えよう。"]},{"id":168,"year":"2025","theme":"環境・エネルギー","no":3,"title":"小水力発電の新設が農山村で急増 山の川を活かすエネルギー自立が進む","body":"河川が豊富な中山間地域で小型の水力発電設備を設置する動きが2025年に急増した。昼夜・天候に関わらず安定的に発電できる利点から注目されている。","glossary":[{"term":"小水力発電","explanation":"川の流れを利用した小規模な水力発電。昼夜・天候問わず安定発電できる"}],"nishi_main":"西粟倉村には清流・吉野川の支流が流れており、小水力発電のポテンシャルがある。村の川を歩きながら「ここに発電設備を置けるか？」という目で観察してみよう。","nishi_hint":"","field_items":["村内の川の流れを観察してみよう。","小水力発電に向いている場所はどこだろうを直接聞いてみよう。","条件を考えてみよう。"]},{"id":169,"year":"2025","theme":"環境・エネルギー","no":4,"title":"木造建築の「炭素貯蔵量」開示が義務化へ 林業地の付加価値がさらに高まる","body":"建築物に使われた木材が固定しているCO₂量（炭素貯蔵量）を建築主が開示することを義務づける制度の検討が本格化した。","glossary":[{"term":"炭素貯蔵量","explanation":"建物の木材に固定・蓄えられているCO₂の量のこと"}],"nishi_main":"西粟倉の木材を使った建物がどれだけのCO₂を固定しているか——「ようび」や「森の学校」が作る製品は「炭素の貯蔵庫」としての価値も持つ。","nishi_hint":"","field_items":["「ようび」で実際に製品に使われている木の板を見てみよう。","その板が固定しているCO₂はどのくらいか計算してみよう。"]},{"id":170,"year":"2025","theme":"環境・エネルギー","no":5,"title":"気候変動による山地災害が増加 森林管理と防災の一体化が急務に","body":"2025年も集中豪雨・大型台風による山地崩壊・土砂災害が各地で多発した。適切に管理された森林は降雨時の土砂流出を大幅に抑制することが改めて実証された。","glossary":[{"term":"山地災害","explanation":"大雨などで山の斜面が崩れる土砂崩れや土石流などの自然災害"}],"nishi_main":"西粟倉村は山地に囲まれており大雨の際の土砂崩れリスクと常に向き合っている。「森を守ることは村を守ること」という意識が村の林業の根底にある。","nishi_hint":"","field_items":["間伐された山と手入れされていない山では、見た目と地面の状態がどう違うを直接聞いてみよう。","実際に観察して比べてみよう。"]},{"id":171,"year":"2025","theme":"マーケティング","no":1,"title":"「推し地域」消費が若者に広がる アイドル文化の購買行動が地域産品に波及","body":"アイドルやアーティストを「推す」文化が農山村・地域ブランドへの応援消費に転化する現象が2025年に注目された。","glossary":[{"term":"地域ブランド","explanation":"農山村の産品・景観・文化を差別化して地域全体の価値を高める取り組み"},{"term":"応援消費","explanation":"共感する地域や事業者を支えたいという気持ちから行う購買行動"}],"nishi_main":"西粟倉の「ようび」や「森の学校」はすでに都市の若年層を中心に一定のファンを持つブランドになっている。「推し地域」として西粟倉を選ぶ人が増えると産品の購買・現地訪問・SNS拡散が連鎖的に起きる。","nishi_hint":"","field_items":["西粟倉の産品や村の魅力を「推したい」と思える理由は何かを直接聞いてみよう。","SNSで発信するとしたらどんな投稿を作るを直接聞いてみよう。"]},{"id":172,"year":"2025","theme":"マーケティング","no":2,"title":"生産者と消費者が共同出資する 「コミュニティ支援型農業（CSA）」が急拡大","body":"消費者があらかじめ年間分の農産物代金を生産者に支払いリスクを共に引き受けるCSAの取り組みが全国で急拡大した。","glossary":[{"term":"コミュニティ","explanation":"地域や共通の関心でつながる人々の集まりや共同体のこと"},{"term":"CSA","explanation":"消費者が農家に農産物代金を事前に支払い一緒にリスクを負担する仕組み"}],"nishi_main":"西粟倉の農家と都市の消費者をCSAで繋げる取り組みが検討されており、「支える関係」で産品を届ける仕組みが生まれつつある。","nishi_hint":"","field_items":["農家の方に「誰に届けているか意識しているか」を聞いてみよう。","消費者の顔が見えることで何が変わるを直接聞いてみよう。"]},{"id":173,"year":"2025","theme":"マーケティング","no":3,"title":"地域産品の「トレーサビリティ」が 消費者の選択基準として定着","body":"食品・木材などの産地・生産者・製造工程を消費者がQRコードで確認できる「トレーサビリティ」の仕組みが2025年に普及した。","glossary":[{"term":"トレーサビリティ","explanation":"商品の産地・生産者・製造工程をQRコードなどで追跡できる仕組み"}],"nishi_main":"西粟倉の「森の学校」では製品に使った木材がどの山・どの木から来たかを記録しており、トレーサビリティの考え方を先取りしている。","nishi_hint":"","field_items":["「森の学校」の製品に使われた木材がどこから来たか調べてみよう。","トレーサビリティが消費者の気持ちをどう変えるか考えよう。"]},{"id":174,"year":"2025","theme":"マーケティング","no":4,"title":"地方発「体験型EC」が急成長 商品と共に「体験動画」を届けるモデルが定着","body":"商品に加えて生産現場の動画・生産者とのオンライン交流をセットにした「体験型EC」が2025年に急成長した。","glossary":[{"term":"EC","explanation":"インターネットを通じて商品を売買するオンライン通販サービス（電子商取引）"}],"nishi_main":"西粟倉の事業者は生産現場の動画発信にすでに力を入れており、体験型ECへの転換ポテンシャルが高い。今回の合宿での体験が動画コンテンツになる可能性もある。","nishi_hint":"","field_items":["西粟倉での体験を「体験型ECの動画コンテンツ」として企画してみよう。","何を撮影してどう伝えるを直接聞いてみよう。"]},{"id":175,"year":"2025","theme":"マーケティング","no":5,"title":"外国人観光客の「里山滞在」需要が急増 農山村での長期滞在型ツーリズムが本格化","body":"円安の継続と「本物の日本」を求める外国人観光客の需要により農山村での長期滞在型ツーリズムが2025年に本格化した。","glossary":[{"term":"円安","explanation":"円の価値が下がり外国通貨に対して円で多く支払う状態"}],"nishi_main":"西粟倉村は「本物の日本の山村」を体験できる場として外国人旅行者にとって魅力的な条件を揃えている。英語で説明できる体制をどう整えるかが課題だ。","nishi_hint":"","field_items":["外国人旅行者に西粟倉の何を体験してもらいたいか、英語で紹介文を書いてみよう。","どんな価値を伝えるを直接聞いてみよう。"]},{"id":176,"year":"2025","theme":"まちづくり・行政","no":1,"title":"AIが行政計画の立案を支援 過疎自治体の政策立案コストが大幅削減","body":"2025年、人口推計・財政シミュレーション・住民ニーズ分析をAIが自動で行い自治体の政策立案を支援するシステムが普及した。","glossary":[{"term":"AI","explanation":"人間の知的作業をコンピュータが代わりに行う人工知能技術"}],"nishi_main":"西粟倉村の役場は職員数が非常に少なく一人が複数の業務を兼務している。AIによる政策立案支援は「職員が少ない村こそ必要な技術」だ。","nishi_hint":"","field_items":["役場の職員さんに「一日の仕事の流れ」を聞いてみよう。","AIがあればどの作業が楽になりそうを確かめてみよう。"]},{"id":177,"year":"2025","theme":"まちづくり・行政","no":2,"title":"「住民参加型予算」が農山村の自治体に広がる 住民が使い道を決める予算制度が普及","body":"自治体の予算の一部について住民が提案・投票して使い道を決める「参加型予算」の制度を導入する農山村の自治体が2025年に増加した。","glossary":[{"term":"参加型予算","explanation":"住民が自治体予算の使い道を提案・投票で決める民主的な制度"}],"nishi_main":"西粟倉村では「村まるごとブランド化」構想を村民と一緒に議論・決定してきた歴史があり、住民参加型の意思決定が根付いている。","nishi_hint":"","field_items":["「もし村の予算の使い道を自分で決められたら何に使うを直接聞いてみよう。","」村の人に聞いてみよう。","優先順位の違いが面白い。"]},{"id":178,"year":"2025","theme":"まちづくり・行政","no":3,"title":"「コンパクト化」か「分散維持」か 縮小する農山村の空間戦略が問われる","body":"人口減少が続く農山村で、集落機能を集める「コンパクト化」と散在する集落を維持する「分散維持」のどちらを選ぶかという議論が2025年に活発化している。","glossary":[{"term":"コンパクト化","explanation":"人口が減った地域で住民・機能を中心部に集約して維持を図る戦略"}],"nishi_main":"西粟倉村は複数の集落が山間に点在しており全集落の生活機能をどう維持するかは切実な課題だ。","nishi_hint":"「分散した集落を守るために何が必要か」を村の人たちと考えてみよう。","field_items":["村内のいくつかの集落を訪問して、人口・雰囲気・課題を比べてみよう。","どの集落が課題を抱えているを確かめてみよう。"]},{"id":179,"year":"2025","theme":"まちづくり・行政","no":4,"title":"「ウェルビーイング指標」が行政評価の 新基準に・GDPに代わる豊かさの尺度へ","body":"2025年、GDPだけでなく住民の幸福度・健康・つながりを測る「ウェルビーイング指標」を政策評価に導入する自治体が急増した。農山村は非経済的な豊かさで高い評価を受けるケースが多い。","glossary":[{"term":"ウェルビーイング","explanation":"身体・精神・社会的に満たされた豊かな状態のこと"}],"nishi_main":"GDPで測れば西粟倉村は「小さな経済」だが、ウェルビーイング指標で測ると「豊かな村」かもしれない。今回の合宿でその「豊かさ」を自分の感覚で測ってみよう。","nishi_hint":"","field_items":["「あなたにとっての豊かさとはを確かめてみよう。","」を村の人に聞いてみよう。","都市の人の答えとどう違うか比べてみよう。"]},{"id":180,"year":"2025","theme":"まちづくり・行政","no":5,"title":"地方自治体の「ゼブラ企業」支援が拡大 利益と社会貢献を両立する企業モデルへ","body":"急成長より持続可能性を重視し利益と社会的使命を両立させる「ゼブラ企業」を育てる自治体支援が2025年に急拡大した。","glossary":[{"term":"ゼブラ企業","explanation":"持続可能性を重視し利益と社会貢献を両立させる企業のこと"}],"nishi_main":"西粟倉の「ようび」「森の学校」「エーゼログループ」はまさにゼブラ企業の考え方に近い。","nishi_hint":"「なぜ急成長を目指さないのか」を起業家に直接聞いてみよう。","field_items":["村の起業家に「事業を通じて何を実現したいか」を聞いてみよう。","利益と社会的使命をどうバランスさせているを直接聞いてみよう。"]},{"id":181,"year":"2025","theme":"ものづくり","no":1,"title":"「木の文化都市」宣言の自治体が急増 公共建築・学校・駅舎への木材利用が加速","body":"2025年、国産木材の利用促進を宣言する自治体が急増し学校・役場・駅・公民館などの公共建築への木材利用が大幅に拡大した。","glossary":[{"term":"木の文化都市","explanation":"国産木材を公共建築や街づくりに積極的に活用することを宣言した自治体"}],"nishi_main":"「木の文化都市」が増えるほど西粟倉のヒノキへの需要が高まる可能性がある。「森の学校」はすでに公共施設への木材納入実績を持っており都市との繋がりが林業収益に直結している。","nishi_hint":"","field_items":["「森の学校」の木材がどんな建物・施設に使われているか調べてみよう。","都市との繋がりはどこにあるを直接聞いてみよう。"]},{"id":182,"year":"2025","theme":"ものづくり","no":2,"title":"林業の「作業道」整備が加速 山の奥まで機械が入れる環境が整う","body":"山林に機械が入れる道（作業道）の整備が2025年に加速し、これまでアクセスが難しかった奥山での木材生産が可能になりつつある。","glossary":[{"term":"作業道","explanation":"林業機械が山の中を移動できるよう整備した簡易な林道"}],"nishi_main":"西粟倉村の森林は急傾斜の奥山に広がっており作業道の整備が長年の課題だった。新たな作業道が開通するたびに「使える山」が広がり林業収益の拡大に繋がる。","nishi_hint":"","field_items":["村の山を歩いて作業道を見つけてみよう。","道がある場所とない場所で木材搬出のコストはどれくらい違うを直接聞いてみよう。"]},{"id":183,"year":"2025","theme":"ものづくり","no":3,"title":"「木育×探究学習」プログラムが全国の中高校で広がる 林業地への修学旅行が急増","body":"木の文化・林業の仕事・森林の役割を体感的に学ぶ「木育×探究学習」プログラムへの需要が急増し林業地を訪れる修学旅行・探究合宿が2025年に急増した。","glossary":[{"term":"木育","explanation":"子どもが木に触れたり林業について学んだりする教育活動"}],"nishi_main":"今回のJR西日本×西粟倉村の探究合宿はまさにこのトレンドの最前線だ。","nishi_hint":"自分たちの合宿体験が全国的な教育の流れのなかでどんな意味を持つかが見えてくる。","field_items":["この合宿で「一番リアルに感じた社会課題」は何だったを直接聞いてみよう。","教室の授業では気づけなかったことを振り返ってみよう。"]},{"id":184,"year":"2025","theme":"ものづくり","no":4,"title":"国産材の「付加価値製品」輸出が増加 高品質な木工品が海外市場で評価","body":"国産ヒノキ・スギを使った高品質な木工品・建材・インテリアの輸出が2025年に増加した。「日本の森で育った木材を職人が作る」というストーリーが欧米・アジアの富裕層に受け入れられている。","glossary":[{"term":"職人","explanation":"手仕事の技術を身につけ手作りで製品を作り続ける専門職の人"},{"term":"産材","explanation":"山で育てた木を切り出した丸太や製材品のこと"}],"nishi_main":"西粟倉の「ようび」は国産ヒノキの木工品を全国に販売しており海外展開への可能性も探っている。「日本の山村で育った木で職人が丁寧に作った」というストーリーは海外でも十分に通用する価値を持つ。","nishi_hint":"","field_items":["「ようび」の製品のうち、外国人に特に響きそうなものはどれを直接聞いてみよう。","その理由と一緒に英語でプレゼンしてみよう。"]},{"id":185,"year":"2025","theme":"ものづくり","no":5,"title":"林業×観光の「グリーンツーリズム」が 地域収益の新しい柱に","body":"森での伐採体験・製材見学・木工ワークショップ・森林浴といった林業関連の体験コンテンツを観光に組み込む「グリーンツーリズム」が農山村の収益源として定着しつつある。","glossary":[{"term":"グリーンツーリズム","explanation":"農山村で農林業体験や自然観光を楽しむ旅行のスタイル"}],"nishi_main":"西粟倉村の「森の学校」「ようび」はすでにワークショップ・工場見学・森林体験などのグリーンツーリズムコンテンツを提供している。今回の探究合宿もその一形態だ。","nishi_hint":"","field_items":["今回の体験プログラムの「良かった点」と「もっとこうしたら良かった点」をまとめて、村の人に提案してみよう。"]},{"id":186,"year":"2025","theme":"先端技術","no":1,"title":"生成AIが地域の「情報発信格差」を解消 小さな自治体・事業者も高品質な発信が可能に","body":"文章・画像・動画を自動生成できる生成AIの普及により専門のデザイナーやライターがいない小規模な農山村事業者でも高品質なSNS投稿・観光パンフレット・ECサイトを作れるようになった。","glossary":[{"term":"生成AI","explanation":"文章・画像・動画などを自動で作り出すAI技術の総称"},{"term":"SNS","explanation":"インターネット上で人々が情報を共有・交流できるサービスの総称"}],"nishi_main":"西粟倉村の事業者は「発信したいことはたくさんあるが時間と人手が足りない」という課題を抱えている。","nishi_hint":"生成AIを使いこなすことで一人の担当者が複数のSNS・ECサイトをスピーディーに更新できるようになる。","field_items":["村の事業者の情報発信を分析してみよう。","生成AIを使ってどんな改善ができるか提案してみよう。"]},{"id":187,"year":"2025","theme":"先端技術","no":2,"title":"農山村の「デジタルツイン」が現実化 山・農地・集落を仮想空間で再現","body":"ドローン測量・3Dスキャン・IoTセンサーのデータを組み合わせて農山村を仮想空間に再現する「デジタルツイン」の構築が2025年に本格化した。林業・防災・まちづくりへの活用が広がっている。","glossary":[{"term":"デジタルツイン","explanation":"現実の場所や物を仮想空間に正確に再現するシミュレーション技術"},{"term":"IoTセンサー","explanation":"インターネットにつながって環境データをリアルタイムで送信するセンサー"}],"nishi_main":"西粟倉村の急峻な山地をデジタルツインで再現できれば「どの山をいつ間伐すべきか」「大雨のとき土砂がどこに流れるか」を仮想空間でシミュレーションできるようになる。","nishi_hint":"","field_items":["村の山をデジタルツインで再現できたら何に使いたいかを直接聞いてみよう。","林業・防災・観光など、具体的なアイデアを考えてみよう。"]},{"id":188,"year":"2025","theme":"先端技術","no":3,"title":"AIによる樹木診断が普及 「伐り時」をAIが判定する林業へ","body":"木の直径・高さ・健康状態をAIが自動計測・分析し伐採・間伐の最適なタイミングを判定するシステムが2025年に普及し始めた。熟練職人の「目利き」をデータで支援するようになっている。","glossary":[{"term":"職人","explanation":"手仕事の技術を身につけ手作りで製品を作り続ける専門職の人"},{"term":"間伐","explanation":"森林の木が密集しすぎないよう一部を切り残りの木を健全に育てること"}],"nishi_main":"西粟倉の林業では熟練職人の知識と経験が大きな価値を持っているが、その知識をどう次の世代に伝えるかが課題だ。「人の目利きとAIの分析をどう組み合わせるか」を現場の人と話してみよう。","nishi_hint":"","field_items":["林業の熟練職人に「一番難しい判断は何か」を聞いてみよう。","その判断をAIで代替できると思うを確かめてみよう。","理由も考えよう。"]},{"id":189,"year":"2025","theme":"先端技術","no":4,"title":"「ロボット＋ドローン」の連携作業が 林業現場で実証・人手不足の切り札へ","body":"地上を走るロボットと上空を飛ぶドローンが連携して森林内の状況把握・苗木の植栽・害虫の防除を行う実証実験が2025年に各地で始まった。","glossary":[{"term":"ドローン","explanation":"遠隔操作や自動制御で飛行する無人航空機。農薬散布や空撮に活用"},{"term":"ロボット","explanation":"プログラムにより自律的に動作し人間の作業を代替する機械"}],"nishi_main":"西粟倉村の急峻な山でこそドローン＋ロボット連携の真価が発揮される。人が急斜面で苗木を植える重労働は今も続いているが、この連携技術が実用化されれば植林コストが大幅に下がる。","nishi_hint":"","field_items":["村の山を歩いて、「ここはロボットが役立つ」という場所を3か所見つけてみよう。","理由も説明しよう。"]},{"id":190,"year":"2025","theme":"先端技術","no":5,"title":"衛星データが農林業の「天気予報」を変える 超精密な土壌・植生データが利用可能に","body":"農業・林業向けに衛星から取得した土壌水分・植生指数・積雪量などのデータを超高解像度で提供するサービスが2025年に普及した。","glossary":[{"term":"衛星データ","explanation":"人工衛星から取得した植生・土壌・気象などの地球観測データ"}],"nishi_main":"西粟倉村の95%を占める森林の状態を衛星データでリアルタイムに把握できるようになれば「どの山が乾燥していて火災リスクがあるか」が即座に分かる。","nishi_hint":"","field_items":["衛星データを使えば村の林業管理がどう変わるか想像してみよう。","今の管理方法との違いを比べてみよう。"]},{"id":191,"year":"2025","theme":"イノベーション","no":1,"title":"「ポートフォリオ起業」が農山村に広がる 複数の小さな事業を組み合わせて生きる","body":"一つの大きなビジネスを目指すのではなく農業・民泊・木工・オンライン教育など複数の小さな事業を組み合わせて安定を図る「ポートフォリオ起業」が農山村の移住者・若手起業家に広まっている。","glossary":[{"term":"ポートフォリオ起業","explanation":"農業・木工など複数の小さな事業を組み合わせて安定を図る起業スタイル"}],"nishi_main":"西粟倉の移住起業家には「林業をしながら民泊もやって、木工ワークショップも開く」というポートフォリオ型の人が多い。","nishi_hint":"「本業はなんですか？」という問いに「いくつかあります」と答える起業家に話を聞いてみよう。","field_items":["村の起業家に「何種類の仕事をしているか」を聞いてみよう。","複数の仕事を組み合わせる理由とメリットを整理しよう。"]},{"id":192,"year":"2025","theme":"イノベーション","no":2,"title":"「地域系大学」が農山村起業の 人材育成拠点として台頭","body":"農山村に近いキャンパスを持ち地域課題の解決を学びの中心に置く「地域系大学」が増加し卒業生の農山村起業・就業率が高まっている。大学が農山村イノベーションの「苗床」になりつつある。","glossary":[{"term":"地域系大学","explanation":"農山村に近いキャンパスで地域課題の解決を学びの中心に置く大学"}],"nishi_main":"西粟倉村には全国の大学生・高校生が定期的に訪れており村が「学びのフィールド」として機能している。今回の合宿もその流れのひとつだ。","nishi_hint":"","field_items":["「将来また西粟倉に来たい・関わりたい」と思う理由は何かを直接聞いてみよう。","村とどんな形で繋がり続けたいか考えてみよう。"]},{"id":193,"year":"2025","theme":"イノベーション","no":3,"title":"農山村のイノベーションが 「失敗を許容する文化」から生まれる","body":"2025年の農山村起業調査で成功した事業者の多くが「複数回の失敗を経験している」ことが明らかになった。「失敗を許容する文化」がイノベーションの土壌になっているという分析が注目されている。","glossary":[{"term":"失敗を許容する文化","explanation":"挑戦の失敗を責めず次の学びに活かせる組織・地域の雰囲気"}],"nishi_main":"西粟倉の起業家に失敗経験を聞くと、みんな率直に話してくれる文化がある。","nishi_hint":"失敗した経験談を聞くことで、起業の本当のリアルを知ることができる。","field_items":["起業家に「一番大きな失敗は何か」を聞いてみよう。","そこから何を学んで、どう立て直したを直接聞いてみよう。"]},{"id":194,"year":"2025","theme":"イノベーション","no":4,"title":"農山村の起業家が「越境コラボ」を加速 異業種・異地域の連携が新事業を生む","body":"農山村の起業家が自地域の境界を越えて異なる分野・地域の事業者と協力する「越境コラボ」が2025年に活発化した。「林業×IT」「農業×アート」などの掛け合わせが新しい事業と雇用を生んでいる。","glossary":[{"term":"越境コラボ","explanation":"異業種・異地域の事業者が協力して新しいビジネスを生む取り組み"}],"nishi_main":"西粟倉の事業者はすでに都市のデザイナー・建築家・ITエンジニアと連携して商品開発・情報発信を行っている。「村の中だけで完結しない」という開かれた姿勢が西粟倉ブランドを全国に広げた原動力だ。","nishi_hint":"","field_items":["村の事業者が連携している村外の人・企業を調べてみよう。","なぜその相手と組んだのかを聞いてみよう。"]},{"id":195,"year":"2025","theme":"イノベーション","no":5,"title":"「B Corp認証」取得を目指す 農山村事業者が急増","body":"環境・社会・ガバナンスにおける高い水準を国際的に認証する「B Corp認証」を取得・目指す農山村の事業者が2025年に急増した。認証取得により海外のバイヤー・投資家からの信頼が高まっている。","glossary":[{"term":"B Corp認証","explanation":"環境・社会・ガバナンスを高い水準で実践する企業の国際認証"}],"nishi_main":"西粟倉の事業者が追求してきた「環境・社会・経済の三立」という価値観はB Corp認証の考え方と本質的に一致している。「村と自然のために良い事業をする」という哲学が国際的な認証という形で評価される日が来るかもしれない。","nishi_hint":"","field_items":["B Corp認証の評価基準を調べてみよう。","西粟倉の事業者は何点を取れそうを直接聞いてみよう。","足りない部分は何か分析しよう。"]},{"id":196,"year":"2025","theme":"介護・看護","no":1,"title":"認知症と「共に生きる村」づくりが全国に広がる 農山村の包摂力が評価される","body":"2025年、認知症の方が地域で役割を持ちながら暮らし続けられる「認知症フレンドリーコミュニティ」が農山村を中心に広がった。小さなコミュニティでは変化に周囲が気づきやすく見守りが自然に機能するため農山村の包摂力が注目されている。","glossary":[{"term":"認知症フレンドリー","explanation":"認知症の人が安心して地域で暮らし続けられる環境・コミュニティ"},{"term":"コミュニティ","explanation":"地域や共通の関心でつながる人々の集まりや共同体のこと"}],"nishi_main":"西粟倉村は人口が少ないため認知症の方が地域で暮らし続ける上で「全員の顔が見える」という強みがある。施設に「入れる」のではなく地域に「溶け込む」ケアの在り方が自然に実践されている。","nishi_hint":"","field_items":["「認知症の人が暮らしやすい村」に必要な条件は何だろうを直接聞いてみよう。","村の環境と都市の環境を比べて考えてみよう。"]},{"id":197,"year":"2025","theme":"介護・看護","no":2,"title":"「ケアラー支援」が社会課題として浮上 家族介護者の負担軽減が急務に","body":"家族の介護を担う「ケアラー」の精神的・身体的負担が深刻化し2025年に国の支援制度が拡充された。農山村では施設が少ないため家族が介護を担うケースが多くケアラーの孤立・疲弊が表面化している。","glossary":[{"term":"ケアラー","explanation":"家族の介護を担う人。精神的・身体的な負担が社会問題になっている"}],"nishi_main":"西粟倉村でも家族が介護を担うケースがあり「誰かに頼りたくても頼れない」というケアラーの声がある。村の小さなコミュニティは孤立を防ぐ力があるが「プライバシーがない」という難しさもある。","nishi_hint":"","field_items":["介護をしている家族の話を聞いてみよう（可能な範囲で）。","どんなサポートがあれば楽になれそうか一緒に考えよう。"]},{"id":198,"year":"2025","theme":"介護・看護","no":3,"title":"「予防医療」を農山村が実践 動く・食べる・繋がる暮らしが健康長寿の鍵に","body":"農山村の高齢者が都市部の同年代より歩く量が多く自然食を食べ人と繋がる機会が豊富なことが健康長寿と相関するという研究が2025年に多数発表された。","glossary":[{"term":"予防医療","explanation":"病気になる前に生活習慣の改善や健診で健康を守る医療の考え方"},{"term":"健康長寿","explanation":"病気を予防しながら長く元気に生きること。農山村での実践が注目される"}],"nishi_main":"西粟倉村の高齢者が元気に活動し続けているのは「毎日歩く・畑を耕す・人と話す・旬のものを食べる」という生活習慣と地域とのつながりが組み合わさった結果だ。","nishi_hint":"","field_items":["元気な高齢者に「毎日の生活で大切にしていること」を聞いてみよう。","健康長寿の秘訣をリストにまとめよう。"]},{"id":199,"year":"2025","theme":"介護・看護","no":4,"title":"「生産性のない時間」の価値が再評価 ケアの場における「ただ一緒にいる」が健康を生む","body":"効率や生産性を求めない「ただそこにいる」という関係性が認知症・うつ・孤立の予防に高い効果を持つという研究が注目された。AI・ロボットが多くの作業を代替する社会で「人が人の隣にいること」の価値が見直されている。","glossary":[{"term":"ロボット","explanation":"プログラムにより自律的に動作し人間の作業を代替する機械"},{"term":"認知症","explanation":"脳の機能が低下し記憶・判断力などが失われていく病気のこと"}],"nishi_main":"西粟倉村には「ただ一緒にいる時間」が自然に生まれる場所がある。農作業を一緒にしながら話す・縁側でお茶を飲む。効率とは無縁に見えるその時間が実は人の心と体を最も強く支えている。","nishi_hint":"","field_items":["村での時間を振り返って「ただ一緒にいた」と感じた瞬間を思い出してみよう。","その時間があなたにどんな影響を与えたを直接聞いてみよう。"]},{"id":200,"year":"2025","theme":"介護・看護","no":5,"title":"地域包括ケアシステムの担い手が NPO・起業家・移住者へと多様化","body":"これまで行政・病院・介護施設が中心だった地域包括ケアシステムの担い手が2025年にNPO・社会起業家・移住者へと多様化している。「ケアとビジネス」「ケアと農業」を組み合わせた複合的な担い手が育ちつつある。","glossary":[{"term":"地域包括ケア","explanation":"医療・介護・生活支援を一体化して高齢者を地域全体で支える仕組み"},{"term":"介護施設","explanation":"高齢者や障がい者が生活支援・医療ケアを受けながら暮らす施設"}],"nishi_main":"西粟倉村ではエーゼログループをはじめとする事業者が事業と地域ケアを組み合わせた活動に関わっている。「ビジネスとケアの境界がない」という村の特性が地域包括ケアを多様な担い手で支える土台になっている。","nishi_hint":"","field_items":["村で「ケア」の役割を担っていると感じた人は誰だったを確かめてみよう。","職業と関係なく、誰が誰を支えているかを観察してみよう。"]}];
+
+let activeYear  = 'all';
+let activeTheme = 'all';
+let searchQuery = '';
+let openCardId  = null;
+
+function renderCards() {
+  const grid = document.getElementById('cardsGrid');
+
+  const filtered = NEWS_DATA.filter(item => {
+    if (activeYear  !== 'all' && item.year  !== activeYear)  return false;
+    if (activeTheme !== 'all' && item.theme !== activeTheme) return false;
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      const hay = (item.title + item.body + item.theme +
+        (item.glossary||[]).map(g=>g.term+g.explanation).join(' ')).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById('resultCount').textContent = filtered.length + ' 件';
+  grid.innerHTML = '';
+
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="no-results"><h3>該当するニュースがありません</h3><p>別のフィルターや検索ワードをお試しください。</p></div>';
+    return;
+  }
+
+  filtered.forEach((item, idx) => {
+    const isOpen = item.id === openCardId;
+    const card   = document.createElement('div');
+    card.className = 'card' + (isOpen ? ' open' : '');
+    card.dataset.id = item.id;
+    card.style.animationDelay = Math.min(idx * 0.03, 0.8) + 's';
+
+    const bg   = THEME_COLORS[item.theme] || '#444';
+    const icon = THEME_ICONS[item.theme]  || '📰';
+
+    // Glossary
+    let glHtml = '';
+    if (item.glossary && item.glossary.length) {
+      const pills = item.glossary.map(g =>
+        `<div class="glossary-pill">
+          <span class="glossary-term">${g.term}</span>
+          <span class="glossary-exp">${g.explanation}</span>
+        </div>`).join('');
+      glHtml = `<div class="glossary-block">
+        <div class="section-label">📖 語句解説</div>
+        <div class="glossary-pills">${pills}</div>
+      </div>`;
+    }
+
+    // Nishiawakura
+    let niHtml = '';
+    if (item.nishi_main || item.nishi_hint) {
+      niHtml = `<div class="nishi-block">
+        <div class="section-label">🌿 西粟倉で起きていること</div>
+        ${item.nishi_main ? `<div class="nishi-main">${item.nishi_main}</div>` : ''}
+        ${item.nishi_hint ? `<div class="nishi-hint">${item.nishi_hint}</div>` : ''}
+      </div>`;
+    }
+
+    // Field missions
+    let fiHtml = '';
+    if (item.field_items && item.field_items.length) {
+      const items = item.field_items.map((fi,i) =>
+        `<div class="field-item">
+          <span class="field-bullet">${i+1}</span>
+          <span>${fi}</span>
+        </div>`).join('');
+      fiHtml = `<div class="field-block">
+        <div class="section-label">🗺️ フィールドミッション</div>
+        ${items}
+      </div>`;
+    }
+
+    card.innerHTML = `
+      <div class="card-header" onclick="toggleCard(${item.id})">
+        <div class="card-meta">
+          <span class="badge-year">${item.year}</span>
+          <span class="badge-theme" style="background:${bg}18;color:${bg};border:1px solid ${bg}35;">${icon} ${item.theme}</span>
+          <span class="badge-no">No.${item.no}</span>
+        </div>
+        <div class="card-title">${item.title}</div>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="card-summary">${item.body}</div>
+          ${glHtml}
+          ${niHtml}
+          ${fiHtml}
+        </div>
+      </div>
+      <div class="card-toggle" onclick="toggleCard(${item.id})">
+        <span class="toggle-open">詳細を見る &nbsp;▼</span>
+        <span class="toggle-close">閉じる &nbsp;▲</span>
+      </div>`;
+
+    grid.appendChild(card);
+  });
+}
+
+function toggleCard(id) {
+  openCardId = (openCardId === id) ? null : id;
+  renderCards();
+  if (openCardId) {
+    setTimeout(() => {
+      const el = document.querySelector(`.card[data-id="${id}"]`);
+      if (el) el.scrollIntoView({ behavior:'smooth', block:'nearest' });
+    }, 120);
+  }
+}
+
+// Year chips
+document.querySelectorAll('.chip-year').forEach(c => {
+  c.addEventListener('click', () => {
+    document.querySelectorAll('.chip-year').forEach(x => x.classList.remove('active'));
+    c.classList.add('active');
+    activeYear  = c.dataset.year;
+    openCardId  = null;
+    renderCards();
+  });
+});
+
+// Theme chips
+document.querySelectorAll('.chip-theme').forEach(c => {
+  c.addEventListener('click', () => {
+    document.querySelectorAll('.chip-theme').forEach(x => {
+      x.classList.remove('active');
+      x.style.background = '';
+      x.style.color = '';
+      x.style.borderColor = '';
+    });
+    c.classList.add('active');
+    activeTheme = c.dataset.theme;
+    if (activeTheme !== 'all') {
+      const bg = THEME_COLORS[activeTheme] || '#444';
+      c.style.background   = bg;
+      c.style.color        = '#fff';
+      c.style.borderColor  = bg;
+    }
+    openCardId = null;
+    renderCards();
+  });
+});
+
+// Search
+let searchTimer;
+document.getElementById('searchInput').addEventListener('input', e => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    searchQuery = e.target.value.trim();
+    openCardId  = null;
+    renderCards();
+  }, 280);
+});
+
+renderCards();
+</script>
+</body>
+</html>
